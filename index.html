@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小小游戏乐园 Tiny Play Park · 免费儿童网页小游戏</title>
+<meta name="description" content="小小游戏乐园：给孩子的免费网页小游戏合集，无广告、无内购、免下载，手机电脑打开就能玩。Tiny Play Park: free, ad-free browser games for kids.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ff8fb8">
+<link rel="canonical" href="https://games.toolkitpal.com/">
+<link rel="alternate" hreflang="zh-CN" href="https://games.toolkitpal.com/?lang=zh">
+<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://games.toolkitpal.com/">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/bunny-catcher-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="小小游戏乐园 Tiny Play Park">
+<meta property="og:url" content="https://games.toolkitpal.com/">
+<meta property="og:title" content="🎮 小小游戏乐园 Tiny Play Park">
+<meta property="og:description" content="给孩子的免费小游戏，无广告，打开就能玩。Free little games for kids, no ads.">
+<meta property="og:image" content="https://games.toolkitpal.com/assets/bunny-catcher.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://games.toolkitpal.com/assets/bunny-catcher.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tiny Play Park","alternateName":"小小游戏乐园","url":"https://games.toolkitpal.com/","inLanguage":["zh-CN","en"]}</script>
+<script src="games.js"></script>
+<style>
+:root{--pk:#ff8fb8;--pk2:#ff6fa5;--pk3:#e0559a;--ink:#5a3550;--ink2:#8a6a7a;--card:#fffdf9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(#ffe2f0 0,#fff3f8 420px,#eef6ff 100%);min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,246,250,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid rgba(255,190,215,.5)}
+.nav{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;text-decoration:none}
+.brand i{font-style:normal;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(#ffc4da,#ff8fb8);box-shadow:0 3px 0 #d1588c}
+.lang{margin-left:auto;display:flex;background:#fff;border-radius:16px;padding:3px;box-shadow:inset 0 0 0 2px #ffd9e8}
+.lang button{border:none;background:none;font:inherit;font-weight:900;font-size:13px;padding:5px 12px;border-radius:13px;cursor:pointer;color:#a0507a}
+.lang button.on{background:linear-gradient(#ffb0cf,#ff6fa5);color:#fff;box-shadow:0 2px 0 #c94a82}
+.hero{text-align:center;padding:52px 0 26px}
+.hero h1{font-size:clamp(34px,6vw,56px);font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#ff6fa5,#b07bff,#5aa9f0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:10px;font-size:17px;font-weight:800;color:#8a5a78}
+.deco{font-size:34px;letter-spacing:10px;margin-bottom:8px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.chips span{background:rgba(255,255,255,.88);border-radius:999px;padding:5px 14px;font-weight:800;font-size:14px;color:#7a5a70;box-shadow:0 2px 0 rgba(209,77,134,.15)}
+.sh{display:flex;align-items:baseline;gap:10px;margin:26px 0 14px}
+.sh h2{font-size:26px;font-weight:900;color:var(--pk3)}
+.sh small{color:var(--ink2);font-weight:700}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{border:2px solid #ffd9e8;background:#fff;border-radius:16px;padding:5px 14px;font:inherit;font-weight:800;font-size:14px;color:#a0507a;cursor:pointer}
+.filters button.on{background:linear-gradient(#ffb0cf,#ff6fa5);border-color:#ff6fa5;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding-bottom:20px}
+.game{background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 6px 0 rgba(214,192,222,.9),0 14px 28px rgba(80,45,100,.1);display:flex;flex-direction:column;transition:transform .15s}
+.game:hover{transform:translateY(-4px)}
+.cover{position:relative;aspect-ratio:1200/630;background:linear-gradient(135deg,#ffd0e2,#d9ccff);display:block;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.game:hover .cover img{transform:scale(1.04)}
+.cover .soon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;animation:bob 2.4s ease-in-out infinite}
+.badge{position:absolute;top:12px;left:12px;background:linear-gradient(#ffe58a,#ffc93c);color:#6a4600;font-weight:900;font-size:12px;border-radius:10px;padding:2px 10px;box-shadow:0 2px 0 #d69a10}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ttl{display:flex;align-items:center;gap:10px}
+.ttl img{width:40px;height:40px;border-radius:12px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.ttl h3{font-size:20px;font-weight:900}
+.desc{font-size:14.5px;color:var(--ink2);flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:12px;font-weight:800;border-radius:10px;padding:1px 9px;background:#ffeef6;color:#c14a82}
+.tags span.meta{background:#eef4ff;color:#3d6fd6}
+.btns{display:flex;gap:10px;margin-top:6px}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:none;font:inherit;font-weight:900;font-size:16px;color:#fff;border-radius:999px;padding:10px 14px;background:linear-gradient(#ffb0cf,#ff6fa5);box-shadow:0 5px 0 #c94a82;transition:transform .08s,box-shadow .08s;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c94a82}
+.btn.alt{background:#fff;color:#a0507a;box-shadow:0 5px 0 #ead3df,inset 0 0 0 2px #ffd9e8}
+.btn.off{background:#d8d4de;box-shadow:0 5px 0 #b8b2c2;cursor:default}
+.about{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 10px}
+.about div{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 5px 0 rgba(214,192,222,.8)}
+.about b{display:block;font-size:17px;margin:4px 0}
+.about p{font-size:14px;color:var(--ink2)}
+.about .e{font-size:32px}
+footer{text-align:center;color:var(--ink2);font-size:14px;padding:30px 0 40px}
+@media (max-width:760px){.about{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.brand span{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="./"><i>🎮</i><span id="brandName">小小游戏乐园</span></a>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="zh">中文</button><button data-lang="en">EN</button></div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="deco" aria-hidden="true">🐰🎈🧩⭐🦊</div>
+    <h1 id="siteName">小小游戏乐园</h1>
+    <p id="slogan">给孩子的免费小游戏 · 无广告 · 打开就能玩</p>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <div class="sh"><h2 id="tAll">全部游戏</h2><small id="count"></small></div>
+  <div class="filters" id="filters" hidden></div>
+  <div class="grid" id="grid">
+    <noscript><p><a href="/bunny-catcher/">🐰 抓兔子大作战 Bunny Catcher</a></p></noscript>
+  </div>
+
+  <div class="about" id="about"></div>
+</main>
+
+<footer><p id="foot"></p></footer>
+
+<script>
+(function(){
+var T={
+ zh:{all:'全部游戏',count:'共 {n} 个',play:'▶ 开始玩',more:'了解更多',soon:'制作中',isnew:'NEW',ages:'{a} 岁',players:'{p} 人',
+  chips:['🆓 完全免费','🚫 无广告','📱 手机电脑都能玩','⚡ 无需下载'],
+  about:[['🛡️','放心玩','没有广告、没有内购、不用注册，进度只存在自己的浏览器里。'],['👨👩👧','亲子友好','适合 3–12 岁，很多游戏有家长设置和双人模式。'],['✨','持续更新','新游戏陆续上线，收藏本页随时回来看看。']],
+  foot:'🎮 小小游戏乐园 · 用爱心做的儿童小游戏 · © {y}',filterAll:'全部',title:'小小游戏乐园 Tiny Play Park · 免费儿童网页小游戏'},
+ en:{all:'All Games',count:'{n} games',play:'▶ Play',more:'Learn more',soon:'Coming soon',isnew:'NEW',ages:'Ages {a}',players:'{p} players',
+  chips:['🆓 100% free','🚫 No ads','📱 Phone, tablet & PC','⚡ No download'],
+  about:[['🛡️','Safe to play','No ads, no in-app purchases, no sign-up. Progress stays in your own browser.'],['👨👩👧','Family friendly','Made for ages 3–12. Many games have parent settings and two-player modes.'],['✨','Always growing','New games are on the way. Bookmark this page and check back!']],
+  foot:'🎮 Tiny Play Park · Kids\' games made with love · © {y}',filterAll:'All',title:'Tiny Play Park · Free Browser Games for Kids'}
+};
+var GAMES=window.GAMES||[],SITE=window.SITE||{zh:{},en:{}},lang='zh',tag=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function L(g){return g[lang]||g.zh||{};}
+function link(u){if(!u)return '';if(typeof u==='object')u=u[lang]||u.zh;return String(u).replace('{lang}',lang);}
+function render(){
+ var t=T[lang],S=SITE[lang]||SITE.zh;
+ document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=t.title;
+ ['brandName','siteName'].forEach(function(id){document.getElementById(id).textContent=S.name;});
+ document.getElementById('slogan').textContent=S.slogan;
+ document.getElementById('chips').innerHTML=t.chips.map(function(c){return '<span>'+esc(c)+'</span>';}).join('');
+ document.getElementById('tAll').textContent=t.all;
+ var live=GAMES.filter(function(g){return g.status!=='soon';});
+ document.getElementById('count').textContent=t.count.replace('{n}',live.length);
+ var tags=[];live.forEach(function(g){(L(g).tags||[]).forEach(function(x){if(tags.indexOf(x)<0)tags.push(x);});});
+ var fb=document.getElementById('filters');
+ if(live.length>=4&&tags.length>1){fb.hidden=false;fb.innerHTML='<button data-tag="" class="'+(tag?'':'on')+'">'+t.filterAll+'</button>'+tags.map(function(x){return '<button data-tag="'+esc(x)+'" class="'+(tag===x?'on':'')+'">'+esc(x)+'</button>';}).join('');}else{fb.hidden=true;tag=null;}
+ var list=GAMES.filter(function(g){return !tag||(L(g).tags||[]).indexOf(tag)>=0;});
+ document.getElementById('grid').innerHTML=list.map(function(g){
+  var d=L(g),soon=g.status==='soon',play=link(g.play),home=link(g.home);
+  var cover=g.cover?'<img loading="lazy" src="'+esc(g.cover)+'" alt="'+esc(d.title)+'" width="1200" height="630">':'<div class="soon">🎁</div>';
+  var meta=(g.ages?'<span class="meta">'+esc(t.ages.replace('{a}',g.ages))+'</span>':'')+(g.players?'<span class="meta">'+esc(t.players.replace('{p}',g.players))+'</span>':'');
+  return '<article class="game">'+
+   (soon||!play?'<div class="cover">'+cover+'</div>':'<a class="cover" href="'+esc(play)+'">'+cover+(g.isNew?'<span class="badge">'+t.isnew+'</span>':'')+'</a>')+
+   '<div class="body"><div class="ttl">'+(g.icon?'<img src="'+esc(g.icon)+'" alt="" width="40" height="40">':'')+'<h3>'+esc(d.title)+'</h3></div>'+
+   '<p class="desc">'+esc(d.desc)+'</p><div class="tags">'+(d.tags||[]).map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+meta+'</div>'+
+   '<div class="btns">'+(soon?'<span class="btn off">'+t.soon+'</span>':'<a class="btn" href="'+esc(play)+'">'+t.play+'</a>'+(home?'<a class="btn alt" href="'+esc(home)+'">'+t.more+'</a>':''))+'</div></div></article>';
+ }).join('');
+ document.getElementById('about').innerHTML=t.about.map(function(a){return '<div><span class="e">'+a[0]+'</span><b>'+esc(a[1])+'</b><p>'+esc(a[2])+'</p></div>';}).join('');
+ document.getElementById('foot').textContent=t.foot.replace('{y}',new Date().getFullYear());
+ document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===lang);});
+}
+function setLang(l,save){lang=l==='en'?'en':'zh';if(save){try{localStorage.setItem('bc_site_lang',lang);}catch(e){}try{var u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);}catch(e){}}render();}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang]');if(b){setLang(b.getAttribute('data-lang'),true);return;}var f=e.target.closest&&e.target.closest('[data-tag]');if(f){tag=f.getAttribute('data-tag')||null;render();}});
+var q=null,st=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}try{st=localStorage.getItem('bc_site_lang');}catch(e){}
+setLang(q||st||((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'),false);
+})();
+</script>
+</body>
+</html>

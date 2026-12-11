@@ -1,0 +1,21 @@
+# 🎮 小小游戏乐园 Tiny Play Park
+
+给孩子的免费网页小游戏合集：https://games.toolkitpal.com/
+
+## 目录结构
+- `index.html`：门户首页（中英文切换）
+- `games.js`：游戏列表，加新游戏改这里
+- `vercel.json`：把 `/游戏名/` 转发到各游戏自己的仓库（GitHub Pages）
+- `assets/`：封面图、图标
+
+## 加一个新游戏（3 步）
+1. 新游戏单独建一个 GitHub 仓库并开启 GitHub Pages，例如 `apollo2099/new-game`。
+   游戏里的图片、脚本都用**相对路径**（`assets/xx.png`，不要用 `/assets/xx.png`）。
+2. 在 `vercel.json` 里照着 bunny-catcher 加 3 条规则（1 条 redirect、2 条 rewrite），把 `bunny-catcher` 换成新游戏名。
+3. 在 `games.js` 的 `GAMES` 里复制一项，改链接、封面和中英文介绍；封面放进 `assets/`。
+推送后 Vercel 自动更新。
+
+## 现有游戏
+| 游戏 | 网址 | 源码仓库 |
+|---|---|---|
+| 🐰 抓兔子大作战 | https://games.toolkitpal.com/bunny-catcher/ | https://github.com/apollo2099/bunny-catcher |

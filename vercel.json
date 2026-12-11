@@ -1,0 +1,19 @@
+{
+  "redirects": [
+    {
+      "source": "/bunny-catcher",
+      "destination": "/bunny-catcher/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/bunny-catcher/",
+      "destination": "https://apollo2099.github.io/bunny-catcher/"
+    },
+    {
+      "source": "/bunny-catcher/:path*",
+      "destination": "https://apollo2099.github.io/bunny-catcher/:path*"
+    }
+  ]
+}

@@ -88,11 +88,12 @@ h1.logo{font-size:clamp(34px,8vw,58px);font-weight:900;text-align:center;margin-
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .gift{background:#fff8e0;border:2px dashed #ffcf5a;border-radius:14px;padding:8px 10px;margin:0 0 12px;font-weight:800;font-size:13.5px;color:#7a5a20}.gift a{color:#e0559a;text-decoration:none;white-space:nowrap}
 .howov{position:fixed;inset:0;background:rgba(40,40,60,.5);display:none;align-items:center;justify-content:center;z-index:45;padding:14px}.howov.on{display:flex}.howbox{background:#fffef9;border:4px solid #fff;border-radius:26px;padding:20px;max-width:460px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 8px 0 rgba(180,180,200,.9),0 18px 40px rgba(30,30,50,.3);text-align:left}.howbox h3{font-size:22px;margin-bottom:10px;text-align:center}.howbox ol{list-style:none;display:grid;gap:8px}.howbox li{background:#fff;border-radius:14px;padding:8px 12px;font-size:14.5px;font-weight:700;box-shadow:0 2px 0 rgba(180,180,200,.5)}.howbox .big{display:block;margin:14px auto 0;min-width:160px}
+.top a.back{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 4px}.top a.back img{width:28px;height:28px;border-radius:9px}.crumb{font-weight:800;font-size:14px;color:#8a7a86;white-space:nowrap}.crumb a{color:inherit;text-decoration:none}@media (max-width:520px){.crumb{display:none}}
 </style>
 </head>
 <body>
 <div class="top">
-  <a class="back" id="portal" href="/" data-t="portal">🎮 更多游戏</a>
+  <a class="back" id="portal" href="/" title="闪闪乐园 Twinkle Park"><img src="../assets/logo-mark-192.png" alt="" width="28" height="28"><span data-t="park">闪闪乐园</span></a><span class="crumb">›&nbsp;<a href="./" id="crumbGame" data-t="title"></a></span>
   <span class="sp"></span>
   <div class="pill" role="group" aria-label="Language"><button data-lang="zh">中文</button><button data-lang="en">EN</button></div>
   <button class="ibtn" id="snd" aria-label="sound">🔊</button>
@@ -155,7 +156,7 @@ window.__fixLink=fix;})();
 var BUN=[['spot','英国斑点兔','English Spot'],['pup','荷兰侏儒兔','Netherland Dwarf'],['husky','荷兰兔','Dutch'],['poodle','安哥拉兔','Angora'],['bull','雷克斯兔','Rex'],['dober','新西兰白兔','New Zealand White'],['shiba','迷你垂耳兔','Mini Lop'],['golden','狮子兔','Lionhead'],['corgi','喜马拉雅兔','Himalayan'],['samoyed','泽西长毛兔','Jersey Wooly'],['pug','海棠兔','Dwarf Hotot'],['collie','比利时野兔','Belgian Hare'],['cloud','云朵兔','Cloud Bunny'],['starry','星星兔','Starry Bunny'],['gold','黄金兔','Golden Bunny'],['wolf','佛来米巨兔','Flemish Giant'],['mastiff','法国垂耳兔','French Lop'],['rainbow','彩虹兔','Rainbow Bunny'],['mallow','棉花糖兔','Marshmallow Bunny'],['mint','薄荷兔','Mint Bunny'],['pudding','焦糖布丁兔','Caramel Pudding Bunny']];
 /* w, h, twist: g = gate & key, f = fog */
 var LV=[[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[9,9,'g'],[11,11,'g'],[11,11,'f'],[13,13],[13,13,'g'],[13,13,'f'],[14,14,'gf'],[16,16,'gf']];
-var T={zh:{howBtn:'📖 玩法介绍',howOk:'👍 知道了',petDaily:'🐾 今天带着你在「抓兔子大作战」里的兔兔「{n}」回家！',gift:'🎁 礼物已送到「抓兔子大作战」：{g}',giftGo:'去领取 →',title:'兔兔回家迷宫',sub:'小兔子迷路啦！带它穿过树篱迷宫，回到温暖的家～',adv:'🗺️ 冒险模式',daily:'📅 每日迷宫',home:'🏠 返回',portal:'🎮 更多游戏',
+var T={zh:{park:'闪闪乐园',howBtn:'📖 玩法介绍',howOk:'👍 知道了',petDaily:'🐾 今天带着你在「抓兔子大作战」里的兔兔「{n}」回家！',gift:'🎁 礼物已送到「抓兔子大作战」：{g}',giftGo:'去领取 →',title:'兔兔回家迷宫',sub:'小兔子迷路啦！带它穿过树篱迷宫，回到温暖的家～',adv:'🗺️ 冒险模式',daily:'📅 每日迷宫',home:'🏠 返回',portal:'🎮 更多游戏',
  howto:'⌨️ 方向键 / WASD 移动 · 📱 滑动或点一下格子，兔兔会自己走过去',foot:'锻炼空间感和观察力 · 免费 · 无广告 · 进度保存在你的浏览器里',more1:'🃏 兔兔记忆翻牌',more2:'🐰 抓兔子大作战',
  advInfo:'⭐ {s} / {m} 颗星',dailyNew:'今天还没玩 · 连续 {d} 天',dailyDone:'今天最快 {n} 秒 · 连续 {d} 天',homeTitle:'🏠 已经送回家的兔兔：{n} / {m}',
  stars:'⭐ 一共 {s} / {m} 颗星 · 捡到胡萝卜越多，星星越多',lv:'第 {n} 关',car:'🥕 {a}/{b}',time:'⏱️ {t} 秒',hint:'🧭 指路 ×{n}',
@@ -164,7 +165,7 @@ var T={zh:{howBtn:'📖 玩法介绍',howOk:'👍 知道了',petDaily:'🐾 今�
  win:'到家啦！',winDaily:'每日迷宫完成！',stat:'{b}回到家啦<br>🥕 {c}/3 · ⏱️ {t} 秒 · 👣 {s} 步<br>{best}',best:'最快：{n} 秒',newBest:'🎉 新纪录！',
  next:'▶ 下一关',retry:'🔁 再玩一次',menu:'🗺️ 选关卡',done:'🏆 全部关卡完成！',back:'🏠 回到首页',lockT:'先完成前面的关卡哦',
  tagG:'🔑',tagF:'🌙',pageT:'兔兔回家迷宫 Bunny Maze - 免费儿童迷宫小游戏'},
- en:{howBtn:'📖 How to play',howOk:'👍 Got it',petDaily:'🐾 Today you\'re bringing your Bunny Catcher buddy "{n}" home!',gift:'🎁 Gift sent to Bunny Catcher: {g}',giftGo:'Claim it →',title:'Bunny Maze',sub:'A little bunny is lost! Lead it through the hedge maze back to its cozy home~',adv:'🗺️ Adventure',daily:'📅 Daily Maze',home:'🏠 Back',portal:'🎮 More games',
+ en:{park:'Twinkle Park',howBtn:'📖 How to play',howOk:'👍 Got it',petDaily:'🐾 Today you\'re bringing your Bunny Catcher buddy "{n}" home!',gift:'🎁 Gift sent to Bunny Catcher: {g}',giftGo:'Claim it →',title:'Bunny Maze',sub:'A little bunny is lost! Lead it through the hedge maze back to its cozy home~',adv:'🗺️ Adventure',daily:'📅 Daily Maze',home:'🏠 Back',portal:'🎮 More games',
  howto:'⌨️ Arrow keys / WASD to move · 📱 Swipe, or tap a square and the bunny walks there',foot:'Builds spatial skills and observation · Free · No ads · Progress is saved in your browser',more1:'🃏 Bunny Memory',more2:'🐰 Bunny Catcher',
  advInfo:'⭐ {s} / {m} stars',dailyNew:'Not played today · {d}-day streak',dailyDone:'Best today: {n}s · {d}-day streak',homeTitle:'🏠 Bunnies brought home: {n} / {m}',
  stars:'⭐ {s} / {m} stars · more carrots = more stars',lv:'Level {n}',car:'🥕 {a}/{b}',time:'⏱️ {t}s',hint:'🧭 Show way ×{n}',
@@ -186,7 +187,7 @@ function applyLang(){
  document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=t('pageT');
  document.querySelectorAll('[data-t]').forEach(function(e){e.innerHTML=t(e.getAttribute('data-t'));});
  document.querySelectorAll('[data-lang]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===lang);});
- $('portal').href='/?lang='+lang;$('howBtn').setAttribute('href',lang==='en'?'en.html':'./');refreshHome();if(cur==='sLevels')renderLevels();if(G){hud();goalText();}
+ $('portal').href='/?lang='+lang;$('howBtn').setAttribute('href',lang==='en'?'en.html':'./');$('crumbGame').setAttribute('href',lang==='en'?'en.html':'./');refreshHome();if(cur==='sLevels')renderLevels();if(G){hud();goalText();}
 }
 /* ---------- sound ---------- */
 var AC=null;

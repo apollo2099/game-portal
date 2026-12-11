@@ -181,7 +181,7 @@ function render(){
  var list=GAMES.filter(function(g){return !tag||(L(g).tags||[]).indexOf(tag)>=0;});
  document.getElementById('grid').innerHTML=list.map(function(g){
   var d=L(g),soon=g.status==='soon',play=link(g.play),home=link(g.home);
-  var cover=g.cover?'<img loading="lazy" src="'+esc(g.cover)+'" alt="'+esc(d.title)+'" width="1200" height="630">':'<div class="soon">🎁</div>';
+  var cv=g['cover_'+lang]||g.cover;var cover=cv?'<img loading="lazy" src="'+esc(cv)+'" alt="'+esc(d.title)+'" width="1200" height="630">':'<div class="soon">🎁</div>';
   var meta=(g.ages?'<span class="meta">'+esc(t.ages.replace('{a}',g.ages))+'</span>':'')+(g.players?'<span class="meta">'+esc(t.players.replace('{p}',g.players))+'</span>':'');
   return '<article class="game">'+
    (soon||!play?'<div class="cover">'+cover+'</div>':'<a class="cover" href="'+esc(play)+'">'+cover+(g.isNew?'<span class="badge">'+t.isnew+'</span>':'')+'</a>')+

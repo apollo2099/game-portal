@@ -1,4 +1,4 @@
-# 🎮 小小游戏乐园 Tiny Play Park
+# 🎮 闪闪乐园 Twinkle Park
 
 给孩子的免费网页小游戏合集：https://games.toolkitpal.com/
 
@@ -19,3 +19,5 @@
 | 游戏 | 网址 | 源码仓库 |
 |---|---|---|
 | 🐰 抓兔子大作战 | https://games.toolkitpal.com/bunny-catcher/ | https://github.com/apollo2099/bunny-catcher |
+| 🃏 兔兔记忆翻牌 | https://games.toolkitpal.com/bunny-memory/ | 本仓库 `bunny-memory/` 文件夹（直接放在门户仓库里，不需要转发规则） |
+| 🧩 兔兔回家迷宫 | https://games.toolkitpal.com/bunny-maze/ | 本仓库 `bunny-maze/` 文件夹 |

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>兔兔记忆翻牌 Bunny Memory - 免费儿童记忆力小游戏｜无广告在线玩</title>
+<meta name="description" content="兔兔记忆翻牌：翻开两张一样的兔兔牌就能消掉！12 个关卡从 2×2 到 6×6，每日挑战、兔兔图鉴，锻炼孩子的记忆力和专注力。免费、无广告、免下载，手机电脑都能玩。Bunny Memory: a free memory matching game for kids.">
+<meta name="theme-color" content="#ff8fb8">
+<link rel="canonical" href="https://games.toolkitpal.com/bunny-memory/play.html">
+<link rel="alternate" hreflang="zh-CN" href="https://games.toolkitpal.com/bunny-memory/play.html?lang=zh">
+<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/bunny-memory/play.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://games.toolkitpal.com/bunny-memory/play.html">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🃏 兔兔记忆翻牌 Bunny Memory">
+<meta property="og:description" content="翻开两张一样的兔兔牌！12 个关卡、每日挑战，免费无广告。A free memory matching game for kids.">
+<meta property="og:url" content="https://games.toolkitpal.com/bunny-memory/play.html">
+<meta property="og:image" content="https://games.toolkitpal.com/assets/bunny-memory.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://games.toolkitpal.com/assets/bunny-memory.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"兔兔记忆翻牌 Bunny Memory","url":"https://games.toolkitpal.com/bunny-memory/play.html","image":"https://games.toolkitpal.com/assets/bunny-memory.jpg","description":"A free memory matching game for kids with 12 levels, a daily challenge and a bunny collection book.","genre":["Puzzle","Kids","Educational"],"gamePlatform":["Web browser","PC","Mobile"],"inLanguage":["zh-CN","en"],"isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":3,"suggestedMaxAge":10},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"WebSite","name":"Twinkle Park","url":"https://games.toolkitpal.com/"}}</script>
+<style>
+:root{--pk:#ff8fb8;--pk2:#ff6fa5;--pk3:#e0559a;--ink:#5a3550;--ink2:#8a6a7a;--card:#fffdf9;--cw:90px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(#ffe2f0 0,#fff3f8 50%,#eef6ff 100%);overflow-x:hidden;-webkit-user-select:none;user-select:none}
+button{font:inherit;cursor:pointer}
+.top{display:flex;align-items:center;gap:8px;padding:10px 14px;max-width:1000px;margin:0 auto}
+.top a.back{text-decoration:none;font-weight:900;color:#a0507a;background:#fff;border-radius:16px;padding:6px 12px;box-shadow:0 3px 0 rgba(209,77,134,.2);font-size:14px;white-space:nowrap}
+.top .sp{flex:1}
+.pill{display:flex;background:#fff;border-radius:16px;padding:3px;box-shadow:inset 0 0 0 2px #ffd9e8}
+.pill button{border:none;background:none;font-weight:900;font-size:13px;padding:5px 11px;border-radius:13px;color:#a0507a}
+.pill button.on{background:linear-gradient(#ffb0cf,#ff6fa5);color:#fff;box-shadow:0 2px 0 #c94a82}
+.ibtn{border:none;width:38px;height:38px;border-radius:12px;background:#fff;font-size:18px;box-shadow:0 3px 0 rgba(209,77,134,.2)}
+.screen{display:none;flex-direction:column;align-items:center;padding:6px 14px 30px;max-width:1000px;margin:0 auto}
+.screen.on{display:flex}
+h1.logo{font-size:clamp(34px,8vw,58px);font-weight:900;text-align:center;margin-top:18px;background:linear-gradient(90deg,#ff6fa5,#b07bff,#5aa9f0);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.sub{font-weight:800;color:#8a5a78;margin:8px 0 18px;text-align:center}
+.demo{display:flex;gap:10px;margin:10px 0 22px}
+.demo div{width:70px;height:88px;border-radius:16px;box-shadow:0 5px 0 rgba(214,192,222,.9);display:flex;align-items:center;justify-content:center;animation:bob 2.4s ease-in-out infinite}
+.demo div:nth-child(2){animation-delay:-.6s}.demo div:nth-child(3){animation-delay:-1.2s}.demo div:nth-child(4){animation-delay:-1.8s}
+.demo .b{background:repeating-linear-gradient(45deg,#ffb0cf 0 10px,#ff9fc4 10px 20px);font-size:30px}
+.demo .f{background:#fff}.demo .f img{height:72px}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+.big{border:none;border-radius:999px;padding:14px 26px;min-width:240px;font-size:20px;font-weight:900;color:#fff;background:linear-gradient(#ffb0cf,#ff6fa5);box-shadow:0 6px 0 #c94a82;margin:7px;transition:transform .08s,box-shadow .08s}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #c94a82}
+.big.v{background:linear-gradient(#cbbcff,#9b84f0);box-shadow:0 6px 0 #6f58c8}.big.v:active{box-shadow:0 2px 0 #6f58c8}
+.big.g{background:linear-gradient(#8ee8bf,#3cc98a);box-shadow:0 6px 0 #23966a}.big.g:active{box-shadow:0 2px 0 #23966a}
+.big small{display:block;font-size:12.5px;font-weight:800;opacity:.9}
+.opts{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.opt{border:2px solid #ffd9e8;background:#fff;border-radius:16px;padding:7px 14px;font-weight:800;color:#a0507a;font-size:14px}
+.opt.on{background:#fff0f6;border-color:#ff8fb8}
+.h2{font-size:26px;font-weight:900;color:var(--pk3);margin:10px 0 4px}
+.stotal{font-weight:800;color:#8a5a78;margin-bottom:12px}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(70px,120px));gap:12px;margin:8px 0 18px}
+.lv{border:none;border-radius:20px;aspect-ratio:1;background:#fff;box-shadow:0 5px 0 rgba(214,192,222,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:var(--ink)}
+.lv b{font-size:26px}.lv small{font-size:11px;color:var(--ink2)}.lv i{font-style:normal;font-size:14px;letter-spacing:1px}
+.lv.lock{background:#efeaf2;color:#b5a8bd;cursor:default}
+.lv.next{box-shadow:0 0 0 4px #ffd96b,0 5px 0 rgba(214,192,222,.9);animation:pulse .9s infinite alternate}
+@keyframes pulse{to{transform:scale(1.05)}}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin:4px 0 10px}
+.chip{background:#fff;border-radius:16px;padding:5px 12px;font-weight:900;font-size:14px;box-shadow:0 3px 0 rgba(209,77,134,.18);white-space:nowrap}
+.chip.warn{color:#e0413a}
+.hbtn{border:none;border-radius:16px;padding:6px 12px;font-weight:900;font-size:14px;color:#fff;background:linear-gradient(#ffd77a,#ffb340);box-shadow:0 3px 0 #d6900f}
+.hbtn:disabled{filter:grayscale(1);opacity:.5}
+.board{display:grid;gap:8px;justify-content:center;perspective:900px;margin-top:4px}
+.card{width:var(--cw);height:calc(var(--cw)*1.22);border:none;background:none;padding:0;position:relative}
+.inner{position:absolute;inset:0;transition:transform .38s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.card.open .inner,.card.done .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:calc(var(--cw)*.17);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 0 rgba(209,140,180,.55),0 8px 14px rgba(80,45,100,.12)}
+.back{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.6),rgba(255,255,255,0) 40%),repeating-linear-gradient(45deg,#ffb0cf 0 calc(var(--cw)*.1),#ff9fc4 calc(var(--cw)*.1) calc(var(--cw)*.2));border:3px solid #fff;font-size:calc(var(--cw)*.38)}
+.front{background:#fff;transform:rotateY(180deg);border:3px solid #fff}
+.front img{max-width:84%;max-height:84%;pointer-events:none}
+.card.done .front{background:#effcf5;border-color:#8ee8bf}
+.card.done .inner{animation:pop .45s ease-out .2s}
+.card.gold .front{background:radial-gradient(#fff8d8,#ffe58a)}
+@keyframes pop{0%{transform:rotateY(180deg) scale(1)}45%{transform:rotateY(180deg) scale(1.13)}100%{transform:rotateY(180deg) scale(1)}}
+.card.shake .inner{animation:shake .4s}
+@keyframes shake{25%{transform:rotateY(180deg) translateX(-5px)}75%{transform:rotateY(180deg) translateX(5px)}}
+.toast{position:fixed;left:50%;top:18%;transform:translate(-50%,0) scale(.7);opacity:0;pointer-events:none;background:#fff;border-radius:20px;padding:10px 20px;font-weight:900;font-size:20px;color:var(--pk3);box-shadow:0 6px 0 rgba(209,77,134,.25),0 12px 28px rgba(80,45,100,.18);transition:all .25s;z-index:30;text-align:center;max-width:90%}
+.toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.ov{position:fixed;inset:0;background:rgba(60,45,90,.5);display:none;align-items:center;justify-content:center;z-index:40;padding:14px}
+.ov.on{display:flex}
+.box{background:linear-gradient(#fffdf9,#fff5ee);border:4px solid #fff;border-radius:28px;padding:22px;max-width:420px;width:100%;text-align:center;box-shadow:0 8px 0 rgba(214,192,222,.95),0 18px 40px rgba(50,30,70,.35);max-height:92vh;overflow:auto}
+.box h2{font-size:28px;color:var(--pk3);font-weight:900}
+.stars{font-size:46px;letter-spacing:6px;margin:8px 0}
+.stars span{display:inline-block;opacity:.18;filter:grayscale(1);transform:scale(.6);transition:all .35s}
+.stars span.on{opacity:1;filter:none;transform:scale(1)}
+.stat{font-weight:800;color:var(--ink2);margin:4px 0 12px;line-height:1.7}
+.box .big{min-width:180px;font-size:18px;padding:11px 20px}
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;width:100%;margin-top:8px}
+.bk{background:#fff;border-radius:18px;padding:8px 6px;text-align:center;box-shadow:0 4px 0 rgba(214,192,222,.9)}
+.bk img{height:70px;max-width:90%}
+.bk.no img{filter:brightness(0) opacity(.18)}
+.bk b{display:block;font-size:12.5px}.bk small{font-size:11px;color:var(--ink2)}
+.daily{background:#fff;border-radius:18px;padding:10px 14px;font-weight:800;color:#8a5a78;box-shadow:0 4px 0 rgba(214,192,222,.8);margin:6px 0 12px;text-align:center}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+.foot{font-size:12.5px;color:var(--ink2);margin-top:20px;text-align:center}
+.foot a{color:var(--pk3);font-weight:800;text-decoration:none}
+@media (max-width:520px){.levels{grid-template-columns:repeat(4,1fr);gap:8px}.lv b{font-size:20px}.big{min-width:200px;font-size:18px}.top{padding:8px}.top a.back{font-size:12.5px;padding:5px 9px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.gift{background:#fff8e0;border:2px dashed #ffcf5a;border-radius:14px;padding:8px 10px;margin:0 0 12px;font-weight:800;font-size:13.5px;color:#7a5a20}.gift a{color:#e0559a;text-decoration:none;white-space:nowrap}
+.howov{position:fixed;inset:0;background:rgba(40,40,60,.5);display:none;align-items:center;justify-content:center;z-index:45;padding:14px}.howov.on{display:flex}.howbox{background:#fffef9;border:4px solid #fff;border-radius:26px;padding:20px;max-width:460px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 8px 0 rgba(180,180,200,.9),0 18px 40px rgba(30,30,50,.3);text-align:left}.howbox h3{font-size:22px;margin-bottom:10px;text-align:center}.howbox ol{list-style:none;display:grid;gap:8px}.howbox li{background:#fff;border-radius:14px;padding:8px 12px;font-size:14.5px;font-weight:700;box-shadow:0 2px 0 rgba(180,180,200,.5)}.howbox .big{display:block;margin:14px auto 0;min-width:160px}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" id="portal" href="/" data-t="portal">🎮 更多游戏</a>
+  <span class="sp"></span>
+  <div class="pill" role="group" aria-label="Language"><button data-lang="zh">中文</button><button data-lang="en">EN</button></div>
+  <button class="ibtn" id="snd" aria-label="sound">🔊</button>
+</div>
+
+<!-- HOME -->
+<section class="screen on" id="sHome">
+  <h1 class="logo" data-t="title">兔兔记忆翻牌</h1>
+  <p class="sub" data-t="sub">翻开两张一样的兔兔牌，就能把它们消掉！</p>
+  <div class="demo" aria-hidden="true"><div class="b">🥕</div><div class="f"><img src="assets/b_spot.webp" alt=""></div><div class="f"><img src="assets/b_spot.webp" alt=""></div><div class="b">🥕</div></div>
+  <button class="big" data-go="levels"><span data-t="adv">🗺️ 冒险模式</span><small id="advInfo"></small></button>
+  <button class="big g" data-go="daily"><span data-t="daily">📅 每日挑战</span><small id="dailyInfo"></small></button>
+  <button class="big v" data-go="book"><span data-t="bookBtn">📖 兔兔图鉴</span><small id="bookInfo"></small></button>
+  <div class="opts">
+    <button class="opt" id="optPeek" data-t="peek">👀 开局先偷看一下</button>
+  </div>
+  <a class="big v" id="howBtn" href="./" data-t="howBtn" style="text-decoration:none;display:inline-block;text-align:center">📖 玩法介绍</a>
+  <p class="foot"><span data-t="foot">锻炼记忆力和专注力 · 免费 · 无广告 · 进度保存在你的浏览器里</span><br><a href="/bunny-catcher/" data-t="more">🐰 也来玩玩「抓兔子大作战」</a></p>
+</section>
+
+<!-- LEVELS -->
+<section class="screen" id="sLevels">
+  <div class="h2" data-t="adv">🗺️ 冒险模式</div>
+  <div class="stotal" id="starTotal"></div>
+  <div class="levels" id="levels"></div>
+  <button class="big v" data-go="home" data-t="home">🏠 返回</button>
+</section>
+
+<!-- GAME -->
+<section class="screen" id="sGame">
+  <div class="hud">
+    <span class="chip" id="hLv"></span>
+    <span class="chip" id="hMoves"></span>
+    <span class="chip" id="hPairs"></span>
+    <span class="chip" id="hTime" hidden></span>
+    <button class="hbtn" id="hint"></button>
+    <button class="ibtn" id="quit" aria-label="menu">✕</button>
+  </div>
+  <div class="board" id="board"></div>
+</section>
+
+<!-- BOOK -->
+<section class="screen" id="sBook">
+  <div class="h2" data-t="bookBtn">📖 兔兔图鉴</div>
+  <div class="stotal" id="bookTotal"></div>
+  <div class="book" id="book"></div>
+  <button class="big v" data-go="home" data-t="home" style="margin-top:16px">🏠 返回</button>
+</section>
+
+<div class="ov" id="win"><div class="box">
+  <h2 id="wT"></h2>
+  <div class="stars" id="wStars"><span>⭐</span><span>⭐</span><span>⭐</span></div>
+  <p class="stat" id="wStat"></p>
+  <div id="wBtns"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<canvas id="fx"></canvas>
+
+<script>
+/* 本地双击打开(file://)时，把 /xxx/ 这类网站路径换成本地相对路径 */
+(function(){if(location.protocol!=='file:')return;var UP='../';
+function fix(h){if(!h)return h;if(h==='./'||h==='.')return 'index.html';if(h.charAt(0)!=='/'||h.charAt(1)==='/')return h;
+ var m=h.match(/^\/([^?#]*)(.*)$/),p=m[1],rest=m[2];if(p===''||/\/$/.test(p))p+='index.html';
+ if(p.indexOf('bunny-catcher/')===0)p='../'+p;return UP+p+rest;}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href'),f=fix(h);if(f!==h)a.setAttribute('href',f);},true);
+window.__fixLink=fix;})();
+</script>
+<script>
+(function(){
+'use strict';
+var BUN=[['pup','荷兰侏儒兔','Netherland Dwarf'],['spot','英国斑点兔','English Spot'],['bull','雷克斯兔','Rex'],['husky','荷兰兔','Dutch'],['poodle','安哥拉兔','Angora'],['dober','新西兰白兔','New Zealand White'],['golden','狮子兔','Lionhead'],['shiba','迷你垂耳兔','Mini Lop'],['wolf','佛来米巨兔','Flemish Giant'],['corgi','喜马拉雅兔','Himalayan'],['samoyed','泽西长毛兔','Jersey Wooly'],['collie','比利时野兔','Belgian Hare'],['pug','海棠兔','Dwarf Hotot'],['mastiff','法国垂耳兔','French Lop'],['rainbow','彩虹兔','Rainbow Bunny'],['cloud','云朵兔','Cloud Bunny'],['starry','星星兔','Starry Bunny'],['mallow','棉花糖兔','Marshmallow Bunny'],['mint','薄荷兔','Mint Bunny'],['pudding','焦糖布丁兔','Caramel Pudding Bunny'],['gold','黄金兔','Golden Bunny']];
+var LOOK=['spot','husky','dober','corgi','samoyed','pug','cloud','poodle'];
+/* levels: c cols, r rows, t time(s) for 3rd star, tw twist */
+var LV=[{c:2,r:2},{c:3,r:2},{c:4,r:3},{c:4,r:4},{c:5,r:4},{c:6,r:4},{c:6,r:5},{c:6,r:6},
+        {c:4,r:4,tw:'look'},{c:5,r:4,tw:'swap'},{c:6,r:5,t:120},{c:6,r:6,t:180,tw:'swap'}];
+var T={zh:{howBtn:'📖 玩法介绍',howOk:'👍 知道了',gift:'🎁 礼物已送到「抓兔子大作战」：{g}',giftGo:'去领取 →',title:'兔兔记忆翻牌',sub:'翻开两张一样的兔兔牌，就能把它们消掉！',adv:'🗺️ 冒险模式',daily:'📅 每日挑战',bookBtn:'📖 兔兔图鉴',peek:'👀 开局先偷看一下',home:'🏠 返回',portal:'🎮 更多游戏',more:'🐰 也来玩玩「抓兔子大作战」',
+  foot:'锻炼记忆力和专注力 · 免费 · 无广告 · 进度保存在你的浏览器里',advInfo:'⭐ {s} / {m} 颗星',dailyNew:'今天还没玩 · 连续 {d} 天',dailyDone:'今天最好 {n} 步 · 连续 {d} 天',bookInfo:'已收集 {n} / {m} 种',
+  stars:'⭐ 一共 {s} / {m} 颗星',lv:'第 {n} 关',moves:'👣 {n} 步',pairs:'🃏 {a}/{b}',time:'⏱️ {t}',hint:'🔍 提示 ×{n}',
+  tw_look:'长得很像的兔兔',tw_swap:'🥕 小心：翻错几次，牌会悄悄换位置！',tw_time:'⏱️ {t} 秒内完成可得第 3 颗星',
+  combo:'连对 ×{n}！',swap:'🥕 有两张牌偷偷换了位置！',gold:'✨ 找到黄金兔！',
+  win:'太棒啦！',winDaily:'今日挑战完成！',stat:'用了 {m} 步 · {t} 秒<br>{best}',best:'最好成绩：{n} 步',newBest:'🎉 新纪录！',
+  next:'▶ 下一关',retry:'🔁 再玩一次',menu:'🗺️ 选关卡',done:'🏆 全部关卡完成！',back:'🏠 回到首页',bookTotal:'已收集 {n} / {m} 种 · 配对成功的兔兔会出现在这里',matched:'配对 {n} 次',
+  peekT:'👀 记住它们！',lockT:'先完成前面的关卡哦',pageT:'兔兔记忆翻牌 Bunny Memory - 免费儿童记忆力小游戏'},
+ en:{howBtn:'📖 How to play',howOk:'👍 Got it',gift:'🎁 Gift sent to Bunny Catcher: {g}',giftGo:'Claim it →',title:'Bunny Memory',sub:'Flip two matching bunny cards to clear them!',adv:'🗺️ Adventure',daily:'📅 Daily Challenge',bookBtn:'📖 Bunny Book',peek:'👀 Peek at the start',home:'🏠 Back',portal:'🎮 More games',more:'🐰 Also try "Bunny Catcher"',
+  foot:'Builds memory and focus · Free · No ads · Progress is saved in your browser',advInfo:'⭐ {s} / {m} stars',dailyNew:'Not played today · {d}-day streak',dailyDone:'Best today: {n} moves · {d}-day streak',bookInfo:'Collected {n} / {m}',
+  stars:'⭐ {s} / {m} stars in total',lv:'Level {n}',moves:'👣 {n} moves',pairs:'🃏 {a}/{b}',time:'⏱️ {t}',hint:'🔍 Hint ×{n}',
+  tw_look:'Bunnies that look alike',tw_swap:'🥕 Careful: after a few misses, cards secretly swap places!',tw_time:'⏱️ Finish within {t}s for the 3rd star',
+  combo:'Combo ×{n}!',swap:'🥕 Two cards secretly swapped places!',gold:'✨ You found the Golden Bunny!',
+  win:'Awesome!',winDaily:'Daily challenge complete!',stat:'{m} moves · {t} seconds<br>{best}',best:'Best: {n} moves',newBest:'🎉 New record!',
+  next:'▶ Next level',retry:'🔁 Play again',menu:'🗺️ Levels',done:'🏆 All levels complete!',back:'🏠 Home',bookTotal:'Collected {n} / {m} · bunnies you match show up here',matched:'Matched {n}×',
+  peekT:'👀 Remember them!',lockT:'Finish the earlier levels first',pageT:'Bunny Memory - Free Memory Matching Game for Kids'}};
+var $=function(id){return document.getElementById(id);};
+var GAME_ID='memo';
+var KEY='bunnymemo_v1',S={stars:{},best:{},book:{},daily:{},streak:0,last:'',park:{},sound:true,peek:true,how:0};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k in S)if(o&&o[k]!=null&&typeof o[k]===typeof S[k])S[k]=o[k];}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var lang='zh';
+try{var q=new URLSearchParams(location.search).get('lang'),st=localStorage.getItem('bc_site_lang');lang=(q==='en'||q==='zh')?q:(st==='en'||st==='zh')?st:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en');}catch(e){}
+function t(k,v){var s=(T[lang]||T.zh)[k]||k;if(v)for(var x in v)s=s.split('{'+x+'}').join(v[x]);return s;}
+function name(key){for(var i=0;i<BUN.length;i++)if(BUN[i][0]===key)return lang==='en'?BUN[i][2]:BUN[i][1];return key;}
+function applyLang(){
+ document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=t('pageT');
+ document.querySelectorAll('[data-t]').forEach(function(e){e.innerHTML=t(e.getAttribute('data-t'));});
+ document.querySelectorAll('[data-lang]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===lang);});
+ $('portal').href='/?lang='+lang;$('howBtn').setAttribute('href',lang==='en'?'en.html':'./');
+ refreshHome();if(cur==='sLevels')renderLevels();if(cur==='sBook')renderBook();if(G)hud();
+}
+/* ---------- sound ---------- */
+var AC=null;
+function tone(f,d,type,vol,delay){if(!S.sound)return;try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();}if(AC.state==='suspended')AC.resume();var o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+(delay||0);o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(vol||.08,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+d+.05);}catch(e){}}
+var SFX={flip:function(){tone(640,.07,'triangle',.05);},match:function(){tone(784,.12,'triangle',.07);tone(1175,.18,'triangle',.07,.09);},miss:function(){tone(260,.16,'sine',.06);tone(220,.18,'sine',.05,.1);},
+ win:function(){[523,659,784,1047].forEach(function(f,i){tone(f,.22,'triangle',.08,i*.12);});},combo:function(n){tone(880+n*80,.12,'square',.04);}};
+function syncSnd(){$('snd').textContent=S.sound?'🔊':'🔇';}
+/* ---------- helpers ---------- */
+function todayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function seeded(seed){var s=seed>>>0||1;return function(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function shuffle(a,r){r=r||Math.random;for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
+function starsFor(L,moves,secs,pairs){var s=1;if(moves<=Math.ceil(pairs*1.6)+1)s=3;else if(moves<=Math.ceil(pairs*2.3)+3)s=2;if(L&&L.t&&secs>L.t)s=Math.min(s,2);return s;}
+function starSum(){var s=0;for(var k in S.stars)s+=S.stars[k];return s;}
+var toastT=null;function toast(m,ms){var e=$('toast');e.innerHTML=m;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('on');},ms||1300);}
+/* ---------- screens ---------- */
+var cur='sHome';
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id);});cur=id;window.scrollTo(0,0);}
+function refreshHome(){
+ $('advInfo').textContent=t('advInfo',{s:starSum(),m:LV.length*3});
+ var dk=todayKey(),db=S.daily[dk];$('dailyInfo').textContent=db?t('dailyDone',{n:db,d:S.streak}):t('dailyNew',{d:S.streak});
+ $('bookInfo').textContent=t('bookInfo',{n:Object.keys(S.book).length,m:BUN.length});
+ $('optPeek').classList.toggle('on',!!S.peek);$('optPeek').textContent=(S.peek?'✅ ':'⬜ ')+t('peek');
+}
+function renderLevels(){
+ $('starTotal').textContent=t('stars',{s:starSum(),m:LV.length*3});
+ var h='',nextOpen=-1;
+ LV.forEach(function(L,i){var n=i+1,got=S.stars[n]||0,open=n===1||(S.stars[n-1]||0)>0;if(open&&!got&&nextOpen<0)nextOpen=n;
+  h+='<button class="lv'+(open?'':' lock')+(open&&!got&&nextOpen===n?' next':'')+'" data-lv="'+n+'"><b>'+(open?n:'🔒')+'</b><small>'+L.c+'×'+L.r+(L.tw==='swap'?' 🥕':'')+(L.t?' ⏱️':'')+'</small><i>'+'⭐'.repeat(got)+'<span style="opacity:.2">'+'⭐'.repeat(3-got)+'</span></i></button>';});
+ $('levels').innerHTML=h;
+}
+function renderBook(){
+ $('bookTotal').textContent=t('bookTotal',{n:Object.keys(S.book).length,m:BUN.length});
+ $('book').innerHTML=BUN.map(function(b){var n=S.book[b[0]]||0;return '<div class="bk'+(n?'':' no')+'"><img loading="lazy" src="assets/b_'+b[0]+'.webp" alt=""><b>'+(n?name(b[0]):'？？？')+'</b><small>'+(n?t('matched',{n:n}):'')+'</small></div>';}).join('');
+}
+/* ---------- game ---------- */
+var G=null,timer=null;
+function startLevel(n,daily){
+ var L,r=Math.random,keys;
+ if(daily){r=seeded(hash(todayKey()+'#memo'));L={c:5,r:4,daily:true};}
+ else L=LV[n-1];
+ var pairs=L.c*L.r/2;
+ if(L.tw==='look')keys=shuffle(LOOK.slice(),r).slice(0,pairs);
+ else{var pool=BUN.map(function(b){return b[0];}).filter(function(k){return k!=='gold';});keys=shuffle(pool,r).slice(0,pairs);if(daily||n>=5)keys[keys.length-1]='gold';}
+ var deck=shuffle(keys.concat(keys),r).map(function(k,i){return {k:k,id:i,done:false};});
+ G={n:n,L:L,daily:!!daily,deck:deck,pairs:pairs,found:0,moves:0,open:[],lock:false,combo:0,miss:0,hints:pairs>=8?3:2,t0:0,secs:0};
+ show('sGame');buildBoard();hud();
+ if(L.tw)toast(L.tw==='look'?t('tw_look'):t('tw_swap'),2200);else if(L.t)toast(t('tw_time',{t:L.t}),2200);
+ if(S.peek){G.lock=true;setTimeout(function(){if(!G)return;document.querySelectorAll('.card').forEach(function(c){c.classList.add('open');});toast(t('peekT'),1200);
+   setTimeout(function(){if(!G)return;document.querySelectorAll('.card').forEach(function(c){if(!c.classList.contains('done'))c.classList.remove('open');});G.lock=false;startClock();},1300+pairs*90);},350);}
+ else startClock();
+}
+function startClock(){clearInterval(timer);G.t0=Date.now();timer=setInterval(function(){if(!G)return;G.secs=Math.floor((Date.now()-G.t0)/1000);hud();},500);}
+function fit(){
+ if(!G)return;var L=G.L,W=Math.min(window.innerWidth-24,980),H=window.innerHeight-130,gap=8;
+ function size(c,r){return Math.min((W-gap*(c-1))/c,((H-gap*(r-1))/r)/1.22);}
+ var c=L.c,r=L.r;if(size(r,c)>size(c,r)){c=L.r;r=L.c;}
+ var cw=Math.max(40,Math.min(150,Math.floor(size(c,r))));
+ var b=$('board');b.style.gridTemplateColumns='repeat('+c+',var(--cw))';document.documentElement.style.setProperty('--cw',cw+'px');
+}
+function buildBoard(){
+ $('board').innerHTML=G.deck.map(function(d,i){return '<button class="card'+(d.k==='gold'?' gold':'')+'" data-i="'+i+'" aria-label="card"><div class="inner"><div class="face back">🥕</div><div class="face front"><img src="assets/b_'+d.k+'.webp" alt="" draggable="false"></div></div></button>';}).join('');
+ fit();
+}
+function cardEl(i){return document.querySelector('.card[data-i="'+i+'"]');}
+function hud(){
+ if(!G)return;
+ $('hLv').textContent=G.daily?t('daily'):t('lv',{n:G.n});
+ $('hMoves').textContent=t('moves',{n:G.moves});
+ $('hPairs').textContent=t('pairs',{a:G.found,b:G.pairs});
+ var te=$('hTime');if(G.L.t){te.hidden=false;var left=G.L.t-G.secs;te.textContent=t('time',{t:left>=0?left:'+'+(-left)});te.classList.toggle('warn',left<=15);}else te.hidden=true;
+ var hb=$('hint');hb.textContent=t('hint',{n:G.hints});hb.disabled=G.hints<=0;
+}
+function flip(i){
+ if(!G||G.lock)return;var d=G.deck[i];if(!d||d.done||G.open.indexOf(i)>=0)return;
+ cardEl(i).classList.add('open');SFX.flip();G.open.push(i);
+ if(G.open.length<2)return;
+ G.moves++;G.lock=true;var a=G.open[0],b=G.open[1];
+ if(G.deck[a].k===G.deck[b].k){
+  setTimeout(function(){
+   G.deck[a].done=G.deck[b].done=true;[a,b].forEach(function(x){var e=cardEl(x);e.classList.remove('open');e.classList.add('done');});
+   G.found++;G.combo++;G.open=[];G.lock=false;var k=G.deck[a].k;S.book[k]=(S.book[k]||0)+1;
+   SFX.match();if(G.combo>=2){SFX.combo(G.combo);toast(t('combo',{n:G.combo})+'<br><small>'+name(k)+'</small>');}else toast(k==='gold'?t('gold'):name(k),900);
+   if(k==='gold')burst(40);
+   hud();if(G.found===G.pairs)setTimeout(finish,550);
+  },320);
+ } else {
+  G.combo=0;G.miss++;
+  setTimeout(function(){[a,b].forEach(function(x){cardEl(x).classList.add('shake');});SFX.miss();},420);
+  setTimeout(function(){[a,b].forEach(function(x){var e=cardEl(x);e.classList.remove('open','shake');});G.open=[];G.lock=false;
+   if(G.L.tw==='swap'&&G.miss%4===0)swapTwo();hud();},950);
+ }
+ hud();
+}
+function swapTwo(){
+ var left=[];G.deck.forEach(function(d,i){if(!d.done)left.push(i);});if(left.length<4)return;
+ shuffle(left);var a=left[0],b=left[1],x=G.deck[a];G.deck[a]=G.deck[b];G.deck[b]=x;
+ [a,b].forEach(function(i){var e=cardEl(i);e.classList.toggle('gold',G.deck[i].k==='gold');e.querySelector('.front img').src='assets/b_'+G.deck[i].k+'.webp';e.animate&&e.animate([{transform:'scale(1)'},{transform:'scale(.85) rotate(-6deg)'},{transform:'scale(1)'}],{duration:450});});
+ toast(t('swap'),1500);
+}
+function useHint(){
+ if(!G||G.lock||G.hints<=0)return;G.hints--;G.lock=true;hud();
+ var hidden=[];G.deck.forEach(function(d,i){if(!d.done&&G.open.indexOf(i)<0)hidden.push(i);});
+ hidden.forEach(function(i){cardEl(i).classList.add('open');});
+ setTimeout(function(){hidden.forEach(function(i){cardEl(i).classList.remove('open');});G.lock=false;},1100);
+}
+function finish(){
+ clearInterval(timer);G.secs=Math.max(1,Math.floor((Date.now()-G.t0)/1000));
+ var L=G.L,s=starsFor(L,G.moves,G.secs,G.pairs),best,isNew=false,btns='';
+ if(G.daily){var dk=todayKey(),prev=S.daily[dk];if(!prev||G.moves<prev){S.daily[dk]=G.moves;isNew=!!prev;}best=S.daily[dk];
+  if(S.last!==dk){var y=new Date();y.setDate(y.getDate()-1);var yk=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();S.streak=S.last===yk?S.streak+1:1;S.last=dk;}
+  var keys=Object.keys(S.daily);if(keys.length>60){keys.sort(function(a,b){return new Date(a)-new Date(b);});keys.slice(0,keys.length-60).forEach(function(k){delete S.daily[k];});}
+  btns='<button class="big" data-act="daily">'+t('retry')+'</button><button class="big v" data-act="home">'+t('back')+'</button>';}
+ else{var n=G.n;if(s>(S.stars[n]||0))S.stars[n]=s;var pb=S.best[n];if(!pb||G.moves<pb){S.best[n]=G.moves;isNew=!!pb;}best=S.best[n];
+  btns=(n<LV.length?'<button class="big" data-act="next">'+t('next')+'</button>':'')+'<button class="big g" data-act="retry">'+t('retry')+'</button><button class="big v" data-act="levels">'+t('menu')+'</button>';}
+ var gifts=[];if(G.daily)gifts.push(parkSend('d:'+todayKey(),{u:5,b:2,s:1}));else{gifts.push(parkSend('lv'+G.n,{u:2+Math.ceil(G.n/3),b:1}));if(s===3)gifts.push(parkSend('s3:'+G.n,{s:1}));if(G.n===LV.length)gifts.push(parkSend('all',{u:10,b:5,o:{cat:'hat',id:'bunny'}}));}
+ save();
+ $('wT').textContent=G.daily?t('winDaily'):(G.n===LV.length&&!G.daily?t('done'):t('win'));
+ var sp=$('wStars').children;for(var i=0;i<3;i++)sp[i].classList.remove('on');
+ for(var j=0;j<s;j++)(function(j){setTimeout(function(){sp[j].classList.add('on');tone(700+j*200,.15,'triangle',.07);},300+j*280);})(j);
+ $('wStat').innerHTML=t('stat',{m:G.moves,t:G.secs,best:isNew?t('newBest'):t('best',{n:best})})+giftLine(gifts);
+ $('wBtns').innerHTML=btns;$('win').classList.add('on');SFX.win();burst(90);
+}
+
+/* ---------- Twinkle Park: send gifts to Bunny Catcher ---------- */
+function parkSend(id,item){if(!S.park)S.park={};if(S.park[id])return null;S.park[id]=1;
+ try{var box=JSON.parse(localStorage.getItem('tpp_inbox_v1')||'null');if(!box||!Array.isArray(box.items))box={items:[]};
+  item.id=id;item.f=GAME_ID;box.items.push(item);if(box.items.length>60)box.items=box.items.slice(-60);localStorage.setItem('tpp_inbox_v1',JSON.stringify(box));}catch(e){}
+ return item;}
+function giftLine(list){list=list.filter(Boolean);if(!list.length)return '';var b=0,s=0,o=false;list.forEach(function(i){b+=i.b||0;s+=i.s||0;if(i.o)o=true;});
+ return '<div class="gift">'+t('gift',{g:'🪙 +'+b+'🥕'+(s?' +'+s+'🎨':'')+(o?' +👒':'')})+' <a href="/bunny-catcher/play.html?lang='+lang+'">'+t('giftGo')+'</a></div>';}
+/* ---------- confetti ---------- */
+var cv=$('fx'),cx=cv.getContext('2d'),P=[],raf=0;
+function burst(n){cv.width=innerWidth;cv.height=innerHeight;var cols=['#ff8fb8','#7cc4ff','#5fd3a2','#ffd96b','#b9a2ff','#ffb48a'];
+ for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,sp=4+Math.random()*9;P.push({x:innerWidth/2,y:innerHeight*.35,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-6,r:Math.random()*6,w:6+Math.random()*6,c:cols[i%cols.length],l:60+Math.random()*50,e:i%7===0?'🥕':i%5===0?'⭐':null});}
+ if(!raf)raf=requestAnimationFrame(step);}
+function step(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(function(p){return p.l>0;});
+ P.forEach(function(p){p.l--;p.vy+=.28;p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.r+=.15;cx.globalAlpha=Math.min(1,p.l/30);if(p.e){cx.font='20px sans-serif';cx.fillText(p.e,p.x,p.y);}else{cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);cx.restore();}});
+ cx.globalAlpha=1;raf=P.length?requestAnimationFrame(step):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height);}
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+ var el=e.target.closest?e.target.closest('button'):null;if(!el)return;
+ if(el.hasAttribute('data-lang')){lang=el.getAttribute('data-lang');try{localStorage.setItem('bc_site_lang',lang);var u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);}catch(_){}applyLang();return;}
+ if(el.id==='snd'){S.sound=!S.sound;save();syncSnd();return;}
+ if(el.id==='optPeek'){S.peek=!S.peek;save();refreshHome();return;}
+ var go=el.getAttribute('data-go');
+ if(go==='levels'){renderLevels();show('sLevels');return;}
+ if(go==='book'){renderBook();show('sBook');return;}
+ if(go==='home'){refreshHome();show('sHome');return;}
+ if(go==='daily'){startLevel(0,true);return;}
+ var lv=el.getAttribute('data-lv');
+ if(lv){var n=+lv;if(n===1||(S.stars[n-1]||0)>0)startLevel(n);else toast(t('lockT'));return;}
+ if(el.classList.contains('card')){flip(+el.getAttribute('data-i'));return;}
+ if(el.id==='hint'){useHint();return;}
+ if(el.id==='quit'){clearInterval(timer);var wasDaily=G&&G.daily;G=null;if(wasDaily){refreshHome();show('sHome');}else{renderLevels();show('sLevels');}return;}
+ var act=el.getAttribute('data-act');
+ if(act){$('win').classList.remove('on');var n2=G?G.n:1;G=null;
+  if(act==='next')startLevel(n2+1);else if(act==='retry')startLevel(n2);else if(act==='daily')startLevel(0,true);
+  else if(act==='levels'){renderLevels();show('sLevels');}else{refreshHome();show('sHome');}}
+});
+window.addEventListener('resize',fit);
+window.__memo={starsFor:starsFor,LV:LV,S:S,t:t,startLevel:startLevel,flip:flip,get G(){return G;}};
+syncSnd();applyLang();
+})();
+</script>
+</body>
+</html>

@@ -22,7 +22,7 @@ window.GAMES = [
     cover_en: 'assets/bunny-maze-en.jpg',
     icon: 'assets/bunny-maze-icon.png',
     status: 'live',
-    isNew: true,
+    isNew: false,
     ages: '4–10',
     players: '1',
     zh: { title: '兔兔回家迷宫', desc: '带迷路的小兔子穿过树篱迷宫回家！路上捡胡萝卜、找钥匙开栅栏，还有夜晚迷雾关卡和每日迷宫，锻炼空间感。', tags: ['益智', '迷宫', '每日挑战'] },
@@ -55,5 +55,47 @@ window.GAMES = [
     players: '1–2',
     zh: { title: '抓兔子大作战', desc: '当上兔兔救助站的救兔队长，抓回森林里的流浪兔，帮它们找到温暖的新家。21 种萌兔、天气昼夜、兔王挑战。', tags: ['救助经营', '收集', '双人同屏'] },
     en: { title: 'Bunny Catcher', desc: 'Become the captain of the Bunny Rescue Station: catch lost bunnies and find them loving homes. 21 breeds, weather, a Bunny King challenge.', tags: ['Rescue & Manage', 'Collecting', '2 Players'] }
+  },
+  {
+    id: 'garden-guard',
+    play: '/garden-guard/play.html?lang={lang}',
+    home: { zh: '/garden-guard/', en: '/garden-guard/en.html' },
+    cover: 'assets/garden-guard.jpg',
+    cover_en: 'assets/garden-guard-en.jpg',
+    icon: 'assets/garden-guard-icon.png',
+    status: 'live',
+    isNew: true,
+    ages: '5–12',
+    players: '1',
+    zh: { title: '花园保卫战', desc: '虫虫要来偷吃草莓啦！建造 6 种防御塔守住花园，16 块花园、6 种场景、下雨技能和无尽模式，锻炼规划和策略。', tags: ['策略', '塔防', '无尽模式']} ,
+    en: {'title': 'Garden Guard', 'desc': 'The bugs are coming for the strawberries! Build 6 kinds of towers across 16 gardens and 6 scenes, with a rain skill and Endless Mode.', 'tags': ['Strategy', 'Tower Defense', 'Endless Mode']}
+  },
+  {
+    id: 'bunny-link',
+    play: '/bunny-link/play.html?lang={lang}',
+    home: { zh: '/bunny-link/', en: '/bunny-link/en.html' },
+    cover: 'assets/bunny-link.jpg',
+    cover_en: 'assets/bunny-link-en.jpg',
+    icon: 'assets/bunny-link-icon.png',
+    status: 'live',
+    isNew: true,
+    ages: '3–10',
+    players: '1',
+    zh: { title: '兔兔连连看', desc: '找到两张一样的兔兔牌，能用最多拐两个弯的线连上就消掉！15 关从 6 对牌开始，有提示、自动洗牌、每日挑战和兔兔图鉴。', tags: ['益智', '连连看', '每日挑战'] },
+    en: { title: 'Bunny Link', desc: 'Find two matching bunny tiles and link them with a line of up to two turns to pop them! 15 levels from just 6 pairs, with hints, shuffles, a daily challenge and a bunny book.', tags: ['Puzzle', 'Matching', 'Daily Challenge'] }
+  },
+  {
+    id: 'fruit-pop',
+    play: '/fruit-pop/play.html?lang={lang}',
+    home: { zh: '/fruit-pop/', en: '/fruit-pop/en.html' },
+    cover: 'assets/fruit-pop.jpg',
+    cover_en: 'assets/fruit-pop-en.jpg',
+    icon: 'assets/fruit-pop-icon.png',
+    status: 'live',
+    isNew: true,
+    ages: '4–10',
+    players: '1',
+    zh: { title: '水果消消乐', desc: '三个一样的水果连成一排就消掉！连 4 变条纹、L/T 形变炸弹、连 5 变彩虹球。15 关加轻松模式，有提示、自动洗牌。', tags: ['益智', '三消', '轻松模式'] },
+    en: { title: 'Fruit Pop', desc: 'Line up three matching fruits to pop them! Match 4 for stripes, L/T for bombs, 5 for a rainbow. 15 levels plus Relax mode, with hints and auto-shuffle.', tags: ['Puzzle', 'Match 3', 'Relax Mode'] }
   }
 ];

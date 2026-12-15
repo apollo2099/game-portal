@@ -108,7 +108,7 @@ h1.logo{font-size:clamp(34px,8vw,58px);font-weight:900;text-align:center;margin-
   <div class="stotal" style="margin-top:12px" id="homeTitle"></div>
   <div class="home-row" id="homeRow"></div>
   <a class="big v" id="howBtn" href="./" data-t="howBtn" style="text-decoration:none;display:inline-block;text-align:center">📖 玩法介绍</a>
-  <p class="foot"><span data-t="howto">⌨️ 方向键 / WASD 移动 · 📱 滑动或点一下格子，兔兔会自己走过去</span><br><span data-t="foot">锻炼空间感和观察力 · 免费 · 无广告 · 进度保存在你的浏览器里</span><br><a href="/bunny-memory/" data-t="more1">🃏 兔兔记忆翻牌</a> · <a href="/bunny-catcher/" data-t="more2">🐰 抓兔子大作战</a></p>
+  <p class="foot"><span data-t="howto">⌨️ 方向键 / WASD 移动 · 📱 手机上滑动或按方向键，兔兔会沿小路跑到下一个岔路口</span><br><span data-t="foot">锻炼空间感和观察力 · 免费 · 无广告 · 进度保存在你的浏览器里</span><br><a href="/bunny-memory/" data-t="more1">🃏 兔兔记忆翻牌</a> · <a href="/bunny-catcher/" data-t="more2">🐰 抓兔子大作战</a></p>
 </section>
 
 <section class="screen" id="sLevels">
@@ -157,7 +157,7 @@ var BUN=[['spot','英国斑点兔','English Spot'],['pup','荷兰侏儒兔','Net
 /* w, h, twist: g = gate & key, f = fog */
 var LV=[[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[9,9,'g'],[11,11,'g'],[11,11,'f'],[13,13],[13,13,'g'],[13,13,'f'],[14,14,'gf'],[16,16,'gf']];
 var T={zh:{park:'闪闪乐园',howBtn:'📖 玩法介绍',howOk:'👍 知道了',petDaily:'🐾 今天带着你在「抓兔子大作战」里的兔兔「{n}」回家！',gift:'🎁 礼物已送到「抓兔子大作战」：{g}',giftGo:'去领取 →',title:'兔兔回家迷宫',sub:'小兔子迷路啦！带它穿过树篱迷宫，回到温暖的家～',adv:'🗺️ 冒险模式',daily:'📅 每日迷宫',home:'🏠 返回',portal:'🎮 更多游戏',
- howto:'⌨️ 方向键 / WASD 移动 · 📱 滑动或点一下格子，兔兔会自己走过去',foot:'锻炼空间感和观察力 · 免费 · 无广告 · 进度保存在你的浏览器里',more1:'🃏 兔兔记忆翻牌',more2:'🐰 抓兔子大作战',
+ howto:'⌨️ 方向键 / WASD 移动 · 📱 手机上滑动或按方向键，兔兔会沿小路跑到下一个岔路口',foot:'锻炼空间感和观察力 · 免费 · 无广告 · 进度保存在你的浏览器里',more1:'🃏 兔兔记忆翻牌',more2:'🐰 抓兔子大作战',
  advInfo:'⭐ {s} / {m} 颗星',dailyNew:'今天还没玩 · 连续 {d} 天',dailyDone:'今天最快 {n} 秒 · 连续 {d} 天',homeTitle:'🏠 已经送回家的兔兔：{n} / {m}',
  stars:'⭐ 一共 {s} / {m} 颗星 · 捡到胡萝卜越多，星星越多',lv:'第 {n} 关',car:'🥕 {a}/{b}',time:'⏱️ {t} 秒',hint:'🧭 指路 ×{n}',
  goal:'带{b}回家 🏠',goalKey:'先找到 🔑 钥匙，才能打开 🚧 栅栏！',goalFog:'🌙 天黑了，只看得见身边哦',
@@ -166,7 +166,7 @@ var T={zh:{park:'闪闪乐园',howBtn:'📖 玩法介绍',howOk:'👍 知道了'
  next:'▶ 下一关',retry:'🔁 再玩一次',menu:'🗺️ 选关卡',done:'🏆 全部关卡完成！',back:'🏠 回到首页',lockT:'先完成前面的关卡哦',
  tagG:'🔑',tagF:'🌙',pageT:'兔兔回家迷宫 Bunny Maze - 免费儿童迷宫小游戏'},
  en:{park:'Twinkle Park',howBtn:'📖 How to play',howOk:'👍 Got it',petDaily:'🐾 Today you\'re bringing your Bunny Catcher buddy "{n}" home!',gift:'🎁 Gift sent to Bunny Catcher: {g}',giftGo:'Claim it →',title:'Bunny Maze',sub:'A little bunny is lost! Lead it through the hedge maze back to its cozy home~',adv:'🗺️ Adventure',daily:'📅 Daily Maze',home:'🏠 Back',portal:'🎮 More games',
- howto:'⌨️ Arrow keys / WASD to move · 📱 Swipe, or tap a square and the bunny walks there',foot:'Builds spatial skills and observation · Free · No ads · Progress is saved in your browser',more1:'🃏 Bunny Memory',more2:'🐰 Bunny Catcher',
+ howto:'⌨️ Arrow keys / WASD to move · 📱 On phones, swipe or use the arrow pad — the bunny runs to the next fork',foot:'Builds spatial skills and observation · Free · No ads · Progress is saved in your browser',more1:'🃏 Bunny Memory',more2:'🐰 Bunny Catcher',
  advInfo:'⭐ {s} / {m} stars',dailyNew:'Not played today · {d}-day streak',dailyDone:'Best today: {n}s · {d}-day streak',homeTitle:'🏠 Bunnies brought home: {n} / {m}',
  stars:'⭐ {s} / {m} stars · more carrots = more stars',lv:'Level {n}',car:'🥕 {a}/{b}',time:'⏱️ {t}s',hint:'🧭 Show way ×{n}',
  goal:'Bring the {b} home 🏠',goalKey:'Find the 🔑 key first to open the 🚧 gate!',goalFog:'🌙 It\'s night, you can only see nearby',
@@ -308,9 +308,14 @@ function tick(dt){
 }
 function useHint(){if(!G||G.done||G.hints<=0)return;var Z=G.Z,target=(Z.gate>=0&&!G.hasKey)?Z.key:Z.home;
  var B=bfs(Z,G.pos,G.hasKey?-1:Z.gate),p=pathTo(B,target);if(!p)return;G.hints--;G.show=p;G.showT=2.6;hud();}
-function tapCell(c){if(!G||G.done)return;var Z=G.Z;if(c===G.pos)return;var B=bfs(Z,G.pos,G.hasKey?-1:Z.gate),p=pathTo(B,c);
- if(!p){if(Z.gate>=0&&!G.hasKey&&pathTo(bfs(Z,G.pos,-1),c))toast(t('gate'));else toast(t('noPath'),800);return;}
- G.run=-1;p.shift();G.queue=p;if(!G.anim){var nx=G.queue.shift();tryStep(dirTo(G.pos,nx));}}
+function tapCell(c){if(!G||G.done)return;var Z=G.Z,w=Z.w;if(c===G.pos)return;
+ var px=G.pos%w,py=G.pos/w|0,cx=c%w,cy=c/w|0,dx=cx-px,dy=cy-py;
+ if((dx===0||dy===0)&&Math.abs(dx+dy)>1){var k=dx>0?1:dx<0?3:dy>0?2:0,cur=G.pos,q=[],ok=true;
+  while(cur!==c){var nx=nbr(Z,cur,k);if(nx<0||(nx===Z.gate&&!G.hasKey)){ok=false;break;}q.push(nx);cur=nx;}
+  if(ok){G.run=-1;G.queue=q;if(!G.anim){tryStep(dirTo(G.pos,G.queue.shift()));}return;}}
+ var a=Math.abs(dx)>=Math.abs(dy)?(dx>0?1:3):(dy>0?2:0),b=Math.abs(dx)>=Math.abs(dy)?(dy>0?2:dy<0?0:-1):(dx>0?1:dx<0?3:-1);
+ var k2=nbr(Z,G.pos,a)>=0?a:(b>=0&&nbr(Z,G.pos,b)>=0?b:a);
+ G.queue=[];G.run=k2;if(!G.anim&&!tryStep(k2))G.run=-1;}
 function finish(){
  G.done=true;G.secs=Math.max(1,Math.floor((Date.now()-G.t0)/1000));
  var s=1+(G.got>=2?1:0)+(G.got===3?1:0),best,isNew=false,btns='';S.home[G.bunny]=(S.home[G.bunny]||0)+1;
@@ -390,10 +395,9 @@ addEventListener('keydown',function(e){if(cur!=='sGame'||!G)return;var k=KD[e.co
 addEventListener('keyup',function(e){if(G&&KD[e.code]===G.held)G.held=-1;});
 addEventListener('blur',function(){if(G)G.held=-1;});
 var ps=null;
-cv.addEventListener('pointerdown',function(e){ps={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+cv.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'){ps=null;return;}ps={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId);}catch(_){}});
 cv.addEventListener('pointerup',function(e){if(!ps||!G)return;var dx=e.clientX-ps.x,dy=e.clientY-ps.y;ps=null;
- if(Math.hypot(dx,dy)>24){var k=Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0);G.queue=[];G.run=k;if(!G.anim&&!tryStep(k))G.run=-1;}
- else{var r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/CS),y=Math.floor((e.clientY-r.top)/CS);if(x>=0&&y>=0&&x<G.Z.w&&y<G.Z.h)tapCell(y*G.Z.w+x);}});
+ if(Math.hypot(dx,dy)>24){var k=Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0);G.queue=[];G.run=k;if(!G.anim&&!tryStep(k))G.run=-1;}});
 document.querySelectorAll('.pad button').forEach(function(b){var k=+b.getAttribute('data-dir');
  b.addEventListener('pointerdown',function(e){e.preventDefault();if(!G)return;G.queue=[];G.run=-1;G.held=k;tryStep(k);});
  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,function(){if(G&&G.held===k)G.held=-1;});});});

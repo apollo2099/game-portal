@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ff8fb8">
 <link rel="canonical" href="https://games.toolkitpal.com/bunny-memory/play.html">
 <link rel="alternate" hreflang="zh-CN" href="https://games.toolkitpal.com/bunny-memory/play.html?lang=zh">
-<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/bunny-memory/play.html?lang=en">
+<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/bunny-memory/play.html">
 <link rel="alternate" hreflang="x-default" href="https://games.toolkitpal.com/bunny-memory/play.html">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -110,7 +110,7 @@ h1.logo{font-size:clamp(34px,8vw,58px);font-weight:900;text-align:center;margin-
 <div class="top">
   <a class="back" id="portal" href="/" title="闪闪乐园 Twinkle Park"><img src="../assets/logo-mark-192.png" alt="" width="28" height="28"><span data-t="park">闪闪乐园</span></a><span class="crumb">›&nbsp;<a href="./" id="crumbGame" data-t="title"></a></span>
   <span class="sp"></span>
-  <div class="pill" role="group" aria-label="Language"><button data-lang="zh">中文</button><button data-lang="en">EN</button></div>
+  <div class="pill" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
   <button class="ibtn" id="snd" aria-label="sound">🔊</button>
 </div>
 
@@ -213,7 +213,7 @@ function applyLang(){
  document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=t('pageT');
  document.querySelectorAll('[data-t]').forEach(function(e){e.innerHTML=t(e.getAttribute('data-t'));});
  document.querySelectorAll('[data-lang]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===lang);});
- $('portal').href='/?lang='+lang;$('howBtn').setAttribute('href',lang==='en'?'en.html':'./');$('crumbGame').setAttribute('href',lang==='en'?'en.html':'./');
+ $('portal').href=(lang==='en'?'/':'/zh.html');$('howBtn').setAttribute('href',lang==='en'?'./':'zh.html');$('crumbGame').setAttribute('href',lang==='en'?'./':'zh.html');
  refreshHome();if(cur==='sLevels')renderLevels();if(cur==='sBook')renderBook();if(G)hud();
 }
 /* ---------- sound ---------- */

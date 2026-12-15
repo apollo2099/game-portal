@@ -17,7 +17,7 @@ window.GAMES = [
   {
     id: 'bunny-maze',
     play: '/bunny-maze/play.html?lang={lang}',
-    home: { zh: '/bunny-maze/', en: '/bunny-maze/en.html' },
+    home: { zh: '/bunny-maze/zh.html', en: '/bunny-maze/' },
     cover: 'assets/bunny-maze.jpg',
     cover_en: 'assets/bunny-maze-en.jpg',
     icon: 'assets/bunny-maze-icon.png',
@@ -31,7 +31,7 @@ window.GAMES = [
   {
     id: 'bunny-memory',
     play: '/bunny-memory/play.html?lang={lang}',
-    home: { zh: '/bunny-memory/', en: '/bunny-memory/en.html' },
+    home: { zh: '/bunny-memory/zh.html', en: '/bunny-memory/' },
     cover: 'assets/bunny-memory.jpg',
     cover_en: 'assets/bunny-memory-en.jpg',
     icon: 'assets/bunny-memory-icon.png',
@@ -45,7 +45,7 @@ window.GAMES = [
   {
     id: 'bunny-catcher',
     play: '/bunny-catcher/play.html?lang={lang}',
-    home: { zh: '/bunny-catcher/', en: '/bunny-catcher/en.html' },
+    home: { zh: '/bunny-catcher/zh.html', en: '/bunny-catcher/' },
     cover: 'assets/bunny-catcher.jpg',
     cover_en: 'assets/bunny-catcher-en.jpg',
     icon: 'assets/bunny-catcher-icon.png',
@@ -59,7 +59,7 @@ window.GAMES = [
   {
     id: 'garden-guard',
     play: '/garden-guard/play.html?lang={lang}',
-    home: { zh: '/garden-guard/', en: '/garden-guard/en.html' },
+    home: { zh: '/garden-guard/zh.html', en: '/garden-guard/' },
     cover: 'assets/garden-guard.jpg',
     cover_en: 'assets/garden-guard-en.jpg',
     icon: 'assets/garden-guard-icon.png',
@@ -73,7 +73,7 @@ window.GAMES = [
   {
     id: 'bunny-link',
     play: '/bunny-link/play.html?lang={lang}',
-    home: { zh: '/bunny-link/', en: '/bunny-link/en.html' },
+    home: { zh: '/bunny-link/zh.html', en: '/bunny-link/' },
     cover: 'assets/bunny-link.jpg',
     cover_en: 'assets/bunny-link-en.jpg',
     icon: 'assets/bunny-link-icon.png',
@@ -87,7 +87,7 @@ window.GAMES = [
   {
     id: 'fruit-pop',
     play: '/fruit-pop/play.html?lang={lang}',
-    home: { zh: '/fruit-pop/', en: '/fruit-pop/en.html' },
+    home: { zh: '/fruit-pop/zh.html', en: '/fruit-pop/' },
     cover: 'assets/fruit-pop.jpg',
     cover_en: 'assets/fruit-pop-en.jpg',
     icon: 'assets/fruit-pop-icon.png',

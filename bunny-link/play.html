@@ -6,8 +6,8 @@
 <title>兔兔连连看 Bunny Link · 闪闪乐园 | 免费儿童连连看小游戏</title>
 <meta name="description" content="兔兔连连看：找到两张一样的牌，用不超过两个拐弯的线连起来就能消掉！薄荷兔、布丁兔、胡萝卜、草莓排排站，15 个关卡从 4×3 小棋盘慢慢变大，有提示、会自动洗牌、没有失败惩罚，还有每日挑战和兔兔图鉴，适合 3–10 岁。免费、无广告，打开网页就能玩。Bunny Link: a free tile-matching link game for kids.">
 <link rel="canonical" href="https://games.toolkitpal.com/bunny-link/play.html">
-<link rel="alternate" hreflang="zh" href="https://games.toolkitpal.com/bunny-link/play.html">
-<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/bunny-link/play.html?lang=en">
+<link rel="alternate" hreflang="zh" href="https://games.toolkitpal.com/bunny-link/play.html?lang=zh">
+<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/bunny-link/play.html">
 <link rel="alternate" hreflang="x-default" href="https://games.toolkitpal.com/bunny-link/play.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="闪闪乐园 Twinkle Park">
@@ -100,7 +100,7 @@ h1.logo{font-size:clamp(38px,9vw,62px);font-weight:900;text-align:center;margin-
 <div class="top">
   <a class="back" id="portal" href="/" title="闪闪乐园 Twinkle Park"><img src="../assets/logo-mark-192.png" alt="" width="28" height="28"><span data-t="park">闪闪乐园</span></a><span class="crumb">›&nbsp;<a href="./" id="crumbGame" data-t="title">兔兔连连看</a></span>
   <span class="sp"></span>
-  <div class="pill" role="group" aria-label="Language"><button data-lang="zh">中文</button><button data-lang="en">EN</button></div>
+  <div class="pill" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
   <button class="ibtn" id="snd" aria-label="sound">🔊</button>
 </div>
 
@@ -475,7 +475,7 @@ function fixLinks(){if(location.protocol!=='file:')return;
 function applyLang(){document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=t('pageT');
  document.querySelectorAll('[data-t]').forEach(function(e){e.innerHTML=t(e.getAttribute('data-t'));});
  document.querySelectorAll('[data-lang]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===lang);});
- $('portal').setAttribute('href','/?lang='+lang);$('howBtn').setAttribute('href',lang==='en'?'en.html':'./');$('crumbGame').setAttribute('href',lang==='en'?'en.html':'./');
+ $('portal').setAttribute('href',(lang==='en'?'/':'/zh.html'));$('howBtn').setAttribute('href',lang==='en'?'./':'zh.html');$('crumbGame').setAttribute('href',lang==='en'?'./':'zh.html');
  refreshHome();if(cur==='sLevels')renderLevels();if(cur==='sDex')renderDex();if(G){G.hk='';hud();$('tip').innerHTML=G.slide?t('tipSlide_'+G.slide):t('tip');}fixLinks();}
 
 /* ---------- input ---------- */

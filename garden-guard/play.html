@@ -6,8 +6,8 @@
 <title>花园保卫战 · 闪闪乐园 | 免费儿童塔防小游戏</title>
 <meta name="description" content="花园保卫战：虫虫要来偷吃草莓啦！建造水枪塔、泡泡塔、向日葵炮、冰冻塔、星星塔和闪电塔，把毛毛虫、蜗牛、瓢虫吓跑。16 块花园、6 种场景（春日、秋天、海边、雪地、夜晚、糖果）加无尽模式、可升级的防御塔，免费、无广告，打开网页就能玩。">
 <link rel="canonical" href="https://games.toolkitpal.com/garden-guard/play.html">
-<link rel="alternate" hreflang="zh" href="https://games.toolkitpal.com/garden-guard/play.html">
-<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/garden-guard/play.html?lang=en">
+<link rel="alternate" hreflang="zh" href="https://games.toolkitpal.com/garden-guard/play.html?lang=zh">
+<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/garden-guard/play.html">
 <link rel="alternate" hreflang="x-default" href="https://games.toolkitpal.com/garden-guard/play.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="花园保卫战 · 闪闪乐园">
@@ -107,7 +107,7 @@ canvas{display:block;touch-action:none}
   <a class="back" id="portal" href="/" title="闪闪乐园 Twinkle Park"><img src="../assets/logo-mark-192.png" alt="" width="28" height="28"><span data-t="park">闪闪乐园</span></a>
   <span class="crumb">›&nbsp;<a href="./" id="crumbGame" data-t="title" style="color:inherit;text-decoration:none">花园保卫战</a></span>
   <div class="sp"></div>
-  <div class="lang"><button data-lang="zh">中文</button><button data-lang="en">EN</button></div>
+  <div class="lang"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
   <button class="ibtn" id="snd" aria-label="sound">🔊</button>
 </div>
 
@@ -657,7 +657,7 @@ function applyLang(){document.documentElement.lang=lang==='en'?'en':'zh-CN';docu
  var els=document.querySelectorAll('[data-t]');for(var i=0;i<els.length;i++)els[i].textContent=t(els[i].getAttribute('data-t'));
  var lb=document.querySelectorAll('[data-lang]');for(i=0;i<lb.length;i++)lb[i].classList.toggle('on',lb[i].getAttribute('data-lang')===lang);
  syncCrumb();refreshHome();if(cur==='sLevels')renderLevels();if(G){renderBar();if(G.li===0&&G.wave<0){G.baseTip=t('tipStart');tip(G.baseTip);}}hk='';}
-function syncCrumb(){var il=$('introLink'),hr=location.protocol==='file:'?(lang==='en'?'en.html':'index.html'):(lang==='en'?'en.html':'./');if(il)il.setAttribute('href',hr);var a=$('crumbGame');if(a)a.setAttribute('href',location.protocol==='file:'?(lang==='en'?'en.html':'index.html'):(lang==='en'?'en.html':'./'));}
+function syncCrumb(){$('portal').setAttribute('href',location.protocol==='file:'?(lang==='en'?'../index.html':'../zh.html'):(lang==='en'?'/':'/zh.html'));var il=$('introLink'),hr=location.protocol==='file:'?(lang==='en'?'index.html':'zh.html'):(lang==='en'?'./':'zh.html');if(il)il.setAttribute('href',hr);var a=$('crumbGame');if(a)a.setAttribute('href',location.protocol==='file:'?(lang==='en'?'index.html':'zh.html'):(lang==='en'?'./':'zh.html'));}
 function syncSnd(){$('snd').textContent=S.sound?'🔊':'🔇';}
 document.addEventListener('click',function(e){var el=e.target.closest?e.target.closest('button'):null;if(!el)return;if(el.blur)el.blur();
  if(el.hasAttribute('data-lang')){lang=el.getAttribute('data-lang');try{localStorage.setItem('bc_site_lang',lang);var u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);}catch(_){}applyLang();return;}

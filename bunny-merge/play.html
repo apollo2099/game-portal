@@ -7,8 +7,8 @@
 <title>兔兔合合乐 Bunny Merge · 闪闪乐园 | 免费儿童版 2048 合成小游戏</title>
 <meta name="description" content="兔兔合合乐：儿童版 2048！滑一滑，把两个一样的推到一起，从胡萝卜种子一路合成小奶兔、薄荷兔、彩虹兔、星星兔，直到兔兔王冠。11 个可爱角色图鉴、撤销 3 次、新手提示，3×3 / 4×4 / 5×5 三种棋盘。免费、无广告、打开网页就能玩。Bunny Merge: a free kids' 2048 merge game.">
 <link rel="canonical" href="https://games.toolkitpal.com/bunny-merge/play.html">
-<link rel="alternate" hreflang="zh" href="https://games.toolkitpal.com/bunny-merge/play.html">
-<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/bunny-merge/play.html?lang=en">
+<link rel="alternate" hreflang="zh" href="https://games.toolkitpal.com/bunny-merge/play.html?lang=zh">
+<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/bunny-merge/play.html">
 <link rel="alternate" hreflang="x-default" href="https://games.toolkitpal.com/bunny-merge/play.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="闪闪乐园 Twinkle Park">
@@ -107,7 +107,7 @@ h1.logo{font-size:clamp(34px,8.5vw,60px);font-weight:900;text-align:center;margi
 <div class="top">
   <a class="back" id="portal" href="/" title="闪闪乐园 Twinkle Park"><img src="../assets/logo-mark-192.png" alt="" width="28" height="28"><span data-t="park">闪闪乐园</span></a><span class="crumb">›&nbsp;<a href="./" id="crumbGame" data-t="title">兔兔合合乐</a></span>
   <span class="sp"></span>
-  <div class="lang" role="group" aria-label="Language"><button data-lang="zh">中文</button><button data-lang="en">EN</button></div>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
   <button class="ibtn" id="snd" aria-label="sound">🔊</button>
 </div>
 
@@ -325,8 +325,8 @@ function refreshHome(){var h='';MODES.forEach(function(m,i){var s=S.games[m.n],c
 function applyLang(){document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=t('pageT');
  var els=document.querySelectorAll('[data-t]');for(var i=0;i<els.length;i++)els[i].innerHTML=t(els[i].getAttribute('data-t'));
  var lb=document.querySelectorAll('[data-lang]');for(i=0;i<lb.length;i++)lb[i].classList.toggle('on',lb[i].getAttribute('data-lang')===lang);
- var info=lang==='en'?'en.html':(IS_FILE?'index.html':'./');
- $('portal').setAttribute('href',IS_FILE?(lang==='en'?'../en.html':'../index.html'):'/?lang='+lang);$('crumbGame').setAttribute('href',info);$('howBtn').setAttribute('href',info);
+ var info=lang==='en'?(IS_FILE?'index.html':'./'):'zh.html';
+ $('portal').setAttribute('href',IS_FILE?(lang==='en'?'../index.html':'../zh.html'):(lang==='en'?'/':'/zh.html'));$('crumbGame').setAttribute('href',info);$('howBtn').setAttribute('href',info);
  if(cur==='sHome')refreshHome();if(G)hud();if(G&&!S.how)tip(t('tip0'));}
 
 /* ---------- drawing ---------- */

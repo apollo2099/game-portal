@@ -6,8 +6,8 @@
 <title>水果消消乐 Fruit Pop · 闪闪乐园 | 免费儿童三消小游戏</title>
 <meta name="description" content="水果消消乐：把三个一样的水果连成一排就能消掉！草莓、橙子、香蕉、西瓜、葡萄、蓝莓排排站，连 4 个变条纹、L/T 形变炸弹、连 5 个变彩虹球。15 个关卡加不限步数的轻松模式，有提示、会自动洗牌、没有失败惩罚，适合 4–10 岁。免费、无广告，打开网页就能玩。Fruit Pop: a free match-3 game for kids.">
 <link rel="canonical" href="https://games.toolkitpal.com/fruit-pop/play.html">
-<link rel="alternate" hreflang="zh" href="https://games.toolkitpal.com/fruit-pop/play.html">
-<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/fruit-pop/play.html?lang=en">
+<link rel="alternate" hreflang="zh" href="https://games.toolkitpal.com/fruit-pop/play.html?lang=zh">
+<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/fruit-pop/play.html">
 <link rel="alternate" hreflang="x-default" href="https://games.toolkitpal.com/fruit-pop/play.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="闪闪乐园 Twinkle Park">
@@ -97,7 +97,7 @@ h1.logo{font-size:clamp(38px,9vw,62px);font-weight:900;text-align:center;margin-
 <div class="top">
   <a class="back" id="portal" href="/" title="闪闪乐园 Twinkle Park"><img src="../assets/logo-mark-192.png" alt="" width="28" height="28"><span data-t="park">闪闪乐园</span></a><span class="crumb">›&nbsp;<a href="./" id="crumbGame" data-t="title">水果消消乐</a></span>
   <span class="sp"></span>
-  <div class="pill" role="group" aria-label="Language"><button data-lang="zh">中文</button><button data-lang="en">EN</button></div>
+  <div class="pill" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
   <button class="ibtn" id="snd" aria-label="sound">🔊</button>
 </div>
 
@@ -571,7 +571,7 @@ function fixLinks(){if(location.protocol!=='file:')return;
 function applyLang(){document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=t('pageT');
  document.querySelectorAll('[data-t]').forEach(function(e){e.innerHTML=t(e.getAttribute('data-t'));});
  document.querySelectorAll('[data-lang]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===lang);});
- $('portal').setAttribute('href','/?lang='+lang);$('howBtn').setAttribute('href',lang==='en'?'en.html':'./');$('crumbGame').setAttribute('href',lang==='en'?'en.html':'./');
+ $('portal').setAttribute('href',(lang==='en'?'/':'/zh.html'));$('howBtn').setAttribute('href',lang==='en'?'./':'zh.html');$('crumbGame').setAttribute('href',lang==='en'?'./':'zh.html');
  refreshHome();if(cur==='sLevels')renderLevels();if(G){G.hk='';hud();}fixLinks();}
 
 /* ---------- input ---------- */

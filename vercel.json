@@ -4,6 +4,46 @@
       "source": "/bunny-catcher",
       "destination": "/bunny-catcher/",
       "permanent": true
+    },
+    {
+      "source": "/en.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/bunny-maze/en.html",
+      "destination": "/bunny-maze/",
+      "permanent": true
+    },
+    {
+      "source": "/bunny-memory/en.html",
+      "destination": "/bunny-memory/",
+      "permanent": true
+    },
+    {
+      "source": "/garden-guard/en.html",
+      "destination": "/garden-guard/",
+      "permanent": true
+    },
+    {
+      "source": "/bunny-link/en.html",
+      "destination": "/bunny-link/",
+      "permanent": true
+    },
+    {
+      "source": "/fruit-pop/en.html",
+      "destination": "/fruit-pop/",
+      "permanent": true
+    },
+    {
+      "source": "/bunny-merge/en.html",
+      "destination": "/bunny-merge/",
+      "permanent": true
+    },
+    {
+      "source": "/bunny-catcher/en.html",
+      "destination": "/bunny-catcher/",
+      "permanent": true
     }
   ],
   "rewrites": [

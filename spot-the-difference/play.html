@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>找不同 · 闪闪乐园 | 免费儿童找不同小游戏在线玩</title>
+<meta name="description" content="找不同：在两张可爱的兔兔花园图里找出所有不一样的地方！12 个关卡由易到难，点一点就能玩，锻炼观察力和专注力，免费、无广告、手机电脑都能玩。Spot the Difference: a free find-the-difference game for kids.">
+<meta name="theme-color" content="#5fb8e8">
+<link rel="canonical" href="https://games.toolkitpal.com/spot-the-difference/play.html">
+<link rel="alternate" hreflang="zh-CN" href="https://games.toolkitpal.com/spot-the-difference/play.html?lang=zh">
+<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/spot-the-difference/play.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://games.toolkitpal.com/spot-the-difference/play.html">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="🔍 找不同 Spot the Difference · 闪闪乐园"><meta property="og:description" content="在两张兔兔花园图里找出所有不一样的地方！12 关由易到难，免费、无广告。A free spot-the-difference game for kids."><meta property="og:url" content="https://games.toolkitpal.com/spot-the-difference/play.html"><meta property="og:image" content="https://games.toolkitpal.com/assets/spot-the-difference.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://games.toolkitpal.com/assets/spot-the-difference.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"找不同 Spot the Difference","url":"https://games.toolkitpal.com/spot-the-difference/play.html","image":"https://games.toolkitpal.com/assets/spot-the-difference.jpg","description":"A free spot-the-difference game for kids: find all the differences between two cute bunny garden pictures across 12 levels.","genre":["Puzzle","Observation","Kids"],"gamePlatform":["Web browser","PC","Mobile"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":["zh-CN","en"],"isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":4,"suggestedMaxAge":10},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"闪闪乐园 Twinkle Park","url":"https://games.toolkitpal.com/"}}</script>
+<style>
+html,body{margin:0;height:100%}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe UI",sans-serif;color:#3a4a66;background:linear-gradient(#dff3ff,#f6fbff);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.top{display:flex;align-items:center;gap:8px;padding:8px 12px;max-width:960px;margin:0 auto;height:54px;box-sizing:border-box}
+.back{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;background:#fff;border-radius:999px;text-decoration:none;color:#3a7ab0;font-weight:800;font-size:14px;box-shadow:0 2px 6px rgba(40,100,150,.15);white-space:nowrap}
+.back img{width:28px;height:28px;border-radius:9px}
+.crumb{font-weight:800;font-size:14px;color:#7a97b5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb a{color:inherit;text-decoration:none}
+.sp{flex:1}
+.pill{display:flex;background:#fff;border-radius:999px;padding:3px;box-shadow:0 2px 6px rgba(40,100,150,.15)}
+.pill button{border:none;background:none;border-radius:999px;padding:6px 10px;font-weight:800;font-size:13px;color:#3a7ab0;cursor:pointer;min-height:34px;white-space:nowrap}
+.pill button.on{background:#5fb8e8;color:#fff}
+.ibtn{border:none;background:#fff;border-radius:12px;min-width:40px;height:40px;font-size:17px;font-weight:900;color:#3a7ab0;cursor:pointer;box-shadow:0 3px 0 rgba(40,100,150,.22)}
+.screen{display:none;height:calc(100% - 54px);overflow:auto;box-sizing:border-box}
+.screen.on{display:flex;flex-direction:column;align-items:center}
+#sHome{padding:0 16px 20px;text-align:center}
+.logo{font-size:clamp(30px,7vw,52px);font-weight:900;color:#2f8fd0;margin:18px 0 4px;letter-spacing:1px;text-shadow:0 3px 0 #fff}
+.sub{color:#6a86a5;font-weight:700;font-size:15px;margin:0 0 12px}
+.demo{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 18px}
+.demo img{width:70px;height:86px;object-fit:contain;filter:drop-shadow(0 4px 3px rgba(40,100,150,.18))}
+.demo .q{font-size:38px}
+.big{border:none;border-radius:999px;min-width:250px;max-width:92vw;padding:13px 24px;font-size:21px;font-weight:900;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0;background:linear-gradient(#7fd0ff,#3d9be0);box-shadow:0 6px 0 #2a78b8}
+.big small{font-size:12.5px;opacity:.95;font-weight:800}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #2a78b8}
+.big.v{background:linear-gradient(#c9a8ff,#9b7ef0);box-shadow:0 6px 0 #7a5ed0;font-size:18px;padding:11px 24px;text-decoration:none}
+.big.g{background:linear-gradient(#8fdc6a,#5fbf4a);box-shadow:0 6px 0 #3f9a35}
+.foot{margin-top:14px;color:#88a0ba;font-size:13px;line-height:1.8}
+.foot a{color:#2f8fd0;font-weight:800;text-decoration:none}
+.h2{font-size:21px;font-weight:900;color:#2f8fd0;margin:14px 0 6px}
+.stotal{color:#7a97b5;font-weight:800;font-size:14px;margin-bottom:8px}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:460px;padding:0 12px 14px;box-sizing:border-box}
+.lv{border:none;border-radius:18px;background:#fff;padding:10px 4px 8px;cursor:pointer;box-shadow:0 4px 0 rgba(40,100,150,.18);display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit;min-height:74px}
+.lv b{font-size:22px;color:#2f8fd0}.lv span{font-size:12px;color:#7a97b5;font-weight:800}.lv .st{font-size:13px;letter-spacing:1px;color:#ffb02e}
+.lv.lock{background:#e8f1f8;opacity:.75;cursor:default}.lv.lock b{font-size:18px}
+.lv.done{background:#fff8e0}
+#sGame{padding:0 8px 6px}
+.hud{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;max-width:900px;padding:2px 0 6px;flex-wrap:nowrap}
+.chip{background:#fff;border-radius:999px;padding:6px 11px;font-weight:900;font-variant-numeric:tabular-nums;box-shadow:0 2px 6px rgba(40,100,150,.15);white-space:nowrap;font-size:15px;color:#3a4a66}
+.hbtn{border:none;border-radius:16px;padding:8px 12px;font-weight:900;font-size:14px;color:#7a4a00;background:linear-gradient(#ffe68f,#ffbf3a);box-shadow:0 3px 0 #d9951a;white-space:nowrap;min-height:40px;cursor:pointer}
+.ibtn.sm{min-width:40px;height:40px}
+.wrap{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(40,100,150,.18);background:#bfe9ff}
+canvas{display:block;touch-action:none}
+.tipbar{max-width:900px;width:100%;text-align:center;color:#6a86a5;font-weight:800;font-size:13px;padding:6px 8px 0}
+.ov{position:fixed;inset:0;background:rgba(30,60,90,.45);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+.ov.on{display:flex}
+.box{background:#fff;border-radius:26px;padding:22px 20px;max-width:420px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25);max-height:92vh;overflow:auto}
+.box h2{font-size:24px;margin:0 0 8px;color:#2f8fd0}
+.box p{margin:8px 0;color:#6a86a5;font-weight:700;font-size:15px}
+.box .stars{font-size:40px;letter-spacing:6px;margin:6px 0}
+.box .stars .off{filter:grayscale(1);opacity:.3}
+.box .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.box button{border:none;border-radius:999px;padding:11px 20px;font-weight:900;font-size:16px;cursor:pointer;min-height:46px}
+.box .bp{background:linear-gradient(#7fd0ff,#3d9be0);color:#fff;box-shadow:0 4px 0 #2a78b8}
+.box .bo{background:#eef3f8;color:#6a86a5}
+.box .bg{background:linear-gradient(#8fdc6a,#5fbf4a);color:#fff;box-shadow:0 4px 0 #3f9a35}
+.box ol{text-align:left;padding-left:22px;color:#5a708a;font-weight:700;font-size:15px;line-height:1.8;margin:8px 0}
+.toast{position:fixed;left:50%;top:20%;transform:translateX(-50%);background:rgba(40,70,100,.85);color:#fff;font-weight:900;border-radius:999px;padding:9px 18px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:40;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+@media (max-width:640px),(pointer:coarse){.pill button{min-height:38px;min-width:42px;padding:6px 8px}.ibtn{min-width:42px;height:42px}.chip{padding:5px 8px;font-size:13px}.hbtn{padding:8px 10px;font-size:13px}.levels{gap:8px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" id="portal" href="/" title="闪闪乐园 Twinkle Park"><img src="../assets/logo-mark-192.png" alt="" width="28" height="28"><span data-t="park">闪闪乐园</span></a><span class="crumb">›&nbsp;<a href="./" id="crumbGame" data-t="title">找不同</a></span>
+  <span class="sp"></span>
+  <div class="pill" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
+  <button class="ibtn" id="snd" aria-label="sound">🔊</button>
+</div>
+
+<section class="screen on" id="sHome">
+  <h1 class="logo" data-t="title">找不同</h1>
+  <p class="sub" data-t="sub">两张图里藏着不一样的地方，你能全找出来吗？</p>
+  <div class="demo" aria-hidden="true"><span class="q">🔍</span><img src="assets/b_pup.webp" alt=""><img src="assets/b_spot.webp" alt=""><span class="q">✨</span></div>
+  <button class="big" id="bStart"><span data-t="startBtn">▶ 开始找不同</span><small id="homeInfo"></small></button>
+  <a class="big v" id="howBtn" href="./" data-t="howBtn" style="text-decoration:none">📖 玩法介绍</a>
+  <p class="foot"><span data-t="foot">锻炼观察力和专注力 · 免费 · 无广告 · 手机电脑都能玩</span><br><a href="/bunny-link/zh.html" data-t="more1">🔗 也来玩玩「兔兔连连看」</a></p>
+</section>
+
+<section class="screen" id="sLevels">
+  <h2 class="h2" data-t="pick">选一关</h2>
+  <div class="stotal" id="starTotal"></div>
+  <div class="levels" id="levels"></div>
+  <button class="big v" data-go="home" data-t="home" style="text-decoration:none">🏠 返回</button>
+</section>
+
+<section class="screen" id="sGame">
+  <div class="hud" id="hud">
+    <span class="chip" id="hLv"></span>
+    <span class="chip" id="hFind"></span>
+    <button class="hbtn" id="hint"></button>
+    <button class="ibtn sm" id="quit" aria-label="menu">✕</button>
+  </div>
+  <div class="wrap" id="wrap"><canvas id="cv"></canvas></div>
+  <div class="tipbar" id="tipbar"></div>
+</section>
+
+<div class="ov" id="ov"><div class="box" id="ovBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var T={zh:{
+ docTitle:'找不同 · 闪闪乐园 | 免费儿童找不同小游戏在线玩',park:'闪闪乐园',title:'找不同',sub:'两张图里藏着不一样的地方，你能全找出来吗？',
+ startBtn:'▶ 开始找不同',howBtn:'📖 玩法介绍',foot:'锻炼观察力和专注力 · 免费 · 无广告 · 手机电脑都能玩',more1:'🔗 也来玩玩「兔兔连连看」',
+ homeInfo:'共 {n} 关 · ⭐ {s} / {m}',pick:'选一关',home:'🏠 返回',starTotal:'⭐ {s} / {m} 颗星',lv:'第 {n} 关',locked:'第 {n} 关',
+ find:'找到 {a}/{b}',hintBtn:'💡 提示 ×{n}',hintNone:'💡 提示',top:'上图：仔细看',bottom:'下图：点一点找出不一样',side:'左边是原图，右边点出不一样的地方',
+ found:'找到啦！',wrong:'再仔细看看～',hintMsg:'看这里！',win:'全部找到啦！',winSub:'点错了 {n} 次',nextLv:'▶ 下一关',again:'🔁 再玩一次',levels:'🗺️ 选关',
+ s1:'再来一次会更棒！',s2:'眼力不错哦！',s3:'火眼金睛，太厉害了！',allDone:'12 关全部通关！你是找不同小达人！🏅',
+ howT:'怎么玩',how1:'🔍 上面是原图，下面是找不同的图（横屏时左右并排），两张图有几处不一样。',how2:'👆 在下面的图里点一下不一样的地方，点对就会出现一个圈。',how3:'🎯 把这一关所有不一样的地方都找出来就过关！点错了也没关系，不会失败。',how4:'💡 找不到可以点「提示」（每关 3 次），会圈出一个还没找到的地方。',how5:'⭐ 点错越少，星星越多：0–1 次错 3 颗星，2–4 次错 2 颗星，5 次以上 1 颗星。',close:'好的'
+},en:{
+ docTitle:'Spot the Difference · Twinkle Park | Free find-the-difference game for kids',park:'Twinkle Park',title:'Spot the Difference',sub:'Two pictures hide some differences — can you find them all?',
+ startBtn:'▶ Start finding',howBtn:'📖 How to play',foot:'Builds observation and focus · Free · No ads · Works on phones and computers',more1:'🔗 Also try Bunny Link',
+ homeInfo:'{n} levels · ⭐ {s} / {m}',pick:'Pick a level',home:'🏠 Back',starTotal:'⭐ {s} / {m} stars',lv:'Level {n}',locked:'Level {n}',
+ find:'Found {a}/{b}',hintBtn:'💡 Hint ×{n}',hintNone:'💡 Hint',top:'Top: look closely',bottom:'Bottom: tap the differences',side:'Left is the original — tap differences on the right',
+ found:'Found one!',wrong:'Look a little closer…',hintMsg:'Look here!',win:'All found!',winSub:'Wrong taps: {n}',nextLv:'▶ Next level',again:'🔁 Play again',levels:'🗺️ Levels',
+ s1:'Try again — you will do even better!',s2:'Good eye!',s3:'Sharp eyes — amazing!',allDone:'All 12 levels cleared! You are a Difference Detective! 🏅',
+ howT:'How to play',how1:'🔍 The top picture is the original and the bottom one has changes (side by side on wide screens). There are several differences.',how2:'👆 Tap a difference in the bottom picture — a circle marks it when you are right.',how3:'🎯 Find every difference to clear the level! Wrong taps are fine — you cannot fail.',how4:'💡 Stuck? Tap Hint (3 per level) to circle one difference you have not found yet.',how5:'⭐ Fewer wrong taps = more stars: 0–1 = 3 stars, 2–4 = 2 stars, 5+ = 1 star.',close:'OK'
+}};
+var KEY='spotdiff_v1',S={stars:{},sound:true};
+try{var o0=JSON.parse(localStorage.getItem(KEY)||'null');if(o0&&o0.stars){S.stars=o0.stars;S.sound=o0.sound!==false;}}catch(_){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(_){}}
+var lang=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='zh'||q==='en')return q;var s=localStorage.getItem('bc_site_lang');if(s==='zh'||s==='en')return s;}catch(_){}return /^zh/i.test(navigator.language||'')?'zh':'en';})();
+function t(k,o){var s=T[lang][k];if(s==null)s=T.zh[k];if(s==null)return k;if(o)for(var x in o)s=s.split('{'+x+'}').join(o[x]);return s;}
+function syncLinks(){var p=$('portal');if(p)p.setAttribute('href',lang==='en'?'/':'/zh.html');var c=$('crumbGame');if(c)c.setAttribute('href',lang==='en'?'./':'zh.html');var h=$('howBtn');if(h)h.setAttribute('href',lang==='en'?'./':'zh.html');}
+function totalStars(){var s=0;for(var i=0;i<NL;i++)s+=S.stars[i]||0;return s;}
+function applyLang(){document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=t('docTitle');var els=document.querySelectorAll('[data-t]');for(var i=0;i<els.length;i++)els[i].textContent=t(els[i].getAttribute('data-t'));var lb=document.querySelectorAll('[data-lang]');for(i=0;i<lb.length;i++)lb[i].classList.toggle('on',lb[i].getAttribute('data-lang')===lang);syncLinks();refreshHome();if(cur==='sLevels')renderLevels();if(G){hud();$('tipbar').textContent=t(G.portrait? 'bottom':'side');}}
+function refreshHome(){$('homeInfo').textContent=t('homeInfo',{n:NL,s:totalStars(),m:NL*3});}
+var snd=$('snd');function syncSnd(){snd.textContent=S.sound?'🔊':'🔇';}
+snd.addEventListener('click',function(){S.sound=!S.sound;save();syncSnd();});
+document.addEventListener('click',function(e){var el=e.target.closest?e.target.closest('button, a'):null;if(!el)return;
+ if(el.hasAttribute('data-lang')){lang=el.getAttribute('data-lang');try{localStorage.setItem('bc_site_lang',lang);var u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);}catch(_){}applyLang();return;}
+ if(el.hasAttribute('data-lv')){var lv=+el.getAttribute('data-lv');if(unlocked(lv))newGame(lv);return;}
+ var go=el.getAttribute('data-go');if(go==='home'){applyLang();show('sHome');return;}if(go==='levels'){renderLevels();show('sLevels');return;}
+ if(el.id==='bStart'){ac();renderLevels();show('sLevels');return;}
+ if(el.id==='hint'){useHint();return;}
+ if(el.id==='quit'){show('sLevels');renderLevels();return;}
+});
+/* sound */
+var AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;}
+function beep(f,d,type,v,delay){if(!S.sound)return;var a=ac();if(!a)return;try{var o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;var t0=a.currentTime+(delay||0);g.gain.setValueAtTime(v||0.08,t0);g.gain.exponentialRampToValueAtTime(0.0001,t0+(d||0.1));o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+(d||0.1)+0.02);}catch(e){}}
+var toastT=0;function toast(m){var el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on');},1400);}
+function ov(h){$('ovBox').innerHTML=h;$('ov').classList.add('on');}
+function hideOv(){$('ov').classList.remove('on');}
+$('ov').addEventListener('click',function(e){var el=e.target.closest?e.target.closest('[data-act]'):null;if(!el)return;var a=el.getAttribute('data-act');
+ if(a==='close'){hideOv();return;}if(a==='again'){newGame(G?G.li:0);return;}if(a==='next'){if(G&&G.li+1<NL)newGame(G.li+1);else{renderLevels();show('sLevels');}return;}if(a==='levels'){renderLevels();show('sLevels');return;}});
+function howHtml(){return '<h2>📖 '+t('howT')+'</h2><ol><li>'+t('how1')+'</li><li>'+t('how2')+'</li><li>'+t('how3')+'</li><li>'+t('how4')+'</li><li>'+t('how5')+'</li></ol><div class="row"><button class="bg" data-act="close">'+t('close')+'</button></div>';}
+$('howBtn').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey)return;e.preventDefault();ov(howHtml());});
+var cur='sHome';function show(id){var ss=['sHome','sLevels','sGame'];for(var i=0;i<ss.length;i++)$(ss[i]).classList.toggle('on',ss[i]===id);cur=id;if(id==='sGame')fit();}
+var NL=12;
+function unlocked(i){return i===0||(S.stars[i-1]||0)>0;}
+function renderLevels(){var h='';for(var i=0;i<NL;i++){var st=S.stars[i]||0,ok=unlocked(i);h+='<button class="lv'+(ok?(st?' done':''):' lock')+'" data-lv="'+i+'"><b>'+(ok?i+1:'🔒')+'</b><span>'+t('locked',{n:i+1})+'</span><span class="st">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</span></button>';}$('levels').innerHTML=h;$('starTotal').textContent=t('starTotal',{s:totalStars(),m:NL*3});}
+/* assets */
+var SPR={};['b_pup','b_spot','b_mallow','b_mint','b_rainbow','b_golden','b_cloud'].forEach(function(k){var im=new Image();im.onload=function(){SPR[k]=im;};im.src='assets/'+k+'.webp';});
+/* level definitions */
+var DIFFS=[
+ {k:'sun',r:30,cx:346,cy:44,apply:function(P){P.sun='#ff9a1f';}},
+ {k:'cloud',r:34,cx:208,cy:34,apply:function(P){P.cloud2=false;}},
+ {k:'fruit',r:26,cx:64,cy:168,apply:function(P){P.fruit='#ffd23c';}},
+ {k:'door',r:24,cx:302,cy:214,apply:function(P){P.door='#4f97e8';}},
+ {k:'bunnyA',r:34,cx:150,cy:228,apply:function(P){P.bunnyA='b_spot';}},
+ {k:'bunnyB',r:34,cx:232,cy:236,apply:function(P){P.bunnyB='b_rainbow';}},
+ {k:'flower',r:24,cx:143,cy:278,apply:function(P){P.flowers[1]='#ff9a1f';}},
+ {k:'butterfly',r:28,cx:268,cy:112,apply:function(P){P.butterfly=false;}},
+ {k:'balloon',r:26,cx:318,cy:120,apply:function(P){P.balloon='#7cc4ff';}},
+ {k:'carrot',r:26,cx:196,cy:256,apply:function(P){P.carrots=1;}},
+ {k:'birds',r:28,cx:96,cy:96,apply:function(P){P.birds=3;}},
+ {k:'fence',r:26,cx:120,cy:214,apply:function(P){P.fence='#7a4a2a';}}
+];
+function rng(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+function baseParams(li){var R=rng(li*7919+13);
+ return {sun:'#ffd23c',cloud2:true,fruit:'#ff5d5d',door:'#c96a3a',bunnyA:'b_pup',bunnyB:'b_mallow',flowers:['#ff8fb8','#ffe27a','#ffffff','#c9a8ff','#7cc4ff'],butterfly:true,balloon:'#ff6f91',carrots:2,birds:2,fence:'#d9a86a',variant:R()};
+}
+function levelDiffs(li){
+ var n=li<3?3:li<6?4:li<9?5:6;
+ var R=rng(li*104729+7);var idx=DIFFS.map(function(_,i){return i;});
+ for(var i=idx.length-1;i>0;i--){var j=Math.floor(R()*(i+1));var tm=idx[i];idx[i]=idx[j];idx[j]=tm;}
+ return idx.slice(0,n).map(function(i){return DIFFS[i];});
+}
+var cv=$('cv'),ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W=360,H=600;
+function fit(){if(cur!=='sGame'||!G)return;var w=Math.min(innerWidth-16,900),h=Math.max(280,innerHeight-54-46-28-12);W=Math.round(w);H=Math.round(h);cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);G.portrait=W<620;layout();$('tipbar').textContent=t(G.portrait?'bottom':'side');}
+addEventListener('resize',fit);
+var G=null,lastFindTap=0;
+function layout(){
+ if(!G)return;
+ if(G.portrait){var ph=(H-8)/2;G.rA={x:0,y:0,w:W,h:ph};G.rB={x:0,y:ph+8,w:W,h:ph};}
+ else{G.rA={x:0,y:0,w:(W-8)/2,h:H};G.rB={x:(W-8)/2+8,y:0,w:(W-8)/2,h:H};}
+}
+function newGame(li){
+ hideOv();
+ var base=baseParams(li),find=JSON.parse(JSON.stringify(base));
+ var diffs=levelDiffs(li);
+ diffs.forEach(function(d){d.apply(find);});
+ G={li:li,A:base,B:find,diffs:diffs.map(function(d){return {k:d.k,cx:d.cx,cy:d.cy,r:d.r,found:false,flash:0};}),found:0,wrong:0,hintLeft:3,hint:null,hintT:0,shakeT:0,done:false};
+ show('sGame');fit();hud();
+}
+function hud(){
+ if(!G)return;
+ $('hLv').textContent=t('lv',{n:G.li+1});
+ $('hFind').textContent='🔍 '+t('find',{a:G.found,b:G.diffs.length});
+ var hb=$('hint');hb.textContent=G.hintLeft?t('hintBtn',{n:G.hintLeft}):t('hintNone');hb.disabled=!G.hintLeft||G.done;hb.style.opacity=(!G.hintLeft||G.done)?'.45':'1';
+}
+function useHint(){
+ if(!G||G.done||!G.hintLeft)return;
+ var cand=G.diffs.filter(function(d){return !d.found;});if(!cand.length)return;
+ var d=cand[0];G.hintLeft--;G.hint={cx:d.cx,cy:d.cy,r:d.r};G.hintT=2600;beep(880,0.08,'sine',0.06);hud();
+}
+/* drawing */
+function drawScene(c,r,P,isB,t){
+ c.save();c.beginPath();c.rect(r.x,r.y,r.w,r.h);c.clip();
+ var sx=r.w/400,sy=r.h/300;var sh=G.shakeT>0&&isB?Math.sin(G.shakeT*40)*4:0;
+ c.translate(r.x+sh,r.y);c.scale(sx,sy);
+ // sky
+ var g=c.createLinearGradient(0,0,0,300);g.addColorStop(0,'#a8dcff');g.addColorStop(.72,'#e6f7ff');c.fillStyle=g;c.fillRect(0,0,400,300);
+ // hills & grass
+ c.fillStyle='#a9dd7c';c.beginPath();c.ellipse(70,230,130,60,0,0,7);c.fill();c.beginPath();c.ellipse(330,230,150,66,0,0,7);c.fill();
+ c.fillStyle='#8fd162';c.fillRect(0,222,400,78);c.fillStyle='#7fc654';c.fillRect(0,262,400,38);
+ // sun
+ if(P.sun){c.fillStyle=P.sun;c.beginPath();c.arc(346,42,22,0,7);c.fill();c.strokeStyle=P.sun;c.lineWidth=4;c.lineCap='round';for(var a=0;a<8;a++){var an=a*Math.PI/4;c.beginPath();c.moveTo(346+Math.cos(an)*28,42+Math.sin(an)*28);c.lineTo(346+Math.cos(an)*36,42+Math.sin(an)*36);c.stroke();}}
+ // clouds
+ cloud(c,74,44,1);if(P.cloud2)cloud(c,208,32,.8);
+ // birds
+ for(var b=0;b<P.birds;b++){var bx2=74+b*22,by2=92+(b%2)*8;c.strokeStyle='#5a7a9a';c.lineWidth=2.4;c.beginPath();c.moveTo(bx2-8,by2+3);c.quadraticCurveTo(bx2-4,by2-3,bx2,by2);c.quadraticCurveTo(bx2+4,by2-3,bx2+8,by2+3);c.stroke();}
+ // fence
+ for(var fx=92;fx<=148;fx+=14){c.fillStyle=P.fence;c.fillRect(fx,206,7,26);c.beginPath();c.moveTo(fx,206);c.lineTo(fx+3.5,199);c.lineTo(fx+7,206);c.fill();}
+ c.fillStyle=P.fence;c.fillRect(88,212,64,4);c.fillRect(88,222,64,4);
+ // tree
+ c.fillStyle='#a86a3a';c.fillRect(56,178,16,50);c.fillStyle='#5fbf5a';c.beginPath();c.arc(64,158,34,0,7);c.fill();c.fillStyle='#6fd06a';c.beginPath();c.arc(50,146,18,0,7);c.fill();c.beginPath();c.arc(80,150,16,0,7);c.fill();
+ c.fillStyle=P.fruit;c.beginPath();c.arc(56,160,5,0,7);c.fill();c.beginPath();c.arc(74,172,5,0,7);c.fill();
+ // mushroom house
+ c.fillStyle='#fff2df';c.fillRect(286,206,36,40);c.fillStyle='#e85d5d';c.beginPath();c.arc(304,204,34,Math.PI,0);c.closePath();c.fill();c.fillStyle='#fff';c.beginPath();c.arc(292,190,5,0,7);c.fill();c.beginPath();c.arc(316,186,6,0,7);c.fill();c.beginPath();c.arc(322,200,4,0,7);c.fill();
+ c.fillStyle=P.door;c.beginPath();c.moveTo(298,246);c.lineTo(298,224);c.quadraticCurveTo(304,216,310,224);c.lineTo(310,246);c.closePath();c.fill();
+ c.fillStyle='#7cc4ff';c.fillRect(313,216,7,7);
+ // flowers
+ for(var i=0;i<5;i++){var fxx=88+i*40,fy=280+(i%2)*4;c.fillStyle=P.flowers[i];for(var k=0;k<5;k++){var an2=k*1.256;c.beginPath();c.arc(fxx+Math.cos(an2)*5,fy+Math.sin(an2)*5,4,0,7);c.fill();}c.fillStyle='#ffd23c';c.beginPath();c.arc(fxx,fy,3,0,7);c.fill();}
+ // carrots
+ for(i=0;i<P.carrots;i++){c.save();c.translate(196+i*18,258);c.fillStyle='#ff8a2a';c.beginPath();c.moveTo(-5,-2);c.quadraticCurveTo(-6,6,0,12);c.quadraticCurveTo(6,6,5,-2);c.closePath();c.fill();c.fillStyle='#4fbf4a';c.beginPath();c.ellipse(-2,-6,3,5,0,0,7);c.fill();c.beginPath();c.ellipse(2,-6,3,5,0,0,7);c.fill();c.restore();}
+ // butterflies
+ if(P.butterfly){bfly(c,268,112,t);}
+ bfly(c,116,132,t+1.2,'#7cc4ff');bfly(c,352,150,t+2.2,'#ffb0d0');
+ // balloon
+ c.strokeStyle='#8a9ab0';c.lineWidth=1.2;c.beginPath();c.moveTo(318,122);c.lineTo(316,152);c.stroke();c.fillStyle=P.balloon;c.beginPath();c.ellipse(318,112,12,15,0,0,7);c.fill();
+ // bunnies
+ dSpr(c,SPR[P.bunnyA],150,236,1,t);
+ dSpr(c,SPR[P.bunnyB],232,242,1,t+0.7);
+ // marks & hint on B
+ if(isB){
+  G.diffs.forEach(function(d){if(d.found){c.strokeStyle='#2f9e44';c.lineWidth=4;c.beginPath();c.arc(d.cx,d.cy,d.r,0,7);c.stroke();c.fillStyle='rgba(47,158,68,.14)';c.fill();}});
+  if(G.hintT>0&&G.hint){var pulse=0.6+0.4*Math.sin(t*8);c.strokeStyle='rgba(255,170,20,'+pulse+')';c.lineWidth=5;c.beginPath();c.arc(G.hint.cx,G.hint.cy,G.hint.r+3,0,7);c.stroke();}
+ }
+ c.restore();
+}
+function cloud(c,x,y,s){c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.arc(x,y,15*s,0,7);c.arc(x+16*s,y-7*s,17*s,0,7);c.arc(x+34*s,y,14*s,0,7);c.fill();}
+function bfly(c,x,y,t,col){var w=0.55+0.45*Math.abs(Math.sin(t*6));c.fillStyle=col||'#ffb0d0';c.beginPath();c.ellipse(x-7*w,y,6*w,8,0,0,7);c.fill();c.beginPath();c.ellipse(x+7*w,y,6*w,8,0,0,7);c.fill();c.fillStyle='#7a5a4a';c.fillRect(x-1,y-5,2,11);}
+function dSpr(c,im,x,y,sc,t){var bob=Math.sin(t*2+x)*1.6;if(im&&im.complete!==false&&(im.naturalWidth||im.width)>0){c.drawImage(im,x-32*sc,y-44*sc+bob,64*sc,80*sc);}else{c.fillStyle='#ffd6e8';c.beginPath();c.arc(x,y,24,0,7);c.fill();c.fillStyle='#fff';c.font='900 20px sans-serif';c.textAlign='center';c.fillText('🐰',x,y+7);}}
+function dprScale(){}
+function draw(now){
+ var c=ctx;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+ if(!G)return;
+ drawScene(c,G.rA,G.A,false,now);drawScene(c,G.rB,G.B,true,now);
+ // divider & labels
+ c.fillStyle='rgba(255,255,255,.85)';c.font='900 13px sans-serif';c.textAlign='center';
+ var lt=t('top'),lb=t('bottom');if(!G.portrait){lt=t('side');lb='';}
+ c.fillText(lt,W/2,G.rA.y+18);
+ if(G.portrait)c.fillText(lb,W/2,G.rB.y+18);
+ // outline panels
+ c.strokeStyle='#fff';c.lineWidth=4;c.strokeRect(G.rA.x+1,G.rA.y+1,G.rA.w-2,G.rA.h-2);c.strokeRect(G.rB.x+1,G.rB.y+1,G.rB.w-2,G.rB.h-2);
+}
+/* input */
+function hitTest(clientX,clientY){
+ if(!G||G.done)return;
+ var r=cv.getBoundingClientRect(),x=clientX-r.left,y=clientY-r.top;
+ var B=G.rB;if(x<B.x||x>B.x+B.w||y<B.y||y>B.y+B.h){toast(t('bottom'));return;}
+ var wx=(x-B.x)/(B.w/400),wy=(y-B.y)/(B.h/300);
+ var best=null,bd=1e9;
+ G.diffs.forEach(function(d){if(d.found)return;var dd=Math.hypot(wx-d.cx,wy-d.cy);if(dd<=d.r+10&&dd<bd){bd=dd;best=d;}});
+ if(best){best.found=true;G.found++;G.hint=null;G.hintT=0;beep(880,0.09,'sine',0.09);beep(1175,0.1,'sine',0.07,0.07);toast(t('found'));hud();
+  if(G.found===G.diffs.length){G.done=true;setTimeout(winLevel,450);}
+ }else{G.wrong++;G.shakeT=0.25;beep(220,0.1,'square',0.06);toast(t('wrong'));}
+}
+cv.addEventListener('pointerdown',function(e){e.preventDefault();hitTest(e.clientX,e.clientY);});
+function winLevel(){
+ var w=G.wrong,st=w<=1?3:w<=4?2:1;if(st>(S.stars[G.li]||0)){S.stars[G.li]=st;save();}
+ beep(784,0.1,'sine',0.09);beep(988,0.12,'sine',0.09,0.1);beep(1175,0.2,'sine',0.1,0.2);
+ var last=G.li===NL-1;
+ ov('<h2>🎉 '+t('win')+'</h2><div class="stars">'+'⭐'.repeat(st)+'<span class="off">'+'⭐'.repeat(3-st)+'</span></div><p>'+t('winSub',{n:G.wrong})+'</p><p>'+(st>=3?t('s3'):st===2?t('s2'):t('s1'))+'</p>'+(last?'<p><b>'+t('allDone')+'</b></p>':'')+'<div class="row">'+(last?'':'<button class="bp" data-act="next">'+t('nextLv')+'</button>')+'<button class="bo" data-act="again">'+t('again')+'</button><button class="bo" data-act="levels">'+t('levels')+'</button></div>');
+}
+function loop(ts){requestAnimationFrame(loop);var now=ts/1000;if(cur==='sGame'&&G){if(G.hintT>0)G.hintT-=16;if(G.shakeT>0)G.shakeT=Math.max(0,G.shakeT-0.016);draw(now);}}
+/* init */
+syncSnd();applyLang();requestAnimationFrame(loop);
+window.__sd={t:t,get G(){return G;},newGame:function(i){newGame(i||0);return G;},hitTest:hitTest};
+})();
+</script>
+</body>
+</html>

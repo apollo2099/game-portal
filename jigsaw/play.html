@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>儿童拼图 · 闪闪乐园 | 免费儿童拼图小游戏在线玩</title>
+<meta name="description" content="儿童拼图：把打乱的图片拼回原样！8 张可爱图片，2×2 到 5×5 四种难度，点两块就能交换，免费、无广告、免下载，锻炼观察力和空间感，手机电脑都能玩。Jigsaw puzzle for kids: a free online picture puzzle game.">
+<meta name="theme-color" content="#9b7ef0">
+<link rel="canonical" href="https://games.toolkitpal.com/jigsaw/play.html">
+<link rel="alternate" hreflang="zh-CN" href="https://games.toolkitpal.com/jigsaw/play.html?lang=zh">
+<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/jigsaw/play.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://games.toolkitpal.com/jigsaw/play.html">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="🖼️ 儿童拼图 Jigsaw Puzzle · 闪闪乐园"><meta property="og:description" content="把打乱的图片拼回原样！8 张可爱图片，4 种难度，免费、无广告。A free picture puzzle game for kids."><meta property="og:url" content="https://games.toolkitpal.com/jigsaw/play.html"><meta property="og:image" content="https://games.toolkitpal.com/assets/jigsaw.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://games.toolkitpal.com/assets/jigsaw.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"儿童拼图 Jigsaw Puzzle","url":"https://games.toolkitpal.com/jigsaw/play.html","image":"https://games.toolkitpal.com/assets/jigsaw.jpg","description":"A free online picture puzzle game for kids: swap tiles to rebuild 8 cute pictures across 2x2 to 5x5 difficulty levels.","genre":["Puzzle","Jigsaw","Kids"],"gamePlatform":["Web browser","PC","Mobile"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":["zh-CN","en"],"isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":4,"suggestedMaxAge":10},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"闪闪乐园 Twinkle Park","url":"https://games.toolkitpal.com/"}}</script>
+<style>
+html,body{margin:0;height:100%}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe UI",sans-serif;color:#43385f;background:linear-gradient(#ece4ff,#f7f4ff);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.top{display:flex;align-items:center;gap:8px;padding:8px 12px;max-width:960px;margin:0 auto;height:54px;box-sizing:border-box}
+.back{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;background:#fff;border-radius:999px;text-decoration:none;color:#6a52b8;font-weight:800;font-size:14px;box-shadow:0 2px 6px rgba(90,70,160,.15);white-space:nowrap}
+.back img{width:28px;height:28px;border-radius:9px}
+.crumb{font-weight:800;font-size:14px;color:#8f84b5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb a{color:inherit;text-decoration:none}
+.sp{flex:1}
+.pill{display:flex;background:#fff;border-radius:999px;padding:3px;box-shadow:0 2px 6px rgba(90,70,160,.15)}
+.pill button{border:none;background:none;border-radius:999px;padding:6px 10px;font-weight:800;font-size:13px;color:#6a52b8;cursor:pointer;min-height:34px;white-space:nowrap}
+.pill button.on{background:#9b7ef0;color:#fff}
+.ibtn{border:none;background:#fff;border-radius:12px;min-width:40px;height:40px;font-size:17px;font-weight:900;color:#6a52b8;cursor:pointer;box-shadow:0 3px 0 rgba(90,70,160,.25)}
+.screen{display:none;height:calc(100% - 54px);overflow:auto;box-sizing:border-box}
+.screen.on{display:flex;flex-direction:column;align-items:center}
+#sHome{padding:0 16px 20px;text-align:center}
+.logo{font-size:clamp(30px,7vw,52px);font-weight:900;color:#7c5ce0;margin:18px 0 4px;letter-spacing:1px;text-shadow:0 3px 0 #fff}
+.sub{color:#8f84b5;font-weight:700;font-size:15px;margin:0 0 12px}
+.demo{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 18px;font-size:40px}
+.big{border:none;border-radius:999px;min-width:250px;max-width:92vw;padding:13px 24px;font-size:21px;font-weight:900;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0;background:linear-gradient(#b9a2ff,#8a6ce8);box-shadow:0 6px 0 #6a4ed0}
+.big small{font-size:12.5px;opacity:.95;font-weight:800}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #6a4ed0}
+.big.v{background:linear-gradient(#c9a8ff,#9b7ef0);box-shadow:0 6px 0 #7a5ed0;font-size:18px;padding:11px 24px;text-decoration:none}
+.foot{margin-top:14px;color:#9a90b8;font-size:13px;line-height:1.8}
+.foot a{color:#7c5ce0;font-weight:800;text-decoration:none}
+.h2{font-size:21px;font-weight:900;color:#7c5ce0;margin:12px 0 6px}
+.diffs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 10px;padding:0 8px}
+.dbtn{border:none;border-radius:999px;padding:8px 14px;font-weight:900;font-size:14px;background:#fff;color:#6a52b8;box-shadow:0 3px 0 rgba(90,70,160,.2);cursor:pointer;min-height:40px;font-family:inherit}
+.dbtn.on{background:linear-gradient(#b9a2ff,#8a6ce8);color:#fff}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:520px;padding:0 14px 16px;box-sizing:border-box}
+.pic{border:none;border-radius:18px;background:#fff;padding:8px 8px 8px;cursor:pointer;box-shadow:0 4px 0 rgba(90,70,160,.2);display:flex;flex-direction:column;align-items:center;gap:4px;font-family:inherit}
+.pic img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}
+.pic b{font-size:13.5px;color:#5a48a0}
+.pic:active{transform:translateY(3px);box-shadow:none}
+#sGame{padding:0 8px 6px;width:100%}
+.hud{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:2px 0 6px;flex-wrap:nowrap}
+.chip{background:#fff;border-radius:999px;padding:6px 11px;font-weight:900;font-variant-numeric:tabular-nums;box-shadow:0 2px 6px rgba(90,70,160,.15);white-space:nowrap;font-size:14px;color:#43385f}
+.hbtn{border:none;border-radius:16px;padding:8px 12px;font-weight:900;font-size:14px;color:#fff;background:linear-gradient(#c9a8ff,#9b7ef0);box-shadow:0 3px 0 #7a5ed0;white-space:nowrap;min-height:40px;cursor:pointer}
+.wrap{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(90,70,160,.22);background:#e8e0ff}
+canvas{display:block;touch-action:none}
+.tipbar{text-align:center;color:#8f84b5;font-weight:800;font-size:13px;padding:8px 6px 0;max-width:520px}
+.ov{position:fixed;inset:0;background:rgba(50,40,90,.45);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+.ov.on{display:flex}
+.box{background:#fff;border-radius:26px;padding:22px 20px;max-width:420px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25);max-height:92vh;overflow:auto}
+.box h2{font-size:24px;margin:0 0 8px;color:#7c5ce0}
+.box p{margin:8px 0;color:#7a7196;font-weight:700;font-size:15px}
+.box .stars{font-size:40px;letter-spacing:6px;margin:6px 0}
+.box .stars .off{filter:grayscale(1);opacity:.3}
+.box .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.box button{border:none;border-radius:999px;padding:11px 20px;font-weight:900;font-size:16px;cursor:pointer;min-height:46px}
+.box .bp{background:linear-gradient(#b9a2ff,#8a6ce8);color:#fff;box-shadow:0 4px 0 #6a4ed0}
+.box .bo{background:#efeafd;color:#6a52b8}
+.box .bg{background:linear-gradient(#8fdc6a,#5fbf4a);color:#fff;box-shadow:0 4px 0 #3f9a35}
+.box ol{text-align:left;padding-left:22px;color:#6a5a95;font-weight:700;font-size:15px;line-height:1.8;margin:8px 0}
+.toast{position:fixed;left:50%;top:20%;transform:translateX(-50%);background:rgba(60,50,110,.88);color:#fff;font-weight:900;border-radius:999px;padding:9px 18px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:40}
+.toast.on{opacity:1}
+.preview{position:absolute;inset:0;background:rgba(255,255,255,.96);display:none;align-items:center;justify-content:center;padding:6px;box-sizing:border-box}
+.preview.on{display:flex}
+.preview img{width:100%;height:100%;object-fit:contain;border-radius:14px}
+@media (max-width:640px),(pointer:coarse){.pill button{min-height:38px;min-width:42px;padding:6px 8px}.ibtn{min-width:42px;height:42px}.chip{padding:5px 8px;font-size:12.5px}.hbtn{padding:8px 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" id="portal" href="/" title="闪闪乐园 Twinkle Park"><img src="../assets/logo-mark-192.png" alt="" width="28" height="28"><span data-t="park">闪闪乐园</span></a><span class="crumb">›&nbsp;<a href="./" id="crumbGame" data-t="title">儿童拼图</a></span>
+  <span class="sp"></span>
+  <div class="pill" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
+  <button class="ibtn" id="snd" aria-label="sound">🔊</button>
+</div>
+<section class="screen on" id="sHome">
+  <h1 class="logo" data-t="title">儿童拼图</h1>
+  <p class="sub" data-t="sub">把打乱的图片拼回原来的样子！</p>
+  <div class="demo" aria-hidden="true"><span>🧩</span><span>🖼️</span><span>✨</span></div>
+  <button class="big" id="bStart"><span data-t="startBtn">▶ 开始拼图</span><small id="homeInfo"></small></button>
+  <a class="big v" id="howBtn" href="./" data-t="howBtn" style="text-decoration:none">📖 玩法介绍</a>
+  <p class="foot"><span data-t="foot">锻炼观察力和空间感 · 免费 · 无广告 · 手机电脑都能玩</span><br><a href="/fruit-pop/zh.html" data-t="more1">🍉 也来玩玩「水果消消乐」</a></p>
+</section>
+<section class="screen" id="sPics">
+  <h2 class="h2" data-t="pick">选一张图和难度</h2>
+  <div class="diffs" id="diffs"></div>
+  <div class="pics" id="pics"></div>
+  <button class="big v" data-go="home" data-t="home" style="text-decoration:none">🏠 返回</button>
+</section>
+<section class="screen" id="sGame">
+  <div class="hud" id="hud">
+    <span class="chip" id="hMoves"></span>
+    <span class="chip" id="hTime"></span>
+    <button class="hbtn" id="bPeek"></button>
+    <button class="ibtn" id="quit" aria-label="menu">✕</button>
+  </div>
+  <div class="wrap" id="wrap"><canvas id="cv"></canvas><div class="preview" id="preview"><img id="pvImg" alt=""></div></div>
+  <div class="tipbar" data-t="tipbar"></div>
+</section>
+<div class="ov" id="ov"><div class="box" id="ovBox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var T={zh:{
+ docTitle:'儿童拼图 · 闪闪乐园 | 免费儿童拼图小游戏在线玩',park:'闪闪乐园',title:'儿童拼图',sub:'把打乱的图片拼回原来的样子！',
+ startBtn:'▶ 开始拼图',howBtn:'📖 玩法介绍',foot:'锻炼观察力和空间感 · 免费 · 无广告 · 手机电脑都能玩',more1:'🍉 也来玩玩「水果消消乐」',
+ homeInfo:'8 张图片 · 4 种难度（4 块 ~ 25 块）',pick:'选一张图和难度',home:'🏠 返回',
+ d0:'2×2 · 4 块',d1:'3×3 · 9 块',d2:'4×4 · 16 块',d3:'5×5 · 25 块',
+ moves:'步数 {n}',time:'⏱️ {s} 秒',peek:'👁 看原图',peekOff:'🙈 收起',tipbar:'👆 点一块，再点另一块，它们就会交换位置。把图片拼回原样就过关！',
+ win:'拼好啦！',winSub:'用了 {m} 步 · {s} 秒',again:'🔁 再拼一次',pickOther:'🖼️ 换一张',nextDiff:'▶ 更难一点',
+ s1:'拼好了，真棒！',s2:'拼得又快又好！',s3:'太厉害了，拼图小达人！',
+ howT:'怎么玩',how1:'🖼️ 先选一张图和难度：2×2 最简单，5×5 最有挑战。',how2:'👆 点一块拼图，它会被选中；再点另一块，两块就会交换位置。',how3:'👁 想不起来原来的样子？点「看原图」随时看一眼。',how4:'🎯 把所有拼图都放回正确的位置就过关！',how5:'⭐ 交换次数越少，星星越多。慢慢来，没有时间限制。',close:'好的'
+},en:{
+ docTitle:'Jigsaw Puzzle for Kids · Twinkle Park | Free online picture puzzle',park:'Twinkle Park',title:'Jigsaw Puzzle',sub:'Swap the pieces to rebuild the picture!',
+ startBtn:'▶ Start puzzle',howBtn:'📖 How to play',foot:'Builds observation and spatial skills · Free · No ads · Works on phones and computers',more1:'🍉 Also try Fruit Pop',
+ homeInfo:'8 pictures · 4 difficulty levels (4 to 25 pieces)',pick:'Pick a picture and difficulty',home:'🏠 Back',
+ d0:'2×2 · 4 pieces',d1:'3×3 · 9 pieces',d2:'4×4 · 16 pieces',d3:'5×5 · 25 pieces',
+ moves:'Moves {n}',time:'⏱️ {s}s',peek:'👁 Peek',peekOff:'🙈 Hide',tipbar:'👆 Tap one piece, then tap another to swap them. Rebuild the picture to win!',
+ win:'Puzzle complete!',winSub:'{m} moves · {s} seconds',again:'🔁 Play again',pickOther:'🖼️ Another picture',nextDiff:'▶ Try harder',
+ s1:'You did it — great job!',s2:'Fast and neat!',s3:'Amazing — puzzle master!',
+ howT:'How to play',how1:'🖼️ Pick a picture and a difficulty: 2×2 is easiest and 5×5 is a real challenge.',how2:'👆 Tap a piece to select it, then tap another piece to swap them.',how3:'👁 Can’t remember the picture? Tap Peek to look at the original any time.',how4:'🎯 Put every piece back in the right place to finish the puzzle!',how5:'⭐ Fewer swaps = more stars. No timer — take your time.',close:'OK'
+}};
+var KEY='jigsaw_v1',S={sound:true};
+try{var o0=JSON.parse(localStorage.getItem(KEY)||'null');if(o0){S.sound=o0.sound!==false;}}catch(_){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(_){}}
+var lang=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='zh'||q==='en')return q;var s=localStorage.getItem('bc_site_lang');if(s==='zh'||s==='en')return s;}catch(_){}return /^zh/i.test(navigator.language||'')?'zh':'en';})();
+function t(k,o){var s=T[lang][k];if(s==null)s=T.zh[k];if(s==null)return k;if(o)for(var x in o)s=s.split('{'+x+'}').join(o[x]);return s;}
+function syncLinks(){var p=$('portal');if(p)p.setAttribute('href',lang==='en'?'/':'/zh.html');var c=$('crumbGame');if(c)c.setAttribute('href',lang==='en'?'./':'zh.html');var h=$('howBtn');if(h)h.setAttribute('href',lang==='en'?'./':'zh.html');}
+function applyLang(){document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=t('docTitle');var els=document.querySelectorAll('[data-t]');for(var i=0;i<els.length;i++)els[i].textContent=t(els[i].getAttribute('data-t'));var lb=document.querySelectorAll('[data-lang]');for(i=0;i<lb.length;i++)lb[i].classList.toggle('on',lb[i].getAttribute('data-lang')===lang);syncLinks();if(cur==='sPics')renderPics();if(G)hud();}
+var snd=$('snd');function syncSnd(){snd.textContent=S.sound?'🔊':'🔇';}
+snd.addEventListener('click',function(){S.sound=!S.sound;save();syncSnd();});
+var AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;}
+function beep(f,d,type,v,delay){if(!S.sound)return;var a=ac();if(!a)return;try{var o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;var t0=a.currentTime+(delay||0);g.gain.setValueAtTime(v||0.08,t0);g.gain.exponentialRampToValueAtTime(0.0001,t0+(d||0.1));o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+(d||0.1)+0.02);}catch(e){}}
+var toastT=0;function toast(m){var el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on');},1400);}
+function ov(h){$('ovBox').innerHTML=h;$('ov').classList.add('on');}
+function hideOv(){$('ov').classList.remove('on');}
+$('ov').addEventListener('click',function(e){var el=e.target.closest?e.target.closest('[data-act]'):null;if(!el)return;var a=el.getAttribute('data-act');
+ if(a==='close'){hideOv();return;}if(a==='again'){startGame(G.pic,G.diff);return;}if(a==='pick'){show('sPics');renderPics();return;}if(a==='harder'){var nd=Math.min(3,G.diff+1);startGame(G.pic,nd);return;}});
+function howHtml(){return '<h2>📖 '+t('howT')+'</h2><ol><li>'+t('how1')+'</li><li>'+t('how2')+'</li><li>'+t('how3')+'</li><li>'+t('how4')+'</li><li>'+t('how5')+'</li></ol><div class="row"><button class="bg" data-act="close">'+t('close')+'</button></div>';}
+$('howBtn').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey)return;e.preventDefault();ov(howHtml());});
+var cur='sHome';function show(id){var ss=['sHome','sPics','sGame'];for(var i=0;i<ss.length;i++)$(ss[i]).classList.toggle('on',ss[i]===id);cur=id;}
+/* pictures */
+var PICS=[
+ {id:'fruit-pop',e:'🍉',img:'../assets/fruit-pop.jpg',zh:'水果消消乐',en:'Fruit Pop'},
+ {id:'bunny-catcher',e:'🐰',img:'../assets/bunny-catcher.jpg',zh:'抓兔子大作战',en:'Bunny Catcher'},
+ {id:'garden-guard',e:'🌻',img:'../assets/garden-guard.jpg',zh:'花园保卫战',en:'Garden Guard'},
+ {id:'bunny-maze',e:'🧩',img:'../assets/bunny-maze.jpg',zh:'兔兔回家迷宫',en:'Bunny Maze'},
+ {id:'bunny-memory',e:'🃏',img:'../assets/bunny-memory.jpg',zh:'兔兔记忆翻牌',en:'Bunny Memory'},
+ {id:'bunny-link',e:'🔗',img:'../assets/bunny-link.jpg',zh:'兔兔连连看',en:'Bunny Link'},
+ {id:'bunny-merge',e:'🔢',img:'../assets/bunny-merge.jpg',zh:'兔兔合合乐',en:'Bunny Merge'},
+ {id:'bunny-run',e:'🐇',img:'../assets/bunny-run.jpg',zh:'兔子跑酷',en:'Bunny Run'}
+];
+var diff=1;
+function renderDiffs(){var h='';for(var d=0;d<4;d++)h+='<button class="dbtn'+(d===diff?' on':'')+'" data-diff="'+d+'">'+t('d'+d)+'</button>';$('diffs').innerHTML=h;}
+function renderPics(){renderDiffs();var h='';PICS.forEach(function(p){h+='<button class="pic" data-pic="'+p.id+'"><img src="'+p.img+'" alt="'+p[lang]+'" loading="lazy"><b>'+p.e+' '+p[lang]+'</b></button>';});$('pics').innerHTML=h;}
+document.addEventListener('click',function(e){var el=e.target.closest?e.target.closest('button, a'):null;if(!el)return;
+ if(el.hasAttribute('data-lang')){lang=el.getAttribute('data-lang');try{localStorage.setItem('bc_site_lang',lang);var u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);}catch(_){}applyLang();return;}
+ if(el.hasAttribute('data-diff')){diff=+el.getAttribute('data-diff');renderDiffs();return;}
+ if(el.hasAttribute('data-pic')){ac();var id=el.getAttribute('data-pic');var p=PICS.filter(function(x){return x.id===id;})[0];startGame(p,diff);return;}
+ var go=el.getAttribute('data-go');if(go==='home'){applyLang();show('sHome');return;}
+ if(el.id==='bStart'){ac();renderPics();show('sPics');return;}
+ if(el.id==='quit'){stopTimer();show('sPics');renderPics();return;}
+ if(el.id==='bPeek'){togglePeek();return;}
+});
+/* game */
+var cv=$('cv'),ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W=360,size=340;
+var G=null,timer=0,started=0;
+function fit(){if(!G)return;var wrapW=Math.min(innerWidth-16,520),hudH=46+10,tipH=34;var availH=Math.max(220,innerHeight-54-hudH-tipH-16);size=Math.max(180,Math.min(wrapW,availH));W=size;cv.style.width=size+'px';cv.style.height=size+'px';cv.width=Math.round(size*dpr);cv.height=Math.round(size*dpr);}
+addEventListener('resize',fit);
+function startGame(pic,d){
+ stopTimer();hideOv();G={pic:pic,diff:d,n:d+2,board:[],sel:-1,moves:0,img:null,solved:false,done:false};
+ var n=G.n,tot=n*n,arr=[];for(var i=0;i<tot;i++)arr.push(i);
+ do{for(i=tot-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tm=arr[i];arr[i]=arr[j];arr[j]=tm;}}while(isSolvedBoard(arr));
+ G.board=arr;G.sel=-1;G.moves=0;started=0;
+ $('pvImg').src=pic.img;$('preview').classList.remove('on');
+ show('sGame');fit();hud();
+ var im=new Image();im.onload=function(){if(G&&G.pic===pic)draw();};im.src=pic.img;G.img=im;draw();
+}
+function isSolvedBoard(arr){for(var i=0;i<arr.length;i++)if(arr[i]!==i)return false;return true;}
+function sameSolved(){return isSolvedBoard(G.board);}
+function hud(){if(!G)return;$('hMoves').textContent=t('moves',{n:G.moves});$('hTime').textContent=t('time',{s:started?Math.floor((Date.now()-started)/1000):0});$('bPeek').textContent=$('preview').classList.contains('on')?t('peekOff'):t('peek');}
+function startTimer(){if(started)return;started=Date.now();clearInterval(timer);timer=setInterval(function(){if(G&&!G.solved)hud();},500);}
+function stopTimer(){clearInterval(timer);timer=0;}
+function togglePeek(){$('preview').classList.toggle('on');hud();}
+/* draw */
+function draw(){
+ if(!G)return;var c=ctx;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,size,size);
+ var n=G.n,cell=size/n,im=G.img;var ready=im&&im.complete!==false&&(im.naturalWidth||im.width)>0;
+ // center-crop square source
+ var sw,sh,sx,sy;if(ready){var iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;var m=Math.min(iw,ih);sw=sh=m;sx=(iw-m)/2;sy=(ih-m)/2;}
+ for(var pos=0;pos<n*n;pos++){
+  var tIdx=G.board[pos],tx=tIdx%n,ty=Math.floor(tIdx/n),px=(pos%n)*cell,py=Math.floor(pos/n)*cell;
+  c.fillStyle='#dcd2f8';c.fillRect(px,py,cell,cell);
+  if(ready){c.drawImage(im,sx+tx*sw/n,sy+ty*sh/n,sw/n,sh/n,px,py,cell,cell);}
+  else{c.fillStyle='#b9a2ff';c.font='900 '+Math.round(cell*0.3)+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(tIdx+1,px+cell/2,py+cell/2);}
+  c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=Math.max(2,cell*0.03);c.strokeRect(px+1,py+1,cell-2,cell-2);
+  if(G.sel===pos){c.strokeStyle='#ffd23c';c.lineWidth=Math.max(4,cell*0.07);c.strokeRect(px+3,py+3,cell-6,cell-6);}
+ }
+}
+cv.addEventListener('pointerdown',function(e){
+ if(!G||G.solved)return;e.preventDefault();var r=cv.getBoundingClientRect();var x=e.clientX-r.left,y=e.clientY-r.top;var n=G.n,cell=size/n;if(x<0||y<0||x>=size||y>=size)return;
+ var pos=Math.floor(y/cell)*n+Math.floor(x/cell);
+ if(G.sel<0){G.sel=pos;beep(520,0.05,'sine',0.05);draw();return;}
+ if(G.sel===pos){G.sel=-1;draw();return;}
+ startTimer();
+ var a=G.board[G.sel];G.board[G.sel]=G.board[pos];G.board[pos]=a;G.moves++;G.sel=-1;
+ beep(620,0.06,'triangle',0.06);hud();draw();
+ if(sameSolved()){G.solved=true;G.sel=-1;draw();setTimeout(winLevel,300);}
+});
+function winLevel(){
+ stopTimer();var sec=started?Math.floor((Date.now()-started)/1000):0;var n=G.n,m=G.moves;
+ var par=n*n;var st=m<=par?3:m<=par*2?2:1;
+ beep(784,0.1,'sine',0.09);beep(988,0.12,'sine',0.09,0.1);beep(1175,0.2,'sine',0.1,0.2);
+ var harder=G.diff<3;
+ ov('<h2>🎉 '+t('win')+'</h2><div class="stars">'+'⭐'.repeat(st)+'<span class="off">'+'⭐'.repeat(3-st)+'</span></div><p>'+t('winSub',{m:m,s:sec})+'</p><p>'+(st>=3?t('s3'):st===2?t('s2'):t('s1'))+'</p><div class="row">'+(harder?'<button class="bp" data-act="harder">'+t('nextDiff')+'</button>':'')+'<button class="bo" data-act="again">'+t('again')+'</button><button class="bo" data-act="pick">'+t('pickOther')+'</button></div>');
+}
+syncSnd();applyLang();
+window.__jg={t:t,get G(){return G;},startGame:startGame};
+})();
+</script>
+</body>
+</html>

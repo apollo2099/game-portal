@@ -25,10 +25,10 @@
 | 🌻 花园保卫战 | https://games.toolkitpal.com/garden-guard/ | 本仓库 `garden-guard/` 文件夹 |
 | 🍉 水果消消乐 | https://games.toolkitpal.com/fruit-pop/ | 本仓库 `fruit-pop/` 文件夹 |
 | 🔢 兔兔合合乐 | https://games.toolkitpal.com/bunny-merge/ | 本仓库 `bunny-merge/` 文件夹 |
-| 🥕 兔兔搬运队 | https://games.toolkitpal.com/bunny-carry/ | 本仓库 `bunny-carry/` 文件夹 |
+| 🐹 仓鼠搬运队 | https://games.toolkitpal.com/hamster-carry/ | 本仓库 `hamster-carry/` 文件夹 |
 | 🔍 找不同 | https://games.toolkitpal.com/spot-the-difference/ | 本仓库 `spot-the-difference/` 文件夹 |
 | 🎨 儿童涂色 | https://games.toolkitpal.com/coloring/ | 本仓库 `coloring/` 文件夹 |
 | 🐇 兔子跑酷 | https://games.toolkitpal.com/bunny-run/ | 本仓库 `bunny-run/` 文件夹 |
-| ➕ 兔兔口算 | https://games.toolkitpal.com/bunny-math/ | 本仓库 `bunny-math/` 文件夹 |
+| 🐻 小熊口算 | https://games.toolkitpal.com/bear-math/ | 本仓库 `bear-math/` 文件夹 |
 | 🖼️ 儿童拼图 | https://games.toolkitpal.com/jigsaw/ | 本仓库 `jigsaw/` 文件夹 |
-| 🔨 打地鼠 | https://games.toolkitpal.com/whack-a-bunny/ | 本仓库 `whack-a-bunny/` 文件夹 |
+| 🐭 打地鼠 | https://games.toolkitpal.com/whack-a-mole/ | 本仓库 `whack-a-mole/` 文件夹 |

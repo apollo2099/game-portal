@@ -1,6 +1,36 @@
 {
   "redirects": [
     {
+      "source": "/whack-a-bunny",
+      "destination": "/whack-a-mole/",
+      "permanent": true
+    },
+    {
+      "source": "/whack-a-bunny/:path*",
+      "destination": "/whack-a-mole/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/bunny-math",
+      "destination": "/bear-math/",
+      "permanent": true
+    },
+    {
+      "source": "/bunny-math/:path*",
+      "destination": "/bear-math/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/bunny-carry",
+      "destination": "/hamster-carry/",
+      "permanent": true
+    },
+    {
+      "source": "/bunny-carry/:path*",
+      "destination": "/hamster-carry/:path*",
+      "permanent": true
+    },
+    {
       "source": "/bunny-catcher",
       "destination": "/bunny-catcher/",
       "permanent": true

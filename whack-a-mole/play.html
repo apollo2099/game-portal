@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>打地鼠 · 闪闪乐园 | 免费儿童打地鼠小游戏在线玩</title>
+<meta name="description" content="打地鼠：小地鼠从洞里探出头来，快点它一下！金色地鼠一次加 3 分，30 秒看看你能打到多少只，免费、无广告、免下载，适合 3–7 岁小朋友，手机电脑都能玩。Whack-a-Mole: a free whack-a-mole game for kids.">
+<meta name="theme-color" content="#8fd86e">
+<link rel="canonical" href="https://games.toolkitpal.com/whack-a-mole/play.html">
+<link rel="alternate" hreflang="zh-CN" href="https://games.toolkitpal.com/whack-a-mole/play.html?lang=zh">
+<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/whack-a-mole/play.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://games.toolkitpal.com/whack-a-mole/play.html">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="🔨 打地鼠 Whack-a-Mole · 闪闪乐园"><meta property="og:description" content="小地鼠从洞里探出头，快点它！30 秒看看能打多少只，免费、无广告。A free whack-a-mole game for kids."><meta property="og:url" content="https://games.toolkitpal.com/whack-a-mole/play.html"><meta property="og:image" content="https://games.toolkitpal.com/assets/whack-a-mole.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://games.toolkitpal.com/assets/whack-a-mole.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"打地鼠 Whack-a-Mole","url":"https://games.toolkitpal.com/whack-a-mole/play.html","image":"https://games.toolkitpal.com/assets/whack-a-mole.jpg","description":"A free whack-a-mole game for kids: tap the cute moles popping out of 9 holes in 30 seconds, with golden moles worth bonus points.","genre":["Action","Reaction","Kids"],"gamePlatform":["Web browser","PC","Mobile"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":["zh-CN","en"],"isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":3,"suggestedMaxAge":7},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"闪闪乐园 Twinkle Park","url":"https://games.toolkitpal.com/"}}</script>
+<style>
+html,body{margin:0;height:100%}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe UI",sans-serif;color:#3f5a2c;background:linear-gradient(#dff5ff,#f4ffe6);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.top{display:flex;align-items:center;gap:8px;padding:8px 12px;max-width:960px;margin:0 auto;height:54px;box-sizing:border-box}
+.back{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;background:#fff;border-radius:999px;text-decoration:none;color:#4a8a2a;font-weight:800;font-size:14px;box-shadow:0 2px 6px rgba(60,120,30,.15);white-space:nowrap}
+.back img{width:28px;height:28px;border-radius:9px}
+.crumb{font-weight:800;font-size:14px;color:#84a86a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb a{color:inherit;text-decoration:none}
+.sp{flex:1}
+.pill{display:flex;background:#fff;border-radius:999px;padding:3px;box-shadow:0 2px 6px rgba(60,120,30,.15)}
+.pill button{border:none;background:none;border-radius:999px;padding:6px 10px;font-weight:800;font-size:13px;color:#4a8a2a;cursor:pointer;min-height:34px;white-space:nowrap}
+.pill button.on{background:#7cc85a;color:#fff}
+.ibtn{border:none;background:#fff;border-radius:12px;min-width:40px;height:40px;font-size:17px;font-weight:900;color:#4a8a2a;cursor:pointer;box-shadow:0 3px 0 rgba(60,120,30,.25)}
+.screen{display:none;height:calc(100% - 54px);overflow:auto;box-sizing:border-box}
+.screen.on{display:flex;flex-direction:column;align-items:center}
+#sHome{padding:0 16px 20px;text-align:center}
+.logo{font-size:clamp(30px,7vw,52px);font-weight:900;color:#4fa82a;margin:18px 0 4px;letter-spacing:1px;text-shadow:0 3px 0 #fff}
+.sub{color:#7a9a5a;font-weight:700;font-size:15px;margin:0 0 12px}
+.demo{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 14px}
+.demo img{width:66px;height:82px;object-fit:contain;filter:drop-shadow(0 4px 3px rgba(60,120,30,.2))}
+.big{border:none;border-radius:999px;min-width:250px;max-width:92vw;padding:12px 24px;font-size:20px;font-weight:900;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;margin:5px 0;background:linear-gradient(#9fe07a,#5fbf4a);box-shadow:0 6px 0 #3f9a35}
+.big small{font-size:12px;opacity:.95;font-weight:800}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #3f9a35}
+.big.o{background:linear-gradient(#ffd76b,#ffb02e);box-shadow:0 6px 0 #d98a10}
+.big.r{background:linear-gradient(#ff9f8a,#f06a4a);box-shadow:0 6px 0 #c94e30}
+.big.v{background:linear-gradient(#c9a8ff,#9b7ef0);box-shadow:0 6px 0 #7a5ed0;font-size:17px;padding:10px 24px;text-decoration:none}
+.foot{margin-top:12px;color:#8fa878;font-size:13px;line-height:1.8}
+.foot a{color:#3f9a35;font-weight:800;text-decoration:none}
+#sGame{padding:0 8px 6px;width:100%}
+.hud{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:2px 0 6px;flex-wrap:nowrap}
+.chip{background:#fff;border-radius:999px;padding:6px 11px;font-weight:900;font-variant-numeric:tabular-nums;box-shadow:0 2px 6px rgba(60,120,30,.15);white-space:nowrap;font-size:15px;color:#3f5a2c}
+.chip.warn{background:#ffe0d6;color:#c0392b}
+.wrap{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(60,120,30,.2);background:#a8dc82}
+canvas{display:block;touch-action:none}
+.tipbar{max-width:560px;text-align:center;color:#7a9a5a;font-weight:800;font-size:13px;padding:6px 8px 0}
+.ov{position:fixed;inset:0;background:rgba(40,70,20,.45);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+.ov.on{display:flex}
+.box{background:#fff;border-radius:26px;padding:22px 20px;max-width:420px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25);max-height:92vh;overflow:auto}
+.box h2{font-size:24px;margin:0 0 8px;color:#4fa82a}
+.box p{margin:8px 0;color:#6a8a5a;font-weight:700;font-size:15px}
+.box .stars{font-size:40px;letter-spacing:6px;margin:6px 0}
+.box .stars .off{filter:grayscale(1);opacity:.3}
+.box .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.box button{border:none;border-radius:999px;padding:11px 20px;font-weight:900;font-size:16px;cursor:pointer;min-height:46px}
+.box .bp{background:linear-gradient(#9fe07a,#5fbf4a);color:#fff;box-shadow:0 4px 0 #3f9a35}
+.box .bo{background:#eef5e6;color:#6a8a5a}
+.box .bg{background:linear-gradient(#8fdc6a,#5fbf4a);color:#fff;box-shadow:0 4px 0 #3f9a35}
+.box ol{text-align:left;padding-left:22px;color:#5a7a4a;font-weight:700;font-size:15px;line-height:1.8;margin:8px 0}
+.toast{position:fixed;left:50%;top:20%;transform:translateX(-50%);background:rgba(40,80,20,.85);color:#fff;font-weight:900;border-radius:999px;padding:9px 18px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:40}
+.toast.on{opacity:1}
+@media (max-width:640px),(pointer:coarse){.pill button{min-height:38px;min-width:42px;padding:6px 8px}.ibtn{min-width:42px;height:42px}.chip{padding:5px 8px;font-size:13px}}
+</style>
+</head>
+<body>
+<script>
+/* 本地双击打开(file://)时，把 /xxx/ 这类网站路径换成本地相对路径 */
+(function(){if(location.protocol!=='file:')return;var UP='../';
+function fix(h){if(!h)return h;if(h==='./'||h==='.')return 'index.html';if(h.charAt(0)!=='/'||h.charAt(1)==='/')return h;
+ var m=h.match(/^\/([^?#]*)(.*)$/),p=m[1],rest=m[2];if(p===''||/\/$/.test(p))p+='index.html';
+ if(p.indexOf('bunny-catcher/')===0)p='../'+p;return UP+p+rest;}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href'),f=fix(h);if(f!==h)a.setAttribute('href',f);},true);
+window.__fixLink=fix;})();
+</script>
+
+<div class="top">
+  <a class="back" id="portal" href="/" title="闪闪乐园 Twinkle Park"><img src="../assets/logo-mark-192.png" alt="" width="28" height="28"><span data-t="park">闪闪乐园</span></a><span class="crumb">›&nbsp;<a href="./" id="crumbGame" data-t="title">打地鼠</a></span>
+  <span class="sp"></span>
+  <div class="pill" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
+  <button class="ibtn" id="snd" aria-label="sound">🔊</button>
+</div>
+<section class="screen on" id="sHome">
+  <h1 class="logo" data-t="title">打地鼠</h1>
+  <p class="sub" data-t="sub">小地鼠从洞里探出头，快点它一下！</p>
+  <div class="demo" aria-hidden="true"><img src="../assets/animals/mouse.png" alt=""><img src="../assets/animals/golden.png" alt=""><span style="font-size:36px">🔨</span></div>
+  <button class="big" id="bEasy"><span data-t="easy">🐣 轻松模式</span><small id="s0"></small></button>
+  <button class="big o" id="bNormal"><span data-t="normal">🐭 普通模式</span><small id="s1"></small></button>
+  <button class="big r" id="bHard"><span data-t="hard">🔥 挑战模式</span><small id="s2"></small></button>
+  <a class="big v" id="howBtn" href="./" data-t="howBtn" style="text-decoration:none">📖 玩法介绍</a>
+  <p class="foot"><span data-t="foot">锻炼反应力和手眼协调 · 免费 · 无广告 · 适合 3–7 岁</span><br><a href="/bunny-link/zh.html" data-t="more1">🔗 也来玩玩「兔兔连连看」</a></p>
+</section>
+<section class="screen" id="sGame">
+  <div class="hud" id="hud">
+    <span class="chip" id="hScore">⭐ 0</span>
+    <span class="chip" id="hTime">⏱️ 30</span>
+    <span class="chip" id="hBest"></span>
+    <button class="ibtn" id="bPause" aria-label="pause">⏸</button>
+  </div>
+  <div class="wrap" id="wrap"><canvas id="cv"></canvas></div>
+  <div class="tipbar" id="tipbar" data-t="tipbar">👆 看到小地鼠探头就点它！金色地鼠一次加 3 分 🌟</div>
+</section>
+<div class="ov" id="ov"><div class="box" id="ovBox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var T={zh:{
+ docTitle:'打地鼠 · 闪闪乐园 | 免费儿童打地鼠小游戏在线玩',park:'闪闪乐园',title:'打地鼠',sub:'小地鼠从洞里探出头，快点它一下！',
+ easy:'🐣 轻松模式',normal:'🐭 普通模式',hard:'🔥 挑战模式',howBtn:'📖 玩法介绍',foot:'锻炼反应力和手眼协调 · 免费 · 无广告 · 适合 3–7 岁',more1:'🔗 也来玩玩「兔兔连连看」',
+ best:'最高分：{n}',bestNone:'30 秒 · 点到小地鼠就得分',
+ tipbar:'👆 看到小地鼠探头就点它！金色地鼠一次加 3 分 🌟',
+ score:'⭐ {n}',time:'⏱️ {s}',bestChip:'🏆 {n}',
+ pause:'⏸ 暂停一下',pauseTip:'休息一下，准备好了再继续！',resume:'▶ 继续',home:'🏠 返回',again:'🔁 再玩一次',
+ over:'时间到！',got:'你打到了 {n} 只小地鼠！',bestNew:'🎉 新纪录！',bestOld:'最高分：{n}',
+ s1:'反应越来越快啦！',s2:'打得真准！',s3:'眼疾手快，太厉害了！',
+ gold:'金色地鼠 +3！',howT:'怎么玩',how1:'👀 小地鼠会从 9 个洞里随机探出头来，看到就点它一下！',how2:'⭐ 点中一只小地鼠得 1 分，点中金色地鼠得 3 分。',how3:'⏱️ 每局 30 秒，时间到看看你得了多少分。',how4:'🐣 轻松模式小地鼠待得久一点；🔥 挑战模式它们跑得快，试试你能打多少只！',how5:'🏆 每个模式的最高分会记在浏览器里。点空了也没关系，不会扣分。',close:'好的'
+},en:{
+ docTitle:'Whack-a-Mole · Twinkle Park | Free whack-a-mole game for kids',park:'Twinkle Park',title:'Whack-a-Mole',sub:'Moles pop out of the holes — tap them quick!',
+ easy:'🐣 Easy',normal:'🐭 Normal',hard:'🔥 Challenge',howBtn:'📖 How to play',foot:'Builds reaction speed and hand-eye coordination · Free · No ads · Ages 3–7',more1:'🔗 Also try Bunny Link',
+ best:'Best: {n}',bestNone:'30 seconds · tap moles to score',
+ tipbar:'👆 Tap a mole as soon as it pops up! Golden moles are worth 3 points 🌟',
+ score:'⭐ {n}',time:'⏱️ {s}',bestChip:'🏆 {n}',
+ pause:'⏸ Paused',pauseTip:'Take a break and continue when ready!',resume:'▶ Resume',home:'🏠 Home',again:'🔁 Play again',
+ over:'Time is up!',got:'You tapped {n} moles!',bestNew:'🎉 New record!',bestOld:'Best: {n}',
+ s1:'Your reactions are getting faster!',s2:'Great aim!',s3:'Quick hands — amazing!',
+ gold:'Golden mole +3!',howT:'How to play',how1:'👀 Moles pop out of 9 holes at random. Tap one as soon as you see it!',how2:'⭐ Each mole is worth 1 point. A golden mole is worth 3 points.',how3:'⏱️ Each round lasts 30 seconds — see how many points you can get.',how4:'🐣 In Easy mode moles stay up longer. 🔥 Challenge mode is faster — how many can you tap?',how5:'🏆 Your best score for each mode is saved in this browser. Tapping an empty hole is fine — no penalty.',close:'OK'
+}};
+var KEY='whackbunny_v1',S={best:[0,0,0],sound:true};
+try{var o0=JSON.parse(localStorage.getItem(KEY)||'null');if(o0&&o0.best){S.best=o0.best;S.sound=o0.sound!==false;}}catch(_){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(_){}}
+var lang=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='zh'||q==='en')return q;var s=localStorage.getItem('bc_site_lang');if(s==='zh'||s==='en')return s;}catch(_){}return /^zh/i.test(navigator.language||'')?'zh':'en';})();
+function t(k,o){var s=T[lang][k];if(s==null)s=T.zh[k];if(s==null)return k;if(o)for(var x in o)s=s.split('{'+x+'}').join(o[x]);return s;}
+function syncLinks(){var p=$('portal');if(p)p.setAttribute('href',lang==='en'?'/':'/zh.html');var c=$('crumbGame');if(c)c.setAttribute('href',lang==='en'?'./':'zh.html');var h=$('howBtn');if(h)h.setAttribute('href',lang==='en'?'./':'zh.html');}
+function refreshHome(){for(var i=0;i<3;i++)$('s'+i).textContent=S.best[i]?t('best',{n:S.best[i]}):t('bestNone');}
+function applyLang(){document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=t('docTitle');var els=document.querySelectorAll('[data-t]');for(var i=0;i<els.length;i++)els[i].textContent=t(els[i].getAttribute('data-t'));var lb=document.querySelectorAll('[data-lang]');for(i=0;i<lb.length;i++)lb[i].classList.toggle('on',lb[i].getAttribute('data-lang')===lang);syncLinks();refreshHome();if(G)hud();}
+var snd=$('snd');function syncSnd(){snd.textContent=S.sound?'🔊':'🔇';}
+snd.addEventListener('click',function(){S.sound=!S.sound;save();syncSnd();});
+document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-lang]'):null;if(!b)return;lang=b.getAttribute('data-lang');try{localStorage.setItem('bc_site_lang',lang);var u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);}catch(_){}applyLang();});
+
+var AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;}
+function beep(f,d,type,v,delay){if(!S.sound)return;var a=ac();if(!a)return;try{var o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;var t0=a.currentTime+(delay||0);g.gain.setValueAtTime(v||0.08,t0);g.gain.exponentialRampToValueAtTime(0.0001,t0+(d||0.1));o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+(d||0.1)+0.02);}catch(e){}}
+var toastT=0;function toast(m){var el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on');},1000);}
+function ov(h){$('ovBox').innerHTML=h;$('ov').classList.add('on');}
+function hideOv(){$('ov').classList.remove('on');}
+$('ov').addEventListener('click',function(e){var el=e.target.closest?e.target.closest('[data-act]'):null;if(!el)return;var a=el.getAttribute('data-act');if(a==='resume'){hideOv();if(G)G.pause=false;}if(a==='again'){startGame(G.diff);}if(a==='home'){hideOv();G=null;applyLang();show('sHome');}});
+function howHtml(){return '<h2>📖 '+t('howT')+'</h2><ol><li>'+t('how1')+'</li><li>'+t('how2')+'</li><li>'+t('how3')+'</li><li>'+t('how4')+'</li><li>'+t('how5')+'</li></ol><div class="row"><button class="bg" data-act="close">'+t('close')+'</button></div>';}
+$('howBtn').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey)return;e.preventDefault();ov(howHtml());});
+var cur='sHome';function show(id){var ss=['sHome','sGame'];for(var i=0;i<ss.length;i++)$(ss[i]).classList.toggle('on',ss[i]===id);cur=id;if(id==='sGame')fit();}
+var BUN=['mouse','hamster','chipmunk','hedgehog','pig','chick','frog','panda','bear','cat'];
+var SPR={};BUN.forEach(function(k){var im=new Image();im.onload=function(){SPR[k]=im;};im.src='../assets/animals/'+k+'.png';});
+var cv=$('cv'),ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W=360,H=360;
+function fit(){if(cur!=='sGame')return;var w=Math.min(innerWidth-16,560),h=Math.max(240,innerHeight-54-46-34-14);var s=Math.min(w,h);W=Math.round(s);H=Math.round(s);cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+addEventListener('resize',fit);
+var DIFF=[{min:950,max:1500,gap:700,gapMin:520,gapMax:1250},{min:700,max:1150,gap:520,gapMin:380,gapMax:900},{min:520,max:860,gap:380,gapMin:250,gapMax:650}];
+var G=null,lastT=0;
+function newGame(){} /* unused */
+function startGame(d){
+ hideOv();var cfg=DIFF[d];
+ G={diff:d,score:0,left:30,pause:false,over:false,t0:performance.now(),spawnT:0.35,holes:[],fx:[],shake:0};for(var i=0;i<9;i++)G.holes.push({up:false,t:0,dur:0,type:'n',spr:BUN[i%BUN.length],hit:false});
+ show('sGame');fit();hud();$('tipbar').textContent=t('tipbar');
+}
+function spT(){var c=DIFF[G.diff];return c;}
+function spawn(){
+ var cfg=DIFF[G.diff],down=[];for(var i=0;i<9;i++)if(!G.holes[i].up)down.push(i);if(!down.length)return;
+ var h=G.holes[down[Math.floor(Math.random()*down.length)]];
+ var gold=Math.random()<0.14;h.up=true;h.hit=false;h.t=0;h.hitT=0;h.type=gold?'g':'n';h.dur=(cfg.min+Math.random()*(cfg.max-cfg.min))*(gold?0.82:1)/1000;h.spr=gold?'golden':BUN[Math.floor(Math.random()*BUN.length)];
+}
+function hud(){if(!G)return;$('hScore').textContent=t('score',{n:G.score});var tm=Math.max(0,Math.ceil(G.left));$('hTime').textContent=t('time',{s:tm});$('hTime').className='chip'+(tm<=5?' warn':'');$('hBest').textContent=t('bestChip',{n:S.best[G.diff]||0});}
+var pmode=false;
+function togglePause(){if(!G||G.over)return;G.pause=!G.pause;if(G.pause)ov('<h2>⏸ '+t('pause')+'</h2><p>'+t('pauseTip')+'</p><div class="row"><button class="bp" data-act="resume">'+t('resume')+'</button><button class="bo" data-act="home">'+t('home')+'</button></div>');else hideOv();}
+$('bPause').addEventListener('click',function(){togglePause();});
+$('bEasy').addEventListener('click',function(){ac();startGame(0);});
+$('bNormal').addEventListener('click',function(){ac();startGame(1);});
+$('bHard').addEventListener('click',function(){ac();startGame(2);});
+/* layout helpers */
+function holePos(i){var col=i%3,row=Math.floor(i/3);var pad=W*0.06;var cw=(W-pad*2)/3;var chh=(H-pad*2)/4.2;var x=pad+cw*(col+0.5);var y=pad+chh*(row*1.05+0.75)+ (H-pad*2)*0.06;return {x:x,y:y,rx:cw*0.4,ry:chh*0.42};}
+function hitTest(x,y){
+ for(var i=0;i<9;i++){var h=G.holes[i];if(!h.up||h.hit)continue;var p=holePos(i);var rx=p.rx*1.05,ry=p.ry*2.2;var cy=p.y-ry*0.55;var dx=(x-p.x)/rx,dy=(y-cy)/ry;if(dx*dx+dy*dy<=1)return i;}
+ return -1;
+}
+cv.addEventListener('pointerdown',function(e){if(!G||G.pause||G.over)return;e.preventDefault();var r=cv.getBoundingClientRect();var x=e.clientX-r.left,y=e.clientY-r.top;var i=hitTest(x,y);if(i<0){beep(160,0.05,'square',0.03);return;}
+ var h=G.holes[i],p=holePos(i);h.hit=true;h.up=true;h.hitT=0;var gold=h.type==='g';G.score+=gold?3:1;beep(gold?1046:740,0.08,'triangle',0.09);if(gold)beep(1318,0.1,'triangle',0.08,0.06);
+ var n=gold?6:3;for(var k=0;k<n;k++)G.fx.push({x:p.x+(Math.random()-.5)*p.rx,y:p.y-p.ry*2, vx:(Math.random()-.5)*160,vy:-120-Math.random()*140,t:0,life:0.6,col:gold?'#ffd23c':'#ff9fc4',sz:4+Math.random()*5,txt:gold?'+3':'+1'});
+ if(gold)toast(t('gold'));hud();
+});
+function update(dt){
+ if(!G||G.pause||G.over)return;
+ G.left-=dt;if(G.left<=0){G.left=0;endGame();return;}
+ G.spawnT-=dt;if(G.spawnT<=0){spawn();var cfg=DIFF[G.diff];G.spawnT=(cfg.gapMin+Math.random()*(cfg.gapMax-cfg.gapMin))/1000*Math.max(0.6,1-(30-G.left)/45);}
+ for(var i=0;i<9;i++){var h=G.holes[i];if(!h.up)continue;if(h.hit){h.hitT=(h.hitT||0)+dt;if(h.hitT>0.24)h.up=false;}else{h.t+=dt;if(h.t>=h.dur)h.up=false;}}
+ for(i=G.fx.length-1;i>=0;i--){var f=G.fx[i];f.t+=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=380*dt;if(f.t>=f.life)G.fx.splice(i,1);}
+ hud();
+}
+function draw(){
+ var c=ctx;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+ // grass background
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#b9e88c');g.addColorStop(1,'#8fd162');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='rgba(255,255,255,.14)';for(var i=0;i<12;i++){c.beginPath();c.ellipse((i*97)%W,(i*61)%H,W*0.07,H*0.035,0,0,7);c.fill();}
+ for(i=0;i<9;i++){var hole=G.holes[i],p=holePos(i);
+  var YC=p.y+p.ry*0.26; // front lip line of the hole
+  // hole opening
+  c.fillStyle='#6a4a2a';c.beginPath();c.ellipse(p.x,p.y,p.rx*1.08,p.ry,0,0,7);c.fill();
+  c.fillStyle='#2f2112';c.beginPath();c.ellipse(p.x,p.y+2,p.rx*0.88,p.ry*0.76,0,0,7);c.fill();
+  c.fillStyle='rgba(255,255,255,.07)';c.beginPath();c.ellipse(p.x,p.y-p.ry*0.28,p.rx*0.7,p.ry*0.26,0,0,7);c.fill();
+  // mole popping out: bottom part stays hidden inside the hole
+  if(hole.up){
+   var rise=hole.hit?Math.max(0,1-(hole.hitT||0)/0.13):Math.min(1,hole.t/0.12);
+   var bw=p.rx*1.9,bh=p.ry*3.3;
+   var bottom=YC+bh-rise*0.58*bh; // rise 0: fully below lip; rise 1: head + body above lip
+   var top=bottom-bh;
+   c.save();
+   c.beginPath();c.rect(p.x-bw,0,bw*2,YC);c.clip();
+   var im=SPR[hole.spr];
+   if(hole.type==='g'){c.shadowColor='rgba(255,215,60,.95)';c.shadowBlur=22;}
+   if(im&&im.complete!==false&&(im.naturalWidth||im.width)>0){c.drawImage(im,p.x-bw/2,top,bw,bh);}
+   else{c.fillStyle='#ffe0ef';c.beginPath();c.arc(p.x,top+bh*0.42,p.rx*0.85,0,7);c.fill();c.font='900 '+Math.round(p.rx*1.2)+'px sans-serif';c.textAlign='center';c.fillText('🐭',p.x,top+bh*0.42+p.rx*0.4);}
+   c.restore();
+   if(hole.hit&&hole.hitT<0.2){c.font='900 '+Math.round(p.rx*1.05)+'px sans-serif';c.textAlign='center';c.fillStyle='#fff';c.strokeStyle='rgba(120,60,0,.8)';c.lineWidth=3;c.strokeText('✨',p.x,top+bh*0.22);c.fillText('✨',p.x,top+bh*0.22);}
+  }
+  // front rim drawn over the mole so it looks like it is emerging from the hole
+  c.fillStyle='#8f6a3a';c.beginPath();c.ellipse(p.x,YC,p.rx*1.08,p.ry*0.56,0,0,Math.PI);c.fill();
+  c.fillStyle='rgba(255,255,255,.16)';c.beginPath();c.ellipse(p.x,YC+1,p.rx*0.95,p.ry*0.12,0,0,Math.PI);c.fill();
+ }
+ for(i=0;i<G.fx.length;i++){var f=G.fx[i];c.globalAlpha=Math.max(0,1-f.t/f.life);c.fillStyle=f.col;c.beginPath();c.arc(f.x,f.y,f.sz,0,7);c.fill();if(i%2===0){c.font='900 14px sans-serif';c.textAlign='center';c.strokeStyle='rgba(120,60,0,.75)';c.lineWidth=3;c.strokeText(f.txt,f.x,f.y-6);c.fillStyle='#fff';c.fillText(f.txt,f.x,f.y-6);}c.globalAlpha=1;}
+}
+function endGame(){
+ G.over=true;G.pause=false;var n=G.score;var th=[[10,18,26],[14,22,30],[18,28,38]][G.diff];var st=n>=th[2]?3:n>=th[1]?2:n>=th[0]?1:0;
+ var nb=n>(S.best[G.diff]||0);if(nb){S.best[G.diff]=n;save();}
+ beep(784,0.1,'sine',0.09);beep(988,0.12,'sine',0.09,0.1);beep(1175,0.2,'sine',0.1,0.2);
+ ov('<h2>⏰ '+t('over')+'</h2><div class="stars">'+'⭐'.repeat(st)+'<span class="off">'+'⭐'.repeat(3-st)+'</span></div><p>'+t('got',{n:n})+'</p>'+(nb?'<p><b>'+t('bestNew')+'</b></p>':'<p>'+t('bestOld',{n:S.best[G.diff]})+'</p>')+'<p>'+(st>=3?t('s3'):st===2?t('s2'):t('s1'))+'</p><div class="row"><button class="bp" data-act="again">'+t('again')+'</button><button class="bo" data-act="home">'+t('home')+'</button></div>');
+}
+function loop(ts){requestAnimationFrame(loop);var dt=Math.min(0.045,(ts-(lastT||ts))/1000);lastT=ts;if(cur==='sGame'&&G){if(!G.pause&&!G.over)update(dt);draw();}}
+syncSnd();applyLang();requestAnimationFrame(loop);
+window.__wb={t:t,get G(){return G;},startGame:startGame,endGame:endGame,hitTest:hitTest,holePos:holePos};
+})();
+</script>
+</body>
+</html>

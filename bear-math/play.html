@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>小熊口算 · 闪闪乐园 | 免费儿童口算数学小游戏在线玩</title>
+<meta name="description" content="小熊口算：10 以内、20 以内、100 以内加减法和乘法口诀，12 关由易到难，四选一答题，答对小熊会开心！免费、无广告、免下载，适合 4–9 岁孩子练口算。Bear Math: a free math game for kids.">
+<meta name="theme-color" content="#ffc04d">
+<link rel="canonical" href="https://games.toolkitpal.com/bear-math/play.html">
+<link rel="alternate" hreflang="zh-CN" href="https://games.toolkitpal.com/bear-math/play.html?lang=zh">
+<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/bear-math/play.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://games.toolkitpal.com/bear-math/play.html">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="➕ 小熊口算 Bear Math · 闪闪乐园"><meta property="og:description" content="10/20/100 以内加减法和乘法口诀，答对小熊会开心！免费、无广告。A free math game for kids."><meta property="og:url" content="https://games.toolkitpal.com/bear-math/play.html"><meta property="og:image" content="https://games.toolkitpal.com/assets/bear-math.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://games.toolkitpal.com/assets/bear-math.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"小熊口算 Bear Math","url":"https://games.toolkitpal.com/bear-math/play.html","image":"https://games.toolkitpal.com/assets/bear-math.jpg","description":"A free math game for kids: addition and subtraction within 10, 20 and 100 plus multiplication tables, across 12 levels with a cute bear mascot.","genre":["Educational","Math","Kids"],"gamePlatform":["Web browser","PC","Mobile"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":["zh-CN","en"],"isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":4,"suggestedMaxAge":9},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"闪闪乐园 Twinkle Park","url":"https://games.toolkitpal.com/"}}</script>
+<style>
+html,body{margin:0;height:100%}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe UI",sans-serif;color:#5a4520;background:linear-gradient(#fff4d6,#fffdf2);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.top{display:flex;align-items:center;gap:8px;padding:8px 12px;max-width:960px;margin:0 auto;height:54px;box-sizing:border-box}
+.back{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;background:#fff;border-radius:999px;text-decoration:none;color:#b07a10;font-weight:800;font-size:14px;box-shadow:0 2px 6px rgba(170,120,20,.15);white-space:nowrap}
+.back img{width:28px;height:28px;border-radius:9px}
+.crumb{font-weight:800;font-size:14px;color:#a8915e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb a{color:inherit;text-decoration:none}
+.sp{flex:1}
+.pill{display:flex;background:#fff;border-radius:999px;padding:3px;box-shadow:0 2px 6px rgba(170,120,20,.15)}
+.pill button{border:none;background:none;border-radius:999px;padding:6px 10px;font-weight:800;font-size:13px;color:#b07a10;cursor:pointer;min-height:34px;white-space:nowrap}
+.pill button.on{background:#ffc04d;color:#fff}
+.ibtn{border:none;background:#fff;border-radius:12px;min-width:40px;height:40px;font-size:17px;font-weight:900;color:#b07a10;cursor:pointer;box-shadow:0 3px 0 rgba(170,120,20,.25)}
+.screen{display:none;height:calc(100% - 54px);overflow:auto;box-sizing:border-box}
+.screen.on{display:flex;flex-direction:column;align-items:center}
+#sHome{padding:0 16px 20px;text-align:center}
+.logo{font-size:clamp(30px,7vw,52px);font-weight:900;color:#e09a1a;margin:18px 0 4px;letter-spacing:1px;text-shadow:0 3px 0 #fff}
+.sub{color:#a08a5a;font-weight:700;font-size:15px;margin:0 0 12px}
+.demo{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 18px}
+.demo img{width:84px;height:104px;object-fit:contain;filter:drop-shadow(0 4px 3px rgba(150,100,20,.2))}
+.demo .e{font-size:34px;font-weight:900;color:#e09a1a}
+.big{border:none;border-radius:999px;min-width:250px;max-width:92vw;padding:13px 24px;font-size:21px;font-weight:900;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0;background:linear-gradient(#ffd76b,#ffb02e);box-shadow:0 6px 0 #d98a10}
+.big small{font-size:12.5px;opacity:.95;font-weight:800}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #d98a10}
+.big.v{background:linear-gradient(#c9a8ff,#9b7ef0);box-shadow:0 6px 0 #7a5ed0;font-size:18px;padding:11px 24px;text-decoration:none}
+.foot{margin-top:14px;color:#a8966c;font-size:13px;line-height:1.8}
+.foot a{color:#d08a10;font-weight:800;text-decoration:none}
+.h2{font-size:21px;font-weight:900;color:#e09a1a;margin:14px 0 4px}
+.stotal{color:#a8966c;font-weight:800;font-size:14px;margin-bottom:8px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:480px;padding:0 14px 14px;box-sizing:border-box}
+.lv{border:none;border-radius:18px;background:#fff;padding:10px 4px 8px;cursor:pointer;box-shadow:0 4px 0 rgba(170,120,20,.2);display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit;min-height:88px}
+.lv b{font-size:14px;color:#b07a10;line-height:1.25}.lv small{font-size:11.5px;color:#b09a70;font-weight:800}.lv .st{font-size:13px;letter-spacing:1px;color:#ffb02e}
+.lv.lock{background:#f5efe0;opacity:.75;cursor:default}.lv.lock b{font-size:18px}
+#sGame{padding:0 10px 8px;width:100%}
+.hud{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:2px 0 8px;flex-wrap:nowrap}
+.chip{background:#fff;border-radius:999px;padding:6px 11px;font-weight:900;font-variant-numeric:tabular-nums;box-shadow:0 2px 6px rgba(170,120,20,.15);white-space:nowrap;font-size:15px;color:#5a4520}
+.stage{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 6px;min-height:90px}
+.stage img{width:82px;height:100px;object-fit:contain;transition:transform .18s}
+.stage img.happy{transform:translateY(-8px) scale(1.08) rotate(-4deg)}
+.stage img.sad{transform:rotate(6deg) translateX(4px)}
+.qcard{background:#fff;border-radius:24px;box-shadow:0 6px 0 rgba(170,120,20,.18);padding:18px 20px;width:min(100%,420px);text-align:center;box-sizing:border-box}
+.q{font-size:clamp(34px,10vw,52px);font-weight:900;color:#5a4520;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,420px);margin:14px auto 0}
+.opt{border:none;border-radius:20px;background:#fff;min-height:70px;font-size:30px;font-weight:900;color:#5a4520;font-variant-numeric:tabular-nums;cursor:pointer;box-shadow:0 5px 0 rgba(170,120,20,.25);font-family:inherit;transition:transform .08s}
+.opt:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(170,120,20,.25)}
+.opt.ok{background:linear-gradient(#a6e87c,#62c24a);color:#fff;box-shadow:0 5px 0 #3f9a35}
+.opt.no{background:#ffd6d6;color:#c0392b;box-shadow:0 5px 0 #e0a0a0}
+.opt:disabled{opacity:.7}
+.tipbar{text-align:center;color:#a08a5a;font-weight:800;font-size:13px;padding:8px 6px 0}
+.ov{position:fixed;inset:0;background:rgba(90,70,20,.45);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+.ov.on{display:flex}
+.box{background:#fff;border-radius:26px;padding:22px 20px;max-width:420px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25);max-height:92vh;overflow:auto}
+.box h2{font-size:24px;margin:0 0 8px;color:#e09a1a}
+.box p{margin:8px 0;color:#7a6a45;font-weight:700;font-size:15px}
+.box .stars{font-size:40px;letter-spacing:6px;margin:6px 0}
+.box .stars .off{filter:grayscale(1);opacity:.3}
+.box .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.box button{border:none;border-radius:999px;padding:11px 20px;font-weight:900;font-size:16px;cursor:pointer;min-height:46px}
+.box .bp{background:linear-gradient(#ffd76b,#ffb02e);color:#fff;box-shadow:0 4px 0 #d98a10}
+.box .bo{background:#f5eedd;color:#8a7a50}
+.box .bg{background:linear-gradient(#8fdc6a,#5fbf4a);color:#fff;box-shadow:0 4px 0 #3f9a35}
+.box ol{text-align:left;padding-left:22px;color:#6a5a35;font-weight:700;font-size:15px;line-height:1.8;margin:8px 0}
+.toast{position:fixed;left:50%;top:20%;transform:translateX(-50%);background:rgba(90,70,20,.85);color:#fff;font-weight:900;border-radius:999px;padding:9px 18px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:40}
+.toast.on{opacity:1}
+@media (max-width:640px),(pointer:coarse){.pill button{min-height:38px;min-width:42px;padding:6px 8px}.ibtn{min-width:42px;height:42px}.chip{padding:5px 8px;font-size:13px}}
+</style>
+</head>
+<body>
+<script>
+/* 本地双击打开(file://)时，把 /xxx/ 这类网站路径换成本地相对路径 */
+(function(){if(location.protocol!=='file:')return;var UP='../';
+function fix(h){if(!h)return h;if(h==='./'||h==='.')return 'index.html';if(h.charAt(0)!=='/'||h.charAt(1)==='/')return h;
+ var m=h.match(/^\/([^?#]*)(.*)$/),p=m[1],rest=m[2];if(p===''||/\/$/.test(p))p+='index.html';
+ if(p.indexOf('bunny-catcher/')===0)p='../'+p;return UP+p+rest;}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href'),f=fix(h);if(f!==h)a.setAttribute('href',f);},true);
+window.__fixLink=fix;})();
+</script>
+
+<div class="top">
+  <a class="back" id="portal" href="/" title="闪闪乐园 Twinkle Park"><img src="../assets/logo-mark-192.png" alt="" width="28" height="28"><span data-t="park">闪闪乐园</span></a><span class="crumb">›&nbsp;<a href="./" id="crumbGame" data-t="title">小熊口算</a></span>
+  <span class="sp"></span>
+  <div class="pill" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
+  <button class="ibtn" id="snd" aria-label="sound">🔊</button>
+</div>
+<section class="screen on" id="sHome">
+  <h1 class="logo" data-t="title">小熊口算</h1>
+  <p class="sub" data-t="sub">算一算，答对了小熊会开心地跳起来！</p>
+  <div class="demo" aria-hidden="true"><img src="../assets/animals/bear.png" alt=""><span class="e">3 + 5 = ?</span><span class="e">🥕</span></div>
+  <button class="big" id="bStart"><span data-t="startBtn">▶ 开始口算</span><small id="homeInfo"></small></button>
+  <a class="big v" id="howBtn" href="./" data-t="howBtn" style="text-decoration:none">📖 玩法介绍</a>
+  <p class="foot"><span data-t="foot">练口算 · 免费 · 无广告 · 进度保存在你的浏览器里</span><br><a href="/bunny-memory/zh.html" data-t="more1">🃏 也来玩玩「兔兔记忆翻牌」</a></p>
+</section>
+<section class="screen" id="sLevels">
+  <h2 class="h2" data-t="pick">选一关</h2>
+  <div class="stotal" id="starTotal"></div>
+  <div class="levels" id="levels"></div>
+  <button class="big v" data-go="home" data-t="home" style="text-decoration:none">🏠 返回</button>
+</section>
+<section class="screen" id="sGame">
+  <div class="hud" id="hud">
+    <span class="chip" id="hLv"></span>
+    <span class="chip" id="hProg"></span>
+    <button class="ibtn" id="quit" aria-label="menu">✕</button>
+  </div>
+  <div class="stage"><img id="mascot" src="../assets/animals/bear.png" alt=""></div>
+  <div class="qcard"><div class="q" id="qText"></div></div>
+  <div class="opts" id="opts"></div>
+  <div class="tipbar" id="tipbar"></div>
+</section>
+<div class="ov" id="ov"><div class="box" id="ovBox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var T={zh:{
+ docTitle:'小熊口算 · 闪闪乐园 | 免费儿童口算数学小游戏在线玩',park:'闪闪乐园',title:'小熊口算',sub:'算一算，答对了小熊会开心地跳起来！',
+ startBtn:'▶ 开始口算',howBtn:'📖 玩法介绍',foot:'练口算 · 免费 · 无广告 · 进度保存在你的浏览器里',more1:'🃏 也来玩玩「兔兔记忆翻牌」',
+ homeInfo:'12 关 · ⭐ {s} / {m}',pick:'选一关',home:'🏠 返回',starTotal:'⭐ {s} / {m} 颗星',lv:'第 {n} 关',
+ prog:'第 {a} / {b} 题',tip:'选一个答案吧！',right:'答对啦！',wrong:'差一点，正确答案是 {a}',
+ rightMsg:'太棒了！',next:'下一题 ▶',win:'这一关过啦！',winSub:'第一次就答对 {n} / 8 题',again:'🔁 再玩一次',nextLv:'▶ 下一关',levels:'🗺️ 选关',
+ s1:'多练几次会更棒！',s2:'算得不错哦！',s3:'口算小达人，太厉害了！',allDone:'12 关全部通关！你是口算小冠军！🏆',
+ howT:'怎么玩',how1:'🧮 屏幕上会出一道算术题，下面有 4 个答案，点一下你认为对的那个。',how2:'✅ 答对了小熊会开心地跳起来；答错了也没关系，会告诉你正确答案。',how3:'📝 每关 8 道题，第一次就答对的题越多，星星越多：8 题 3 颗星，6–7 题 2 颗星，4–5 题 1 颗星。',how4:'⭐ 拿到星星才能解锁下一关。12 关从 10 以内加减法，一直练到乘法口诀和综合挑战。',how5:'💡 算得慢也没关系，没有时间限制，可以慢慢想。',close:'好的',
+ lv0:'10 以内加法',lv1:'10 以内减法',lv2:'20 以内加法',lv3:'20 以内减法',lv4:'20 以内加减混合',lv5:'100 以内加法',lv6:'100 以内减法',lv7:'乘法口诀 1–5',lv8:'乘法口诀 6–9',lv9:'乘法口诀混合',lv10:'连加连减',lv11:'综合挑战'
+},en:{
+ docTitle:'Bear Math · Twinkle Park | Free math game for kids',park:'Twinkle Park',title:'Bear Math',sub:'Solve the sum — when you get it right the bear jumps for joy!',
+ startBtn:'▶ Start math',howBtn:'📖 How to play',foot:'Math practice · Free · No ads · Progress is saved in your browser',more1:'🃏 Also try Bunny Memory',
+ homeInfo:'12 levels · ⭐ {s} / {m}',pick:'Pick a level',home:'🏠 Back',starTotal:'⭐ {s} / {m} stars',lv:'Level {n}',
+ prog:'Question {a} / {b}',tip:'Pick an answer!',right:'Correct!',wrong:'Almost — the answer is {a}',
+ rightMsg:'Great job!',next:'Next ▶',win:'Level complete!',winSub:'{n} / 8 right on the first try',again:'🔁 Play again',nextLv:'▶ Next level',levels:'🗺️ Levels',
+ s1:'Keep practicing — you will get even better!',s2:'Nice calculating!',s3:'Math star — amazing!',allDone:'All 12 levels cleared! You are a Math Champion! 🏆',
+ howT:'How to play',how1:'🧮 A sum appears on screen with 4 answers below. Tap the one you think is right.',how2:'✅ If you are right, the bear jumps for joy. If not, no problem — the correct answer is shown.',how3:'📝 Each level has 8 questions. More first-try answers = more stars: 8 = 3 stars, 6–7 = 2 stars, 4–5 = 1 star.',how4:'⭐ Earn a star to unlock the next level. The 12 levels go from sums within 10 all the way to times tables and a mixed challenge.',how5:'💡 No timer — take your time and think it through.',close:'OK',
+ lv0:'Add within 10',lv1:'Subtract within 10',lv2:'Add within 20',lv3:'Subtract within 20',lv4:'Mix within 20',lv5:'Add within 100',lv6:'Subtract within 100',lv7:'Times tables 1–5',lv8:'Times tables 6–9',lv9:'Times tables mix',lv10:'Add & subtract chain',lv11:'Big challenge'
+}};
+var KEY='bunnymath_v1',S={stars:{},sound:true};
+try{var o0=JSON.parse(localStorage.getItem(KEY)||'null');if(o0&&o0.stars){S.stars=o0.stars;S.sound=o0.sound!==false;}}catch(_){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(_){}}
+var lang=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='zh'||q==='en')return q;var s=localStorage.getItem('bc_site_lang');if(s==='zh'||s==='en')return s;}catch(_){}return /^zh/i.test(navigator.language||'')?'zh':'en';})();
+function t(k,o){var s=T[lang][k];if(s==null)s=T.zh[k];if(s==null)return k;if(o)for(var x in o)s=s.split('{'+x+'}').join(o[x]);return s;}
+function syncLinks(){var p=$('portal');if(p)p.setAttribute('href',lang==='en'?'/':'/zh.html');var c=$('crumbGame');if(c)c.setAttribute('href',lang==='en'?'./':'zh.html');var h=$('howBtn');if(h)h.setAttribute('href',lang==='en'?'./':'zh.html');}
+var NL=12;function totalStars(){var s=0;for(var i=0;i<NL;i++)s+=S.stars[i]||0;return s;}
+function refreshHome(){$('homeInfo').textContent=t('homeInfo',{s:totalStars(),m:NL*3});}
+function applyLang(){document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=t('docTitle');var els=document.querySelectorAll('[data-t]');for(var i=0;i<els.length;i++)els[i].textContent=t(els[i].getAttribute('data-t'));var lb=document.querySelectorAll('[data-lang]');for(i=0;i<lb.length;i++)lb[i].classList.toggle('on',lb[i].getAttribute('data-lang')===lang);syncLinks();refreshHome();if(cur==='sLevels')renderLevels();if(G)hud();}
+var snd=$('snd');function syncSnd(){snd.textContent=S.sound?'🔊':'🔇';}
+snd.addEventListener('click',function(){S.sound=!S.sound;save();syncSnd();});
+var AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;}
+function beep(f,d,type,v,delay){if(!S.sound)return;var a=ac();if(!a)return;try{var o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;var t0=a.currentTime+(delay||0);g.gain.setValueAtTime(v||0.08,t0);g.gain.exponentialRampToValueAtTime(0.0001,t0+(d||0.1));o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+(d||0.1)+0.02);}catch(e){}}
+var toastT=0;function toast(m){var el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on');},1200);}
+function ov(h){$('ovBox').innerHTML=h;$('ov').classList.add('on');}
+function hideOv(){$('ov').classList.remove('on');}
+$('ov').addEventListener('click',function(e){var el=e.target.closest?e.target.closest('[data-act]'):null;if(!el)return;var a=el.getAttribute('data-act');if(a==='close'){hideOv();}if(a==='again'){startLevel(G?G.li:0);}if(a==='next'){if(G&&G.li+1<NL)startLevel(G.li+1);else{renderLevels();show('sLevels');}}if(a==='levels'){renderLevels();show('sLevels');}});
+function howHtml(){return '<h2>📖 '+t('howT')+'</h2><ol><li>'+t('how1')+'</li><li>'+t('how2')+'</li><li>'+t('how3')+'</li><li>'+t('how4')+'</li><li>'+t('how5')+'</li></ol><div class="row"><button class="bg" data-act="close">'+t('close')+'</button></div>';}
+$('howBtn').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey)return;e.preventDefault();ov(howHtml());});
+var cur='sHome';function show(id){var ss=['sHome','sLevels','sGame'];for(var i=0;i<ss.length;i++)$(ss[i]).classList.toggle('on',ss[i]===id);cur=id;}
+function unlocked(i){return i===0||(S.stars[i-1]||0)>0;}
+function renderLevels(){var h='';for(var i=0;i<NL;i++){var st=S.stars[i]||0,ok=unlocked(i);h+='<button class="lv'+(ok?'':' lock')+'" data-lv="'+i+'"><b>'+(ok?t('lv'+i):'🔒')+'</b><small>'+t('lv',{n:i+1})+'</small><span class="st">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</span></button>';}$('levels').innerHTML=h;$('starTotal').textContent=t('starTotal',{s:totalStars(),m:NL*3});}
+document.addEventListener('click',function(e){var el=e.target.closest?e.target.closest('button, a'):null;if(!el)return;
+ if(el.hasAttribute('data-lang')){lang=el.getAttribute('data-lang');try{localStorage.setItem('bc_site_lang',lang);var u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);}catch(_){}applyLang();return;}
+ if(el.hasAttribute('data-lv')){var lv=+el.getAttribute('data-lv');if(unlocked(lv))startLevel(lv);return;}
+ var go=el.getAttribute('data-go');if(go==='home'){applyLang();show('sHome');return;}
+ if(el.id==='bStart'){ac();renderLevels();show('sLevels');return;}
+ if(el.id==='quit'){renderLevels();show('sLevels');return;}
+});
+/* question generation */
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function mkQ(li){
+ var a,b,c,op,txt,ans;
+ if(li===0){a=ri(1,9);b=ri(1,10-a);op='+';ans=a+b;}
+ else if(li===1){a=ri(2,10);b=ri(1,a);op='-';ans=a-b;}
+ else if(li===2){a=ri(2,18);b=ri(2,20-a);op='+';ans=a+b;}
+ else if(li===3){a=ri(5,20);b=ri(2,a);op='-';ans=a-b;}
+ else if(li===4){if(Math.random()<0.5){a=ri(2,18);b=ri(2,20-a);op='+';ans=a+b;}else{a=ri(5,20);b=ri(2,a);op='-';ans=a-b;}}
+ else if(li===5){a=ri(10,89);b=ri(2,Math.min(50,100-a));op='+';ans=a+b;}
+ else if(li===6){a=ri(20,100);b=ri(2,Math.min(60,a));op='-';ans=a-b;}
+ else if(li===7){a=ri(1,5);b=ri(1,9);op='×';ans=a*b;}
+ else if(li===8){a=ri(6,9);b=ri(1,9);op='×';ans=a*b;}
+ else if(li===9){a=ri(1,9);b=ri(1,9);op='×';ans=a*b;}
+ else if(li===10){a=ri(2,8);b=ri(2,8);c=ri(1,a+b);if(Math.random()<0.5){op='+';txt=a+' + '+b+' - '+c;ans=a+b-c;}else{op='-';txt=a+' + '+b;ans=a+b;var q2=ri(1,Math.min(9,ans));txt=a+' + '+b+' - '+q2;ans=ans-q2;}}
+ else{var pick=ri(0,9);return mkQ(pick);}
+ if(op==='+'||op==='-'||op==='×')txt=li===10?txt:(a+' '+op+' '+b);
+ return {txt:txt+' = ?',ans:ans};
+}
+function makeChoices(ans){
+ var set={};set[ans]=1;var tries=0;
+ while(Object.keys(set).length<4&&tries<50){tries++;var d=[1,-1,2,-2,10,-10,3,-3][ri(0,7)];var v=ans+d;if(v<0||v===ans||set[v])continue;set[v]=1;}
+ var arr=Object.keys(set).map(Number);while(arr.length<4){var v2=ri(0,Math.max(5,ans+5));if(!set[v2]){set[v2]=1;arr.push(v2);}}
+ for(var i=arr.length-1;i>0;i--){var j=ri(0,i);var tm=arr[i];arr[i]=arr[j];arr[j]=tm;}
+ return arr;
+}
+var G=null;
+function startLevel(li){
+ hideOv();
+ var qs=[];for(var i=0;i<8;i++)qs.push(mkQ(li));
+ G={li:li,i:0,qs:qs,first:0,locked:false};
+ show('sGame');$('mascot').className='';$('mascot').src='../assets/animals/'+['bear','panda','koala'][li%3]+'.png';
+ showQ();
+}
+function showQ(){
+ var q=G.qs[G.i];$('qText').textContent=q.txt;$('tipbar').textContent=t('tip');
+ var ch=makeChoices(q.ans),h='';
+ ch.forEach(function(v){h+='<button class="opt" data-v="'+v+'">'+v+'</button>';});
+ $('opts').innerHTML=h;G.locked=false;hud();
+}
+function hud(){if(!G)return;$('hLv').textContent='🎯 '+t('lv'+G.li);$('hProg').textContent=t('prog',{a:G.i+1,b:8});}
+$('opts').addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('button.opt'):null;if(!b||!G||G.locked)return;
+ G.locked=true;var v=+b.getAttribute('data-v'),q=G.qs[G.i],m=$('mascot');
+ if(v===q.ans){G.first++;b.classList.add('ok');m.className='happy';beep(880,0.09,'sine',0.08);beep(1175,0.1,'sine',0.07,0.07);toast(t('rightMsg'));
+  setTimeout(function(){if(!G)return;G.i++;if(G.i>=G.qs.length)winLevel();else{$('mascot').className='';showQ();}},650);
+ }else{b.classList.add('no');m.className='sad';beep(220,0.14,'square',0.06);toast(t('wrong',{a:q.ans}));
+  var ok=[...$('opts').querySelectorAll('.opt')].find(function(x){return +x.getAttribute('data-v')===q.ans;});if(ok)ok.classList.add('ok');
+  [...$('opts').querySelectorAll('.opt')].forEach(function(x){x.disabled=true;});
+  setTimeout(function(){if(!G)return;G.i++;if(G.i>=G.qs.length)winLevel();else{$('mascot').className='';showQ();}},1300);
+ }
+});
+function winLevel(){
+ var n=G.first,st=n===8?3:n>=6?2:n>=4?1:0;if(st>(S.stars[G.li]||0)){S.stars[G.li]=st;save();}
+ beep(784,0.1,'sine',0.09);beep(988,0.12,'sine',0.09,0.1);beep(1175,0.2,'sine',0.1,0.2);
+ var last=G.li===NL-1;
+ ov('<h2>🎉 '+t('win')+'</h2><div class="stars">'+'⭐'.repeat(st)+'<span class="off">'+'⭐'.repeat(3-st)+'</span></div><p>'+t('winSub',{n:n})+'</p><p>'+(st>=3?t('s3'):st===2?t('s2'):t('s1'))+'</p>'+(last?'<p><b>'+t('allDone')+'</b></p>':'')+'<div class="row">'+(last?'':'<button class="bp" data-act="next">'+t('nextLv')+'</button>')+'<button class="bo" data-act="again">'+t('again')+'</button><button class="bo" data-act="levels">'+t('levels')+'</button></div>');
+}
+syncSnd();applyLang();
+window.__bm={t:t,get G(){return G;},startLevel:startLevel,mkQ:mkQ};
+})();
+</script>
+</body>
+</html>

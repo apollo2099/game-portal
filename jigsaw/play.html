@@ -76,6 +76,16 @@ canvas{display:block;touch-action:none}
 </style>
 </head>
 <body>
+<script>
+/* 本地双击打开(file://)时，把 /xxx/ 这类网站路径换成本地相对路径 */
+(function(){if(location.protocol!=='file:')return;var UP='../';
+function fix(h){if(!h)return h;if(h==='./'||h==='.')return 'index.html';if(h.charAt(0)!=='/'||h.charAt(1)==='/')return h;
+ var m=h.match(/^\/([^?#]*)(.*)$/),p=m[1],rest=m[2];if(p===''||/\/$/.test(p))p+='index.html';
+ if(p.indexOf('bunny-catcher/')===0)p='../'+p;return UP+p+rest;}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href'),f=fix(h);if(f!==h)a.setAttribute('href',f);},true);
+window.__fixLink=fix;})();
+</script>
+
 <div class="top">
   <a class="back" id="portal" href="/" title="闪闪乐园 Twinkle Park"><img src="../assets/logo-mark-192.png" alt="" width="28" height="28"><span data-t="park">闪闪乐园</span></a><span class="crumb">›&nbsp;<a href="./" id="crumbGame" data-t="title">儿童拼图</a></span>
   <span class="sp"></span>
@@ -152,14 +162,14 @@ $('howBtn').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey)return;
 var cur='sHome';function show(id){var ss=['sHome','sPics','sGame'];for(var i=0;i<ss.length;i++)$(ss[i]).classList.toggle('on',ss[i]===id);cur=id;}
 /* pictures */
 var PICS=[
- {id:'fruit-pop',e:'🍉',img:'../assets/fruit-pop.jpg',zh:'水果消消乐',en:'Fruit Pop'},
- {id:'bunny-catcher',e:'🐰',img:'../assets/bunny-catcher.jpg',zh:'抓兔子大作战',en:'Bunny Catcher'},
- {id:'garden-guard',e:'🌻',img:'../assets/garden-guard.jpg',zh:'花园保卫战',en:'Garden Guard'},
- {id:'bunny-maze',e:'🧩',img:'../assets/bunny-maze.jpg',zh:'兔兔回家迷宫',en:'Bunny Maze'},
- {id:'bunny-memory',e:'🃏',img:'../assets/bunny-memory.jpg',zh:'兔兔记忆翻牌',en:'Bunny Memory'},
- {id:'bunny-link',e:'🔗',img:'../assets/bunny-link.jpg',zh:'兔兔连连看',en:'Bunny Link'},
- {id:'bunny-merge',e:'🔢',img:'../assets/bunny-merge.jpg',zh:'兔兔合合乐',en:'Bunny Merge'},
- {id:'bunny-run',e:'🐇',img:'../assets/bunny-run.jpg',zh:'兔子跑酷',en:'Bunny Run'}
+ {id:'cat',e:'🐱',img:'../assets/jigsaw/cat.jpg',zh:'小猫',en:'Cat'},
+ {id:'dog',e:'🐶',img:'../assets/jigsaw/dog.jpg',zh:'小狗',en:'Dog'},
+ {id:'fox',e:'🦊',img:'../assets/jigsaw/fox.jpg',zh:'狐狸',en:'Fox'},
+ {id:'panda',e:'🐼',img:'../assets/jigsaw/panda.jpg',zh:'熊猫',en:'Panda'},
+ {id:'frog',e:'🐸',img:'../assets/jigsaw/frog.jpg',zh:'青蛙',en:'Frog'},
+ {id:'bear',e:'🐻',img:'../assets/jigsaw/bear.jpg',zh:'小熊',en:'Bear'},
+ {id:'penguin',e:'🐧',img:'../assets/jigsaw/penguin.jpg',zh:'企鹅',en:'Penguin'},
+ {id:'koala',e:'🐨',img:'../assets/jigsaw/koala.jpg',zh:'考拉',en:'Koala'}
 ];
 var diff=1;
 function renderDiffs(){var h='';for(var d=0;d<4;d++)h+='<button class="dbtn'+(d===diff?' on':'')+'" data-diff="'+d+'">'+t('d'+d)+'</button>';$('diffs').innerHTML=h;}

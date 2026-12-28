@@ -65,6 +65,16 @@ canvas{display:block;touch-action:none}
 </style>
 </head>
 <body>
+<script>
+/* 本地双击打开(file://)时，把 /xxx/ 这类网站路径换成本地相对路径 */
+(function(){if(location.protocol!=='file:')return;var UP='../';
+function fix(h){if(!h)return h;if(h==='./'||h==='.')return 'index.html';if(h.charAt(0)!=='/'||h.charAt(1)==='/')return h;
+ var m=h.match(/^\/([^?#]*)(.*)$/),p=m[1],rest=m[2];if(p===''||/\/$/.test(p))p+='index.html';
+ if(p.indexOf('bunny-catcher/')===0)p='../'+p;return UP+p+rest;}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href'),f=fix(h);if(f!==h)a.setAttribute('href',f);},true);
+window.__fixLink=fix;})();
+</script>
+
 <div class="top">
   <a class="back" id="portal" href="/" title="闪闪乐园 Twinkle Park"><img src="../assets/logo-mark-192.png" alt="" width="28" height="28"><span data-t="park">闪闪乐园</span></a><span class="crumb">›&nbsp;<a href="./" id="crumbGame" data-t="title">兔子跑酷</a></span>
   <span class="sp"></span>

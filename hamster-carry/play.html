@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>仓鼠搬运队 · 闪闪乐园 | 免费儿童双人合作小游戏</title>
+<meta name="description" content="仓鼠搬运队：两个人一起把胡萝卜搬回家！双人同屏合作小游戏，手机左右半屏摇杆、电脑键盘双人，免费、无广告，适合 4–10 岁。Hamster Carry: a free 2-player co-op game for kids.">
+<meta name="theme-color" content="#ff9a4d">
+<link rel="canonical" href="https://games.toolkitpal.com/hamster-carry/play.html">
+<link rel="alternate" hreflang="zh-CN" href="https://games.toolkitpal.com/hamster-carry/play.html?lang=zh">
+<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/hamster-carry/play.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://games.toolkitpal.com/hamster-carry/play.html">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="🐹 仓鼠搬运队 Hamster Carry · 双人合作小游戏"><meta property="og:description" content="两个人一起把胡萝卜搬回家！双人同屏合作小游戏，免费、无广告。A free 2-player co-op game for kids."><meta property="og:url" content="https://games.toolkitpal.com/hamster-carry/play.html"><meta property="og:image" content="https://games.toolkitpal.com/assets/hamster-carry.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://games.toolkitpal.com/assets/hamster-carry.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"仓鼠搬运队 Hamster Carry","url":"https://games.toolkitpal.com/hamster-carry/play.html","image":"https://games.toolkitpal.com/assets/hamster-carry.jpg","description":"A free 2-player co-op game for kids: two hamsters work together to carry carrots back to their basket, including a giant carrot that needs both players to lift.","genre":["Co-op","Action","Kids"],"gamePlatform":["Web browser","PC","Mobile"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":["zh-CN","en"],"isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":4,"suggestedMaxAge":10},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"闪闪乐园 Twinkle Park","url":"https://games.toolkitpal.com/"}}</script>
+<style>
+html,body{margin:0;height:100%}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe UI",sans-serif;color:#5a3a22;background:linear-gradient(#ffe9c9,#fff6e6);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.top{display:flex;align-items:center;gap:8px;padding:8px 12px;max-width:960px;margin:0 auto;height:54px;box-sizing:border-box}
+.back{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;background:#fff;border-radius:999px;text-decoration:none;color:#a0601e;font-weight:800;font-size:14px;box-shadow:0 2px 6px rgba(160,100,30,.15);white-space:nowrap}
+.back img{width:28px;height:28px;border-radius:9px}
+.crumb{font-weight:800;font-size:14px;color:#b08a60;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb a{color:inherit;text-decoration:none}
+.sp{flex:1}
+.pill{display:flex;background:#fff;border-radius:999px;padding:3px;box-shadow:0 2px 6px rgba(160,100,30,.15)}
+.pill button{border:none;background:none;border-radius:999px;padding:6px 10px;font-weight:800;font-size:13px;color:#a0601e;cursor:pointer;min-height:34px;white-space:nowrap}
+.pill button.on{background:#ffb25c;color:#fff}
+.ibtn{border:none;background:#fff;border-radius:12px;min-width:40px;height:40px;font-size:17px;font-weight:900;color:#a0601e;cursor:pointer;box-shadow:0 3px 0 rgba(160,100,30,.25)}
+.screen{display:none;height:calc(100% - 54px);overflow:auto;box-sizing:border-box}
+.screen.on{display:flex;flex-direction:column;align-items:center}
+#sHome{padding:0 16px 20px;text-align:center}
+.logo{font-size:clamp(30px,7vw,52px);font-weight:900;color:#e07a1f;margin:18px 0 4px;letter-spacing:1px;text-shadow:0 3px 0 #fff}
+.sub{color:#9a7a5a;font-weight:700;font-size:15px;margin:0 0 12px}
+.demo{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 18px;flex-wrap:wrap}
+.demo img{width:64px;height:80px;object-fit:contain;filter:drop-shadow(0 4px 3px rgba(120,70,20,.2))}
+.demo .bigc{font-size:40px}
+.demo .ar{font-size:24px;color:#c9a47a}
+.demo .basket{font-size:40px}
+.big{border:none;border-radius:999px;min-width:250px;max-width:92vw;padding:13px 24px;font-size:21px;font-weight:900;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0;background:linear-gradient(#ffc46b,#ff9a1f);box-shadow:0 6px 0 #d97a10}
+.big small{font-size:12.5px;opacity:.95;font-weight:800}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #d97a10}
+.big.v{background:linear-gradient(#c9a8ff,#9b7ef0);box-shadow:0 6px 0 #7a5ed0;font-size:18px;padding:11px 24px;text-decoration:none}
+.big.g{background:linear-gradient(#8fdc6a,#5fbf4a);box-shadow:0 6px 0 #3f9a35}
+.foot{margin-top:14px;color:#a58a6c;font-size:13px;line-height:1.8}
+.foot a{color:#d0741e;font-weight:800;text-decoration:none}
+#sGame{padding:0 8px 8px}
+.hud{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;max-width:920px;padding:2px 0 6px;flex-wrap:nowrap}
+.chip{background:#fff;border-radius:999px;padding:6px 11px;font-weight:900;font-variant-numeric:tabular-nums;box-shadow:0 2px 6px rgba(160,100,30,.15);white-space:nowrap;font-size:15px;color:#5a3a22}
+.chip.warn{background:#ffd6d6;color:#c0392b}
+.wrap{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(140,90,30,.22);background:#9ed86e}
+canvas{display:block;touch-action:none}
+.tipbar{max-width:920px;width:100%;text-align:center;color:#9a7a5a;font-weight:800;font-size:13px;padding:6px 8px 0;line-height:1.5}
+.ov{position:fixed;inset:0;background:rgba(80,50,20,.45);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+.ov.on{display:flex}
+.box{background:#fff;border-radius:26px;padding:22px 20px;max-width:420px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25);max-height:92vh;overflow:auto}
+.box h2{font-size:24px;margin:0 0 8px;color:#e07a1f}
+.box p{margin:8px 0;color:#7a5a3a;font-weight:700;font-size:15px}
+.box .stars{font-size:40px;letter-spacing:6px;margin:6px 0}
+.box .stars .off{filter:grayscale(1);opacity:.3}
+.box .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.box button{border:none;border-radius:999px;padding:11px 20px;font-weight:900;font-size:16px;cursor:pointer;min-height:46px}
+.box .bp{background:linear-gradient(#ffc46b,#ff9a1f);color:#fff;box-shadow:0 4px 0 #d97a10}
+.box .bo{background:#f0e6d8;color:#8a6a4a}
+.box .bg{background:linear-gradient(#8fdc6a,#5fbf4a);color:#fff;box-shadow:0 4px 0 #3f9a35}
+.box ol{text-align:left;padding-left:22px;color:#7a5a3a;font-weight:700;font-size:15px;line-height:1.8;margin:8px 0}
+.toast{position:fixed;left:50%;top:22%;transform:translateX(-50%);background:rgba(80,50,20,.85);color:#fff;font-weight:900;border-radius:999px;padding:9px 18px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:40;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+@media (max-width:640px),(pointer:coarse){.pill button{min-height:38px;min-width:42px;padding:6px 8px}.ibtn{min-width:42px;height:42px}.chip{padding:5px 8px;font-size:13px}}
+</style>
+</head>
+<body>
+<script>
+/* 本地双击打开(file://)时，把 /xxx/ 这类网站路径换成本地相对路径 */
+(function(){if(location.protocol!=='file:')return;var UP='../';
+function fix(h){if(!h)return h;if(h==='./'||h==='.')return 'index.html';if(h.charAt(0)!=='/'||h.charAt(1)==='/')return h;
+ var m=h.match(/^\/([^?#]*)(.*)$/),p=m[1],rest=m[2];if(p===''||/\/$/.test(p))p+='index.html';
+ if(p.indexOf('bunny-catcher/')===0)p='../'+p;return UP+p+rest;}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href'),f=fix(h);if(f!==h)a.setAttribute('href',f);},true);
+window.__fixLink=fix;})();
+</script>
+
+<div class="top">
+  <a class="back" id="portal" href="/" title="闪闪乐园 Twinkle Park"><img src="../assets/logo-mark-192.png" alt="" width="28" height="28"><span data-t="park">闪闪乐园</span></a><span class="crumb">›&nbsp;<a href="./" id="crumbGame" data-t="title">仓鼠搬运队</a></span>
+  <span class="sp"></span>
+  <div class="pill" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
+  <button class="ibtn" id="snd" aria-label="sound">🔊</button>
+</div>
+
+<section class="screen on" id="sHome">
+  <h1 class="logo" data-t="title">仓鼠搬运队</h1>
+  <p class="sub" data-t="sub">两个人一起，把胡萝卜搬回家！</p>
+  <div class="demo" aria-hidden="true"><img src="../assets/animals/hamster.png" alt=""><img src="../assets/animals/mouse.png" alt=""><span class="ar">➜</span><span class="bigc">🥕</span><span class="ar">➜</span><span class="basket">🧺</span></div>
+  <button class="big" id="bStart"><span data-t="startBtn">▶ 开始搬运</span><small id="bestInfo"></small></button>
+  <a class="big v" id="howBtn" href="./" data-t="howBtn" style="text-decoration:none">📖 玩法介绍</a>
+  <p class="foot"><span data-t="foot">双人同屏合作 · 免费 · 无广告 · 手机和电脑都能玩</span><br><a href="/garden-guard/zh.html" data-t="more1">🌻 也来玩玩「花园保卫战」</a></p>
+</section>
+
+<section class="screen" id="sGame">
+  <div class="hud" id="hud">
+    <span class="chip" id="hTime">⏱️ 90</span>
+    <span class="chip" id="hGot">🧺 搬回 0</span>
+    <span class="chip" id="hCarry">🧺 0/3</span>
+    <button class="ibtn" id="bPause" aria-label="pause">⏸</button>
+  </div>
+  <div class="wrap" id="wrap"><canvas id="cv"></canvas></div>
+  <div class="tipbar" id="tipbar"></div>
+</section>
+
+<div class="ov" id="ov"><div class="box" id="ovBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var T={zh:{
+ docTitle:'仓鼠搬运队 · 闪闪乐园 | 免费儿童双人合作小游戏',park:'闪闪乐园',title:'仓鼠搬运队',sub:'两个人一起，把胡萝卜搬回家！',
+ startBtn:'▶ 开始搬运',howBtn:'📖 玩法介绍',foot:'双人同屏合作 · 免费 · 无广告 · 手机和电脑都能玩',more1:'🌻 也来玩玩「花园保卫战」',
+ best:'最高纪录：{n} 根胡萝卜',bestNone:'90 秒内两人合作搬胡萝卜',
+ tip:'👆 左半屏是 P1，右半屏是 P2：按住自己那半边拖动移动 · 电脑：P1 用 WASD，P2 用方向键',
+ tipGoal:'🎯 靠近小胡萝卜就能捡起来，满 3 根就回 🧺 篮子卸货！大胡萝卜要两个人一起搬！',
+ bigHint:'🌟 大胡萝卜要两个人一起搬！',p1:'P1',p2:'P2',
+ pause:'⏸ 暂停一下',resume:'▶ 继续',again:'🔁 再玩一次',home:'🏠 返回',
+ timeUp:'⏰ 时间到！',got:'你们一起搬回了 {n} 根胡萝卜！',bestNew:'🎉 新纪录！',bestOld:'最高纪录：{n} 根',
+ s1:'继续加油，再合作一次！',s2:'配合得真不错！',s3:'太棒了，最佳拍档！',
+ bigDone:'两人一起搬回了大胡萝卜！+5',full:'背包满啦，先去篮子卸货！',near:'靠在一起就能一起搬大胡萝卜！',
+ pauseTip:'休息一下，准备好了再继续！',home2:'🏠 首页',levels:'🗺️ 首页',
+ fullMsg:'{p} 装满啦，快去篮子卸货！',fullBadge:'满啦!',bigLift:'💪 两个人一起抬起来啦！一起走去篮子！',bigDrop:'大胡萝卜掉下来啦！两个人靠在一起再抬！',gotChip:'🧺 搬回 {n}',howT:'怎么玩',how1:'🎯 目标：90 秒内，两个人一起把尽可能多的胡萝卜搬回 🧺 篮子。',how2:'👆 手机：一个人按左半屏拖动（粉色 P1），另一个人按右半屏拖动（蓝色 P2）；电脑：P1 用 WASD，P2 用方向键。',how3:'🥕 靠近小胡萝卜会自动捡起，每人最多拿 3 根；走到篮子里就会自动卸货。',how4:'🌟 中间的大胡萝卜要两个人一起站过去才能搬动，两人一起回到篮子 +5 根！',how5:'⭐ 搬回越多，星星越多：8 根 1 星、14 根 2 星、20 根 3 星。',close:'好的'
+},en:{
+ docTitle:'Hamster Carry · Twinkle Park | Free 2-player co-op game for kids',park:'Twinkle Park',title:'Hamster Carry',sub:'Two players work together to carry carrots home!',
+ startBtn:'▶ Start carrying',howBtn:'📖 How to play',foot:'2-player co-op on one screen · Free · No ads · Works on phones and computers',more1:'🌻 Also try Garden Guard',
+ best:'Best: {n} carrots',bestNone:'Team up and carry carrots in 90 seconds',
+ tip:'👆 Left half = P1, right half = P2: hold and drag on your own half · Computer: P1 uses WASD, P2 uses arrow keys',
+ tipGoal:'🎯 Walk near a small carrot to pick it up, carry up to 3 back to the 🧺 basket. The giant carrot needs BOTH players!',
+ bigHint:'🌟 The giant carrot needs both players together!',p1:'P1',p2:'P2',
+ pause:'⏸ Paused',resume:'▶ Resume',again:'🔁 Play again',home:'🏠 Home',
+ timeUp:'⏰ Time is up!',got:'Together you carried {n} carrots home!',bestNew:'🎉 New record!',bestOld:'Best: {n} carrots',
+ s1:'Keep going — play together again!',s2:'Great teamwork!',s3:'Amazing! Best partners ever!',
+ bigDone:'You carried the giant carrot together! +5',full:'Bag is full — unload at the basket first!',near:'Stand together to lift the giant carrot!',
+ pauseTip:'Take a break and continue when ready!',home2:'🏠 Home',levels:'🗺️ Home',
+ fullMsg:'{p} bag full — head to the basket!',fullBadge:'FULL!',bigLift:'💪 You lifted it together! Walk to the basket together!',bigDrop:'The giant carrot fell! Stand next to it together again!',gotChip:'🧺 {n} carried',howT:'How to play',how1:'🎯 Goal: in 90 seconds, work together to carry as many carrots as you can back to the 🧺 basket.',how2:'👆 Phone: one player drags on the left half (pink P1), the other on the right half (blue P2). Computer: P1 uses WASD, P2 uses arrow keys.',how3:'🥕 Walk near a small carrot to pick it up (up to 3 each). Step into the basket to unload.',how4:'🌟 The giant carrot in the middle only moves when BOTH players stand next to it — carry it back together for +5!',how5:'⭐ More carrots = more stars: 8 = 1 star, 14 = 2 stars, 20 = 3 stars.',close:'OK'
+}};
+var KEY='bunnycarry_v1',S={best:0,sound:true};
+try{var o0=JSON.parse(localStorage.getItem(KEY)||'null');if(o0){S.best=o0.best||0;S.sound=o0.sound!==false;}}catch(_){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(_){}}
+var lang=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='zh'||q==='en')return q;var s=localStorage.getItem('bc_site_lang');if(s==='zh'||s==='en')return s;}catch(_){}return /^zh/i.test(navigator.language||'')?'zh':'en';})();
+function t(k,o){var s=T[lang][k];if(s==null)s=T.zh[k];if(s==null)return k;if(o)for(var x in o)s=s.split('{'+x+'}').join(o[x]);return s;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function syncLinks(){var p=$('portal');if(p)p.setAttribute('href',lang==='en'?'/':'/zh.html');var c=$('crumbGame');if(c)c.setAttribute('href',lang==='en'?'./':'zh.html');var h=$('howBtn');if(h)h.setAttribute('href',lang==='en'?'./':'zh.html');}
+function applyLang(){document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=t('docTitle');var els=document.querySelectorAll('[data-t]');for(var i=0;i<els.length;i++)els[i].textContent=t(els[i].getAttribute('data-t'));var lb=document.querySelectorAll('[data-lang]');for(i=0;i<lb.length;i++)lb[i].classList.toggle('on',lb[i].getAttribute('data-lang')===lang);syncLinks();refreshHome();if(G){$('tipbar').textContent=t(G.tipKey);}
+ var t0=$('hTime');if(t0)t0.textContent='⏱️ '+Math.max(0,Math.ceil(G?G.left:90));var hg=$('hGot');if(hg)hg.textContent=t('gotChip',{n:G?G.got:0});}
+function refreshHome(){$('bestInfo').textContent=S.best?t('best',{n:S.best}):t('bestNone');}
+var snd=$('snd');function syncSnd(){snd.textContent=S.sound?'🔊':'🔇';}
+snd.addEventListener('click',function(){S.sound=!S.sound;save();syncSnd();});
+document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;if(!b)return;if(b.hasAttribute('data-lang')){lang=b.getAttribute('data-lang');try{localStorage.setItem('bc_site_lang',lang);var u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);}catch(_){}applyLang();return;}});
+/* sound */
+var AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;}
+function beep(f,d,type,v,delay){if(!S.sound)return;var a=ac();if(!a)return;try{var o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;var t0=a.currentTime+(delay||0);g.gain.setValueAtTime(v||0.08,t0);g.gain.exponentialRampToValueAtTime(0.0001,t0+(d||0.1));o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+(d||0.1)+0.02);}catch(e){}}
+var toastT=0;function toast(m){var el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on');},1700);}
+/* overlay */
+function ov(h){$('ovBox').innerHTML=h;$('ov').classList.add('on');}
+function hideOv(){$('ov').classList.remove('on');}
+$('ov').addEventListener('click',function(e){var el=e.target.closest?e.target.closest('[data-act]'):null;if(!el)return;var a=el.getAttribute('data-act');
+ if(a==='resume'){hideOv();if(G)G.pause=false;return;}
+ if(a==='again'){newGame();return;}
+ if(a==='home'){hideOv();G=null;goHome();return;}
+ if(a==='close'){hideOv();return;}
+});
+function goHome(){var c=$('crumbGame');show('sHome');refreshHome();}
+function howHtml(){return '<h2>📖 '+t('howT')+'</h2><ol><li>'+t('how1')+'</li><li>'+t('how2')+'</li><li>'+t('how3')+'</li><li>'+t('how4')+'</li><li>'+t('how5')+'</li></ol><div class="row"><button class="bg" data-act="close">'+t('close')+'</button></div>';}
+$('howBtn').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey)return;e.preventDefault();ov(howHtml());});
+/* screens */
+var cur='sHome';function show(id){var ss=['sHome','sGame'];for(var i=0;i<ss.length;i++)$(ss[i]).classList.toggle('on',ss[i]===id);cur=id;if(id==='sGame')fit();}
+/* assets */
+var SPR={};['hamster','mouse','cat','dog'].forEach(function(k){var im=new Image();im.onload=function(){SPR[k]=im;};im.src='../assets/animals/'+k+'.png';});
+/* canvas */
+var cv=$('cv'),ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W=360,H=600;
+function fit(){if(cur!=='sGame')return;var w=Math.min(innerWidth-16,920),avail=Math.max(260,innerHeight-54-46-34-12),h=(w>=620?Math.min(avail,Math.round(w*0.68)):avail);W=Math.round(w);H=Math.round(h);cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);if(G){G.bx=W/2;G.by=Math.max(70,H*0.2);layoutCarrots();}buildBg();}
+addEventListener('resize',fit);
+/* game */
+var G=null,joy={0:null,1:null},lastT=0;
+var CAP=3,GAME_TIME=90,BIG_BONUS=5;
+function newGame(){
+ hideOv();
+ show('sGame');
+ G={left:GAME_TIME,got:0,pause:false,over:false,overT:0,bigCarry:false,bigTimer:0,tipKey:'tipGoal',t0:performance.now(),
+    fx:[],players:[
+     {x:W/2-46,y:H*0.62,face:1,carry:0,spr:'hamster',ring:'#ff6fa5',tag:'p1',key:'KeyW',k:[],id:0},
+     {x:W/2+46,y:H*0.62,face:-1,carry:0,spr:'mouse',ring:'#4f97e8',tag:'p2',key:'ArrowUp',k:[],id:1}
+    ],
+    carrots:[],big:null,bx:W/2,by:Math.max(70,H*0.2),bigMsgT:0,bg:null};
+ G.bx=W/2;G.by=Math.max(72,H*0.2);
+ spawnBig();
+ layoutCarrots();
+ $('tipbar').textContent=t('tipGoal');
+}
+function rnd(a,b){return a+Math.random()*(b-a);}
+function dist(a,b){var dx=a.x-b.x,dy=a.y-b.y;return Math.hypot(dx,dy);}
+function layoutCarrots(){
+ // keep existing carrots; if none, spawn initial 12 and respawn to keep 12 active
+ var need=12-G.carrots.length;
+ for(var i=0;i<need;i++)spawnSmall();
+}
+function spawnSmall(){
+ for(var tr=0;tr<40;tr++){
+  var x=rnd(28,W-28),y=rnd(118,H-28);
+  if(Math.hypot(x-G.bx,y-G.by)<86)continue;
+  if(G.big&&Math.hypot(x-G.big.x,y-G.big.y)<58)continue;
+  var bad=false;for(var j=0;j<G.carrots.length;j++){if(Math.hypot(x-G.carrots[j].x,y-G.carrots[j].y)<36){bad=true;break;}}
+  if(bad)continue;
+  G.carrots.push({x:x,y:y,ph:Math.random()*6,pop:0});return;
+ }
+}
+function spawnBig(){
+ var x=W/2+rnd(-24,24),y=H*0.42;
+ if(Math.hypot(x-G.bx,y-G.by)<130)y=Math.min(H-90,G.by+150);
+ G.big={x:x,y:y,ph:0};
+}
+function buildBg(){G&&(G.bg=null);}
+function drawBg(c){
+ // static decoration seeded so redraw is cheap & stable: draw every frame grass + few flowers based on fixed seed positions
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#a8e078');g.addColorStop(1,'#86cf5c');c.fillStyle=g;c.fillRect(0,0,W,H);
+ // soft patches
+ c.globalAlpha=0.16;c.fillStyle='#fff';
+ for(var i=0;i<14;i++){var px=((i*137)%W),py=((i*211)%H);c.beginPath();c.ellipse(px,py,30+(i%3)*10,16+(i%2)*8,0,0,7);c.fill();}
+ c.globalAlpha=1;
+ // flowers
+ for(i=0;i<26;i++){var fx=(i*97+31)%W,fy=((i*173+57)%(H-40))+30;if(Math.abs(fx-W/2)<30&&fy<G.by+60)continue;c.fillStyle=['#fff','#ffe27a','#ffb6d0'][i%3];c.beginPath();c.arc(fx,fy,2.6,0,7);c.fill();}
+}
+function drawBasket(c){
+ var bx=G.bx,by=G.by;
+ c.fillStyle='rgba(0,0,0,.12)';c.beginPath();c.ellipse(bx,by+28,62,16,0,0,7);c.fill();
+ c.fillStyle='#c98a4b';c.strokeStyle='#8a5a2b';c.lineWidth=3;
+ c.beginPath();c.roundRect?c.roundRect(bx-54,by-24,108,52,14):c.rect(bx-54,by-24,108,52);c.fill();c.stroke();
+ c.strokeStyle='#a96c34';c.lineWidth=2.5;for(var i=-3;i<=3;i++){c.beginPath();c.moveTo(bx+i*15,by-22);c.lineTo(bx+i*15,by+26);c.stroke();}
+ c.beginPath();c.moveTo(bx-52,by-2);c.lineTo(bx+52,by-2);c.stroke();
+ c.font='900 13px sans-serif';c.textAlign='center';c.fillStyle='#fff';c.strokeStyle='rgba(80,40,10,.8)';c.lineWidth=3;c.strokeText('🧺 '+G.got,Math.max(28,bx),by+44);c.fillText('🧺 '+G.got,Math.max(28,bx),by+44);
+}
+function drawCarrot(c,x,y,big,t){
+ var s=big?1.9:1;
+ c.save();c.translate(x,y+(big?Math.sin(t*3)*2:0));
+ c.fillStyle='rgba(0,0,0,.12)';c.beginPath();c.ellipse(0,10*s,11*s,4.5*s,0,0,7);c.fill();
+ if(big){c.shadowColor='rgba(255,215,80,.95)';c.shadowBlur=18;}
+ c.fillStyle=big?'#ff9a1f':'#ff8a2a';c.strokeStyle=big?'#c96a00':'#b85a12';c.lineWidth=2;
+ c.beginPath();c.moveTo(-8*s,-2*s);c.quadraticCurveTo(-9*s,8*s,0,16*s);c.quadraticCurveTo(9*s,8*s,8*s,-2*s);c.quadraticCurveTo(0,-7*s,-8*s,-2*s);c.closePath();c.fill();c.stroke();
+ c.shadowBlur=0;
+ c.fillStyle='#4fbf4a';c.beginPath();c.ellipse(-4*s,-9*s,4*s,8*s,-0.5,0,7);c.fill();c.beginPath();c.ellipse(4*s,-9*s,4*s,8*s,0.5,0,7);c.fill();c.fillStyle='#3aa03a';c.beginPath();c.ellipse(0,-11*s,3*s,7*s,0,0,7);c.fill();
+ if(big){c.font='900 12px sans-serif';c.textAlign='center';c.fillStyle='#fff';c.strokeStyle='rgba(120,60,0,.85)';c.lineWidth=4;c.strokeText('🌟',0,-26*s);c.fillText('🌟',0,-26*s);}
+ c.restore();
+}
+function rr2(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function drawHamster(c,p,tt){
+ var bob=Math.sin(tt*8+(p.id?1.7:0))*(p.moving?2.4:0.6);
+ c.save();c.translate(p.x,p.y+bob);
+ c.fillStyle='rgba(0,0,0,.15)';c.beginPath();c.ellipse(0,26,24,8,0,0,7);c.fill();
+ c.strokeStyle=p.ring;c.lineWidth=4;c.beginPath();c.ellipse(0,25,23,8,0,0,7);c.stroke();
+ var im=SPR[p.spr];
+ if(im&&im.complete!==false&&(im.naturalWidth||im.width)>0){c.drawImage(im,-32,-46,64,80);}
+ else{c.fillStyle=p.ring;c.beginPath();c.arc(0,0,24,0,7);c.fill();c.fillStyle='#fff';c.font='900 22px sans-serif';c.textAlign='center';c.fillText('🐹',0,8);}
+ // name + carry pill
+ c.font='900 12px sans-serif';c.textAlign='center';
+ var full=p.carry>=CAP;var label=t(p.tag)+' 🥕 '+p.carry+'/'+CAP;var tw=(c.measureText?c.measureText(label).width:62)+18;
+ c.fillStyle=full?'#ff8a1f':p.ring;rr2(c,-tw/2,-80,tw,22,11);c.fill();c.fillStyle='#fff';c.fillText(label,0,-64);
+ if(full){c.font='900 11px sans-serif';c.strokeStyle='#fff';c.lineWidth=4;c.strokeText(t('fullBadge'),0,-86);c.fillStyle='#e86a00';c.fillText(t('fullBadge'),0,-86);}
+ c.restore();
+}
+function drawJoystick(c,i){
+ var J=joy[i];if(!J)return;
+ var col=i?'rgba(79,151,232,.35)':'rgba(255,111,165,.35)';
+ c.fillStyle=col;c.beginPath();c.arc(J.sx,J.sy,46,0,7);c.fill();
+ var dx=J.x-J.sx,dy=J.y-J.sy,l=Math.min(46,Math.hypot(dx,dy)),an=Math.atan2(dy,dx)||0;
+ c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.arc(J.sx+Math.cos(an)*l,J.sy+Math.sin(an)*l,20,0,7);c.fill();
+}
+function draw(now){
+ var c=ctx;c.setTransform(dpr,0,0,dpr,0,0);
+ drawBg(c);
+ drawBasket(c);
+ for(var i=0;i<G.carrots.length;i++){var q=G.carrots[i];drawCarrot(c,q.x,q.y,false,now+q.ph);}
+ if(G.big){
+  // glowing ring if one player near
+  var near=dist(G.players[0],G.big)<64||dist(G.players[1],G.big)<64||G.bigCarry;
+  if(near){c.strokeStyle='rgba(255,230,90,'+(0.55+0.25*Math.sin(t*5))+')';c.lineWidth=5;c.setLineDash([10,8]);c.beginPath();c.arc(G.big.x,G.big.y,40,0,7);c.stroke();c.setLineDash([]);}
+  drawCarrot(c,G.big.x,G.big.y,true,now);
+  if(G.bigMsgT>0){c.font='900 14px sans-serif';c.textAlign='center';c.fillStyle='#fff';c.strokeStyle='rgba(120,60,0,.9)';c.lineWidth=4;var m=t('bigHint');c.strokeText(m,G.big.x,G.big.y-48);c.fillText(m,G.big.x,G.big.y-48);}
+ }
+ for(i=0;i<2;i++)drawHamster(c,G.players[i],now);
+ drawJoystick(c,0);drawJoystick(c,1);
+ for(var fi=0;fi<G.fx.length;fi++){var f=G.fx[fi],k=f.t/f.life;c.globalAlpha=Math.max(0,1-k);c.font='900 17px sans-serif';c.textAlign='center';c.fillStyle=f.col;c.strokeStyle='rgba(90,45,10,.9)';c.lineWidth=4;var fy=f.y-Math.min(36,k*36);c.strokeText(f.txt,f.x,fy);c.fillText(f.txt,f.x,fy);c.globalAlpha=1;}
+ // carried big carrot above midpoint
+ if(G.bigCarry){var mx=(G.players[0].x+G.players[1].x)/2,my=(G.players[0].y+G.players[1].y)/2-40;drawCarrot(c,mx,my,true,now);}
+}
+/* input */
+var keys={};
+addEventListener('keydown',function(e){if(cur!=='sGame'||!G||G.over)return;keys[e.code]=true;if(e.code==='Space'||e.code==='ArrowUp'||e.code==='ArrowDown'||e.code==='ArrowLeft'||e.code==='ArrowRight')e.preventDefault();if(e.code==='Escape'||e.code==='KeyP')togglePause();});
+addEventListener('keyup',function(e){keys[e.code]=false;});
+function halfIndex(e){var r=cv.getBoundingClientRect();return (e.clientX-r.left)<r.width/2?0:1;}
+cv.addEventListener('pointerdown',function(e){if(!G||G.pause||G.over)return;e.preventDefault();var i=halfIndex(e);if(joy[i])return;var r=cv.getBoundingClientRect();joy[i]={id:e.pointerId,sx:e.clientX-r.left,sy:e.clientY-r.top,x:e.clientX-r.left,y:e.clientY-r.top};try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+cv.addEventListener('pointermove',function(e){for(var i=0;i<2;i++){var J=joy[i];if(J&&J.id===e.pointerId){var r=cv.getBoundingClientRect();J.x=e.clientX-r.left;J.y=e.clientY-r.top;}}});
+function endPtr(e){for(var i=0;i<2;i++){var J=joy[i];if(J&&J.id===e.pointerId)joy[i]=null;}}
+cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
+function togglePause(){if(!G||G.over)return;G.pause=!G.pause;if(G.pause)ov('<h2>⏸ '+t('pause')+'</h2><p>'+t('pauseTip')+'</p><div class="row"><button class="bp" data-act="resume">'+t('resume')+'</button><button class="bo" data-act="home">'+t('home')+'</button></div>');else hideOv();}
+$('bPause').addEventListener('click',function(){togglePause();});
+$('bStart').addEventListener('click',function(){ac();newGame();});
+/* simulation */
+function update(dt){
+ if(!G||G.pause||G.over)return;
+ G.left-=dt;if(G.left<=0){endGame();return;}for(var fi=G.fx.length-1;fi>=0;fi--){G.fx[fi].t+=dt;if(G.fx[fi].t>=G.fx[fi].life)G.fx.splice(fi,1);}
+ G.bigMsgT=Math.max(0,G.bigMsgT-dt);
+ var P=G.players,speed=Math.min(230,Math.max(150,W*0.46));
+ for(var i=0;i<2;i++){
+  var p=P[i],mx=0,my=0;
+  if(i===0){if(keys.KeyA)mx-=1;if(keys.KeyD)mx+=1;if(keys.KeyW)my-=1;if(keys.KeyS)my+=1;}
+  else{if(keys.ArrowLeft)mx-=1;if(keys.ArrowRight)mx+=1;if(keys.ArrowUp)my-=1;if(keys.ArrowDown)my+=1;}
+  var J=joy[i];if(J){var dx=J.x-J.sx,dy=J.y-J.sy,l=Math.hypot(dx,dy);if(l>10){mx+=dx/Math.max(l,42);my+=dy/Math.max(l,42);}}
+  var ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml;}
+  p.moving=(mx||my)?true:false;if(mx)p.face=mx>0?1:-1;
+  var sp2=speed*(G.bigCarry?0.86:1);p.x=Math.max(22,Math.min(W-22,p.x+mx*sp2*dt));p.y=Math.max(112,Math.min(H-22,p.y+my*sp2*dt));
+  if(p.moving&&Math.random()<dt*10)beep(520+(i?80:0),0.03,'triangle',0.02);
+ }
+ // giant carrot logic
+ if(G.big&&!G.bigCarry){
+  var d0=dist(P[0],G.big),d1=dist(P[1],G.big);
+  if(d0<56&&d1<56){G.bigCarry=true;beep(660,0.12,'triangle',0.09);beep(880,0.12,'triangle',0.09,0.1);toast(t('bigLift'));}
+  else if((d0<58||d1<58)&&G.bigMsgT<=0){G.bigMsgT=2.2;}
+ }
+ // (big carried by midpoint; clamp hamsters to follow midpoint)
+ if(G.bigCarry){
+  // hamsters walk freely; if they separate too far, drop carrot
+  if(dist(P[0],P[1])>200){G.bigCarry=false;G.big={x:(P[0].x+P[1].x)/2,y:(P[0].y+P[1].y)/2,ph:0};toast(t('bigDrop'));}
+  else{
+   var mid={x:(P[0].x+P[1].x)/2,y:(P[0].y+P[1].y)/2};
+   if(Math.hypot(mid.x-G.bx,mid.y-G.by)<62){
+    // delivered giant
+    G.bigCarry=false;G.big=null;G.got+=BIG_BONUS;G.fx.push({x:G.bx,y:G.by-46,txt:'+'+BIG_BONUS+' 🧺',col:'#ffe27a',t:0,life:1.2});beep(880,0.1,'sine',0.1);beep(1175,0.16,'sine',0.1,0.09);toast(t('bigDone'));
+    G.bigTimer=8;
+   }
+  }
+ } else if(!G.big){G.bigTimer-=dt;if(G.bigTimer<=0)spawnBig();}
+ // small carrot pickup & delivery
+ for(i=0;i<2;i++){
+  var pl=P[i];
+  for(var k=G.carrots.length-1;k>=0;k--){
+   if(pl.carry<CAP&&!G.bigCarry&&dist(pl,G.carrots[k])<28){pl.carry++;G.carrots.splice(k,1);G.fx.push({x:pl.x,y:pl.y-70,txt:'+1 🥕',col:'#ffe27a',t:0,life:.8});beep(740,0.06,'triangle',0.06);if(pl.carry>=CAP)toast(t('fullMsg',{p:i?'P2':'P1'}));}
+  }
+ }
+ for(i=0;i<2;i++){
+  var pp=P[i];
+  if(Math.hypot(pp.x-G.bx,pp.y-G.by)<56){
+   if(pp.carry>0){var dn=pp.carry;G.got+=dn;pp.carry=0;G.fx.push({x:G.bx,y:G.by-46,txt:'+'+dn+' 🧺',col:'#fff',t:0,life:1});beep(784,0.08,'sine',0.09);beep(988,0.12,'sine',0.09,0.08);}
+   if(G.bigCarry&&Math.hypot((P[0].x+P[1].x)/2-G.bx,(P[0].y+P[1].y)/2-G.by)<62){/* handled above */}
+  }
+ }
+ // keep 12 small carrots
+ while(G.carrots.length<12)spawnSmall();
+ // hud
+ var tm=Math.max(0,Math.ceil(G.left));var ht=$('hTime');if(ht.textContent!=='⏱️ '+tm){ht.textContent='⏱️ '+tm;ht.className='chip'+(tm<=10?' warn':'');}
+ var hg=$('hGot');var gt=t('gotChip',{n:G.got});if(hg.textContent!==gt)hg.textContent=gt;
+ var hc=$('hCarry');var ck=P[0].carry+'|'+P[1].carry;if(hc.getAttribute('data-k')!==ck){hc.setAttribute('data-k',ck);hc.innerHTML='<span style="color:#e0559a">P1 '+(P[0].carry>=CAP?'✅':'🥕')+P[0].carry+'/'+CAP+'</span> · <span style="color:#2a78b8">P2 '+(P[1].carry>=CAP?'✅':'🥕')+P[1].carry+'/'+CAP+'</span>';}
+}
+function endGame(){
+ G.over=true;G.pause=false;joy[0]=null;joy[1]=null;
+ var n=G.got,st=n>=20?3:n>=14?2:n>=8?1:0;
+ var nb=n>(S.best||0);if(nb){S.best=n;save();}
+ beep(784,0.12,'sine',0.09);beep(988,0.12,'sine',0.09,0.1);beep(1175,0.2,'sine',0.1,0.2);
+ ov('<h2>'+t('timeUp')+'</h2><div class="stars">'+'⭐'.repeat(st)+'<span class="off">'+'⭐'.repeat(3-st)+'</span></div><p>'+t('got',{n:n})+'</p>'+(nb?'<p class="good">'+t('bestNew')+'</p>':'<p>'+t('bestOld',{n:S.best})+'</p>')+'<p>'+(st>=3?t('s3'):st===2?t('s2'):t('s1'))+'</p><div class="row"><button class="bp" data-act="again">'+t('again')+'</button><button class="bo" data-act="home">'+t('home')+'</button></div>');
+}
+function loop(ts){requestAnimationFrame(loop);var dt=Math.min(0.05,(ts-(lastT||ts))/1000);lastT=ts;if(cur==='sGame'&&G&&!G.pause&&!G.over)update(dt);if(cur==='sGame'&&G)draw(ts/1000);}
+addEventListener('resize',fit);
+/* init */
+syncSnd();applyLang();
+setInterval(function(){if(cur!=='sGame')refreshHome();},1500);
+requestAnimationFrame(loop);
+/* test api */
+window.__bc={t:t,get G(){return G;},newGame:function(){newGame();return G;},endGame:endGame};
+})();
+</script>
+</body>
+</html>

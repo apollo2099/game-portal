@@ -6,8 +6,8 @@
 <title>花园保卫战 · 闪闪乐园 | 免费儿童塔防小游戏</title>
 <meta name="description" content="花园保卫战：虫虫要来偷吃草莓啦！建造水枪塔、泡泡塔、向日葵炮、冰冻塔、星星塔和闪电塔，把毛毛虫、蜗牛、瓢虫吓跑。16 块花园、6 种场景（春日、秋天、海边、雪地、夜晚、糖果）加无尽模式、可升级的防御塔，免费、无广告，打开网页就能玩。">
 <link rel="canonical" href="https://games.toolkitpal.com/garden-guard/play.html">
-<link rel="alternate" hreflang="zh" href="https://games.toolkitpal.com/garden-guard/play.html?lang=zh">
-<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/garden-guard/play.html">
+<link rel="alternate" hreflang="zh-CN" href="https://games.toolkitpal.com/garden-guard/play.html?lang=zh">
+<link rel="alternate" hreflang="en" href="https://games.toolkitpal.com/garden-guard/play.html?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://games.toolkitpal.com/garden-guard/play.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="花园保卫战 · 闪闪乐园">
@@ -65,7 +65,7 @@ h1.logo{font-size:clamp(40px,8vw,72px);margin:0;line-height:1.15;background:line
 canvas{display:block;touch-action:none}
 .tip{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:rgba(255,255,255,.95);border-radius:14px;padding:7px 14px;font-weight:800;font-size:14px;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.12);max-width:92%;text-align:center}
 .tip:empty{display:none}
-.sel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;background:#fff;border-radius:16px;padding:5px 10px;margin-top:8px;font-weight:800;font-size:14px;min-height:42px;box-shadow:0 2px 6px rgba(80,120,40,.15)}
+.sel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;background:#fff;border-radius:16px;padding:5px 10px;margin-top:8px;font-weight:800;font-size:14px;min-height:44px;box-shadow:0 2px 6px rgba(80,120,40,.15)}
 .sel .st{color:#f5a623}.sel .dim{color:#8a9a76;font-size:13px}
 .sel button{border:none;border-radius:999px;padding:7px 12px;font-weight:900;cursor:pointer;font-size:14px}
 .sel .bu{background:#7cc85a;color:#fff}.sel .bu:disabled{opacity:.45}
@@ -76,7 +76,7 @@ canvas{display:block;touch-action:none}
 .tb .kb{position:absolute;right:5px;top:3px;font-style:normal;font-size:10px;color:#bbb}
 .tb.on{border-color:#ff9a1f;background:#fff4dc}
 .tb.poor{opacity:.5}.tb.lock{opacity:.4;cursor:default}
-@media(max-width:640px){.tb{min-width:0;padding:4px 8px 4px 6px;font-size:12px}.tb .e{font-size:22px}.tb .kb{display:none}.pill{padding:5px 8px;font-size:13px}.nbtn{padding:8px 10px;font-size:13px}}
+@media(max-width:640px){.tb{min-width:0;padding:6px 10px 6px 8px;font-size:13px;min-height:46px;gap:6px}.tb .e{font-size:22px}.tb .kb{display:none}.hud{gap:4px}.pill{padding:5px 7px;font-size:12.5px}.nbtn{padding:8px 10px;font-size:14px;min-height:40px}.skb{min-height:40px;padding:7px 8px}.ibtn{min-width:40px;width:40px;height:40px}.lang button{min-height:38px;padding:6px 10px}.bar{gap:6px}.sel button{min-height:40px;padding:8px 14px}}
 .ov{position:fixed;inset:0;background:rgba(60,80,40,.45);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
 .ov.on{display:flex}
 .box{background:#fff;border-radius:24px;padding:20px 22px;max-width:440px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.2);max-height:92vh;overflow:auto}
@@ -95,7 +95,7 @@ canvas{display:block;touch-action:none}
 .box .bo{background:#eef3e6;color:#5a7a3a;box-shadow:0 4px 0 #cfd9c0}
 .hero{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px}.hero img{width:56px;height:56px}.hero .ar{color:#9ab47a;margin:0 4px}
 .tb .e img{width:38px;height:38px;display:block}.box .it .e img{width:48px;height:48px;display:block}.sel img.mi{width:28px;height:28px;vertical-align:middle}
-@media(max-width:640px){.hero img{width:40px;height:40px}.tb .e img{width:30px;height:30px}}
+@media(max-width:640px){.hero img{width:40px;height:40px}.tb .e img{width:34px;height:34px}}
 .big.o{background:linear-gradient(#ffc04d,#ff9a1f);box-shadow:0 6px 0 #d97a10}.big.lockd{filter:grayscale(.65);opacity:.7}
 .skb{border:none;border-radius:999px;padding:9px 12px;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(#8fd0ff,#3d8fe0);box-shadow:0 4px 0 #2a6fb8;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}.skb:disabled{filter:grayscale(.6);opacity:.6;cursor:default}
 @media(max-width:640px){.skb{padding:8px 9px;font-size:13px}}
@@ -630,17 +630,20 @@ function draw(now){var s=CS,g=ctx,i;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(
   else if(fx.k==='n'){g.strokeStyle='#fff';g.lineWidth=Math.max(1,s*.03);g.save();g.translate(fx.x*s,fx.y*s);g.rotate(fx.l*3);for(var q2=0;q2<3;q2++){g.rotate(1.047);line(g,-s*.08,0,s*.08,0);}g.restore();}
   else{g.strokeStyle=fx.col;g.lineWidth=3;circ(g,fx.x*s,fx.y*s,fx.r*s*(1-a*.5));g.stroke();}}
  g.globalAlpha=1;ambient(g,now);}
-function fit(){if(!G)return;var narrow=innerWidth<640,W=Math.min(innerWidth-16,1100),H=innerHeight-52-50-(narrow?110:72)-50-14;
+function fit(){if(!G)return;var narrow=innerWidth<640,W=Math.min(innerWidth-16,1100),H=innerHeight-52-50-(narrow?128:72)-50-14;
  CS=Math.max(18,Math.floor(Math.min(W/COLS,H/ROWS)));var w=COLS*CS,h=ROWS*CS;cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
  $('hud').style.maxWidth=w+'px';$('sel').style.maxWidth=w+'px';EC={};buildBg();hk='';}
 
 /* input */
 function cellAt(e){var r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/CS),y=Math.floor((e.clientY-r.top)/CS);return (x>=0&&y>=0&&x<COLS&&y<ROWS)?y*COLS+x:-1;}
-cv.addEventListener('pointerdown',function(e){if(!G||G.done||G.pause)return;if(e.button===2){G.build=null;selectT(null);tip(G.baseTip);return;}var c=cellAt(e);if(c<0)return;var tw=G.tmap[c];
+cv.addEventListener('pointerdown',function(e){if(!G||G.done||G.pause)return;if(e.button===2){G.build=null;selectT(null);tip(G.baseTip);return;}var c=cellAt(e);if(e.pointerType!=='mouse'&&G.build&&c>=0){G.drag={id:e.pointerId};G.hover=c;try{cv.setPointerCapture(e.pointerId);}catch(_){}return;}if(c<0)return;var tw=G.tmap[c];
  if(G.build){if(tw){G.build=null;selectT(tw);tip(G.baseTip);}else place(G.build,c);return;}
  selectT(tw&&tw!==G.sel?tw:null);});
-cv.addEventListener('pointermove',function(e){if(G&&e.pointerType==='mouse')G.hover=cellAt(e);});
-cv.addEventListener('pointerleave',function(){if(G)G.hover=-1;});
+function endDrag(e){if(!G||!G.drag||G.drag.id!==e.pointerId)return;var c=cellAt(e);G.drag=null;G.hover=-1;if(c<0)return;var tw=G.tmap[c];if(tw){G.build=null;selectT(tw);tip(G.baseTip);}else if(G.build)place(G.build,c);}
+cv.addEventListener('pointerup',endDrag);
+cv.addEventListener('pointercancel',function(e){if(G&&G.drag&&G.drag.id===e.pointerId){G.drag=null;G.hover=-1;}});
+cv.addEventListener('pointermove',function(e){if(!G)return;if(G.drag&&G.drag.id===e.pointerId){G.hover=cellAt(e);return;}if(e.pointerType==='mouse')G.hover=cellAt(e);});
+cv.addEventListener('pointerleave',function(){if(G&&!G.drag)G.hover=-1;});
 cv.addEventListener('contextmenu',function(e){e.preventDefault();});
 function pauseOv(){if(!G||G.done)return;G.pause=true;ov('<h2>⏸ '+t('paused')+'</h2><div class="row"><button class="bg" data-act="resume">'+t('resume')+'</button><button class="bp" data-act="again">'+t('again')+'</button><button class="bo" data-act="levels">'+t('levels')+'</button></div>');}
 function act(a){

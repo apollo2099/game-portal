@@ -97,5 +97,19 @@ window.GAMES = [
     players: '1',
     zh: { title: '水果消消乐', desc: '三个一样的水果连成一排就消掉！连 4 变条纹、L/T 形变炸弹、连 5 变彩虹球。15 关加轻松模式，有提示、自动洗牌。', tags: ['益智', '三消', '轻松模式'] },
     en: { title: 'Fruit Pop', desc: 'Line up three matching fruits to pop them! Match 4 for stripes, L/T for bombs, 5 for a rainbow. 15 levels plus Relax mode, with hints and auto-shuffle.', tags: ['Puzzle', 'Match 3', 'Relax Mode'] }
+  },
+  {
+    id: 'bunny-merge',
+    play: '/bunny-merge/play.html?lang={lang}',
+    home: { zh: '/bunny-merge/zh.html', en: '/bunny-merge/' },
+    cover: 'assets/bunny-merge.jpg',
+    cover_en: 'assets/bunny-merge-en.jpg',
+    icon: 'assets/bunny-merge-icon.png',
+    status: 'live',
+    isNew: true,
+    ages: '5–12',
+    players: '1',
+    zh: { title: '兔兔合合乐', desc: '儿童版 2048：滑一滑，把两个一样的推到一起合成更高级的兔兔，从胡萝卜种子一路合成到兔兔王冠！11 个角色图鉴、撤销 3 次、3 种棋盘。', tags: ['益智', '合成', '2048'] },
+    en: { title: 'Bunny Merge', desc: 'A kids version of 2048: slide to merge matching tiles, from a carrot seed up to the Bunny Crown! 11 characters, 3 undos and 3 board sizes.', tags: ['Puzzle', 'Merge', '2048'] }
   }
 ];

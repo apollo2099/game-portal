@@ -21,3 +21,7 @@
 | 🐰 抓兔子大作战 | https://games.toolkitpal.com/bunny-catcher/ | https://github.com/apollo2099/bunny-catcher |
 | 🃏 兔兔记忆翻牌 | https://games.toolkitpal.com/bunny-memory/ | 本仓库 `bunny-memory/` 文件夹（直接放在门户仓库里，不需要转发规则） |
 | 🧩 兔兔回家迷宫 | https://games.toolkitpal.com/bunny-maze/ | 本仓库 `bunny-maze/` 文件夹 |
+| 🔗 兔兔连连看 | https://games.toolkitpal.com/bunny-link/ | 本仓库 `bunny-link/` 文件夹 |
+| 🌻 花园保卫战 | https://games.toolkitpal.com/garden-guard/ | 本仓库 `garden-guard/` 文件夹 |
+| 🍉 水果消消乐 | https://games.toolkitpal.com/fruit-pop/ | 本仓库 `fruit-pop/` 文件夹 |
+| 🔢 兔兔合合乐 | https://games.toolkitpal.com/bunny-merge/ | 本仓库 `bunny-merge/` 文件夹 |

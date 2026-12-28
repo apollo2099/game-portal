@@ -133,19 +133,18 @@ $('howBtn').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey)return;
 var cur='sHome';function show(id){var ss=['sHome','sGame'];for(var i=0;i<ss.length;i++)$(ss[i]).classList.toggle('on',ss[i]===id);cur=id;if(id==='sGame')fit();}
 var SPR={};['b_pup','b_mallow','b_mint','b_spot'].forEach(function(k){var im=new Image();im.onload=function(){SPR[k]=im;};im.src='assets/'+k+'.webp';});
 var cv=$('cv'),ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W=360,H=540,groundY=0;
-function fit(){if(cur!=='sGame')return;var w=Math.min(innerWidth-16,860),avail=Math.max(240,innerHeight-54-46-30-12),h=(w>=620?Math.min(avail,Math.round(w*0.62)):avail);W=Math.round(w);H=Math.round(h);cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);groundY=Math.round(H*0.76);}
+function fit(){if(cur!=='sGame')return;var w=Math.min(innerWidth-16,860),avail=Math.max(240,innerHeight-54-46-30-12),h=(w>=620?Math.min(avail,Math.round(w*0.62)):avail);W=Math.round(w);H=Math.round(h);cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);groundY=Math.round(H*0.76);if(G)G.groundY=groundY;}
 addEventListener('resize',fit);
 var G=null,lastT=0;
 function newGame(){
  hideOv();
+ show('sGame');
  var sc=Math.min(1.2,Math.max(0.8,H/540));
  G={t:0,dist:0,carrots:0,hearts:3,inv:0,spd:215,scale:sc,run:0,shake:0,pause:false,over:false,
     p:{x:Math.max(70,W*0.2),y:0,vy:0,onGround:true,jumps:0,rot:0},
     obs:[],items:[],clouds:[{x:W*0.2,y:H*0.14,s:1},{x:W*0.7,y:H*0.24,s:.7}],
-    spawnD:1.1,itemD:0.9,groundY:0,near:0};
- G.groundY=groundY;
- show('sGame');hud();$('tipbar').textContent='';
- $('tipbar').textContent=t('tipbar');
+    spawnD:1.1,itemD:0.9,groundY:groundY,near:0};
+ hud();$('tipbar').textContent=t('tipbar');
 }
 function jump(){
  if(!G||G.pause||G.over)return;

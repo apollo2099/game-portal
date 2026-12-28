@@ -173,13 +173,13 @@ var G=null,joy={0:null,1:null},lastT=0;
 var CAP=3,GAME_TIME=90,BIG_BONUS=5;
 function newGame(){
  hideOv();
+ show('sGame');
  G={left:GAME_TIME,got:0,pause:false,over:false,overT:0,bigCarry:false,bigTimer:0,tipKey:'tipGoal',t0:performance.now(),
     fx:[],players:[
      {x:W/2-46,y:H*0.62,face:1,carry:0,spr:'b_pup',ring:'#ff6fa5',tag:'p1',key:'KeyW',k:[],id:0},
      {x:W/2+46,y:H*0.62,face:-1,carry:0,spr:'b_mallow',ring:'#4f97e8',tag:'p2',key:'ArrowUp',k:[],id:1}
     ],
     carrots:[],big:null,bx:W/2,by:Math.max(70,H*0.2),bigMsgT:0,bg:null};
- show('sGame');
  G.bx=W/2;G.by=Math.max(72,H*0.2);
  spawnBig();
  layoutCarrots();

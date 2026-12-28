@@ -67,6 +67,7 @@ body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe
 .toast{position:fixed;left:50%;top:20%;transform:translateX(-50%);background:rgba(90,50,80,.85);color:#fff;font-weight:900;border-radius:999px;padding:9px 18px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:40;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 @media (max-width:640px),(pointer:coarse){.pill button{min-height:38px;min-width:42px;padding:6px 8px}.ibtn{min-width:42px;height:42px}.chip{padding:5px 8px;font-size:12.5px}.hbtn{padding:8px 10px;font-size:13px}.sw{width:40px;height:40px}}
+.actions{display:flex;justify-content:center;margin-top:10px;padding-bottom:8px}.hbtn.d{background:linear-gradient(#8fdc6a,#5fbf4a);box-shadow:0 3px 0 #3f9a35}
 </style>
 </head>
 <body>
@@ -101,6 +102,7 @@ body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe
   </div>
   <div class="board" id="board"></div>
   <div class="pal" id="pal"></div>
+  <div class="actions"><button class="hbtn d" id="bPdf">⬇️ 下载 PDF</button></div>
 </section>
 
 <div class="ov" id="ov"><div class="box" id="ovBox"></div></div>
@@ -115,13 +117,13 @@ var T={zh:{
  startBtn:'▶ 开始涂色',howBtn:'📖 玩法介绍',foot:'锻炼色彩感和动手能力 · 免费 · 无广告 · 自动保存',more1:'🍉 也来玩玩「水果消消乐」',
  homeInfo:'6 幅图画 · 涂好的颜色会自动保存',pick:'选一幅图',home:'🏠 返回',
  undo:'↩️ 撤销',clear:'🧽 全部重来',back:'🖼️ 换一张',picName:'{e} {n}',color:'颜色',eraser:'擦掉',
- howT:'怎么玩',how1:'🖼️ 选一幅你喜欢的图：小兔子、胡萝卜花园、蘑菇小屋、蝴蝶、水果盘或者彩虹。',how2:'🎨 在下面选一个颜色，然后点图片里想涂的地方，就会涂上颜色。',how3:'↩️ 点错了可以点「撤销」一步一步退回去；点「全部重来」可以把整幅图擦干净重新涂。',how4:'💾 涂好的颜色会自动保存在浏览器里，下次打开还在。',how5:'🌈 没有标准答案，想怎么配色都可以，发挥你的想象力吧！',close:'好的'
+ pdfBtn:'⬇️ 下载 PDF',pdfDone:'已下载 PDF，可以打开、打印或保存啦！',pdfFail:'生成 PDF 失败，请再试一次',pdfTitle:'儿童涂色 · {n}',pdfFoot:'闪闪乐园 · games.toolkitpal.com',howT:'怎么玩',how1:'🖼️ 选一幅你喜欢的图：小兔子、胡萝卜花园、蘑菇小屋、蝴蝶、水果盘或者彩虹。',how2:'🎨 在下面选一个颜色，然后点图片里想涂的地方，就会涂上颜色。',how3:'↩️ 点错了可以点「撤销」一步一步退回去；点「全部重来」可以把整幅图擦干净重新涂。',how4:'💾 涂好的颜色会自动保存在浏览器里，下次打开还在。',how5:'🌈 没有标准答案，想怎么配色都可以，发挥你的想象力吧！',close:'好的'
 },en:{
  docTitle:'Coloring for Kids · Twinkle Park | Free online coloring game',park:'Twinkle Park',title:'Coloring for Kids',sub:'Pick a picture and tap to fill it with color!',
  startBtn:'▶ Start coloring',howBtn:'📖 How to play',foot:'Builds color sense and fine motor skills · Free · No ads · Auto-saved',more1:'🍉 Also try Fruit Pop',
  homeInfo:'6 pictures · your colors are saved automatically',pick:'Pick a picture',home:'🏠 Back',
  undo:'↩️ Undo',clear:'🧽 Clear all',back:'🖼️ Pictures',picName:'{e} {n}',color:'Color',eraser:'Erase',
- howT:'How to play',how1:'🖼️ Pick a picture: a bunny, a carrot garden, a mushroom house, a butterfly, a fruit plate or a rainbow.',how2:'🎨 Pick a color below, then tap any part of the picture to fill it.',how3:'↩️ Tapped wrong? Tap Undo to step back, or Clear all to start the picture again.',how4:'💾 Your colors are saved automatically in this browser for next time.',how5:'🌈 There are no wrong answers — mix any colors you like and use your imagination!',close:'OK'
+ pdfBtn:'⬇️ Download PDF',pdfDone:'PDF downloaded — open, print or save it!',pdfFail:'Could not make the PDF, please try again',pdfTitle:'Coloring for Kids · {n}',pdfFoot:'Twinkle Park · games.toolkitpal.com',howT:'How to play',how1:'🖼️ Pick a picture: a bunny, a carrot garden, a mushroom house, a butterfly, a fruit plate or a rainbow.',how2:'🎨 Pick a color below, then tap any part of the picture to fill it.',how3:'↩️ Tapped wrong? Tap Undo to step back, or Clear all to start the picture again.',how4:'💾 Your colors are saved automatically in this browser for next time.',how5:'🌈 There are no wrong answers — mix any colors you like and use your imagination!',close:'OK'
 }};
 var KEY='coloring_v1',S={sound:true,pics:{}};
 try{var o0=JSON.parse(localStorage.getItem(KEY)||'null');if(o0){S.sound=o0.sound!==false;S.pics=o0.pics||{};}}catch(_){}
@@ -129,7 +131,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(_){}}
 var lang=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='zh'||q==='en')return q;var s=localStorage.getItem('bc_site_lang');if(s==='zh'||s==='en')return s;}catch(_){}return /^zh/i.test(navigator.language||'')?'zh':'en';})();
 function t(k,o){var s=T[lang][k];if(s==null)s=T.zh[k];if(s==null)return k;if(o)for(var x in o)s=s.split('{'+x+'}').join(o[x]);return s;}
 function syncLinks(){var p=$('portal');if(p)p.setAttribute('href',lang==='en'?'/':'/zh.html');var c=$('crumbGame');if(c)c.setAttribute('href',lang==='en'?'./':'zh.html');var h=$('howBtn');if(h)h.setAttribute('href',lang==='en'?'./':'zh.html');}
-function applyLang(){document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=t('docTitle');var els=document.querySelectorAll('[data-t]');for(var i=0;i<els.length;i++)els[i].textContent=t(els[i].getAttribute('data-t'));var lb=document.querySelectorAll('[data-lang]');for(i=0;i<lb.length;i++)lb[i].classList.toggle('on',lb[i].getAttribute('data-lang')===lang);syncLinks();if(cur==='sPics')renderPics();if(cur==='sGame'&&PIC)renderPic();}
+function applyLang(){document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=t('docTitle');var els=document.querySelectorAll('[data-t]');for(var i=0;i<els.length;i++)els[i].textContent=t(els[i].getAttribute('data-t'));var lb=document.querySelectorAll('[data-lang]');for(i=0;i<lb.length;i++)lb[i].classList.toggle('on',lb[i].getAttribute('data-lang')===lang);syncLinks();if(cur==='sPics')renderPics();if(cur==='sGame'&&PIC)renderPic();var pb=$('bPdf');if(pb)pb.textContent=t('pdfBtn');}
 var snd=$('snd');function syncSnd(){snd.textContent=S.sound?'🔊':'🔇';}
 snd.addEventListener('click',function(){S.sound=!S.sound;save();syncSnd();});
 var AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;}
@@ -251,7 +253,7 @@ function openPic(id){
  show('sGame');
  $('board').innerHTML=svg;
  $('hName').textContent=PIC.e+' '+PIC[lang];
- $('bUndo').textContent=t('undo');$('bClear').textContent=t('clear');$('bBack').textContent=t('back');
+ $('bUndo').textContent=t('undo');$('bClear').textContent=t('clear');$('bBack').textContent=t('back');$('bPdf').textContent=t('pdfBtn');
  buildPal();
 }
 var G=null;
@@ -284,9 +286,71 @@ document.addEventListener('click',function(e){var el=e.target.closest?e.target.c
  if(el.id==='bStart'){ac();renderPics();show('sPics');return;}
  var go=el.getAttribute('data-go');if(go==='home'){applyLang();show('sHome');return;}
 });
+
+/* ---------- PDF export (works whether or not the picture is finished) ---------- */
+function pageCanvas(){
+ return new Promise(function(res,rej){
+  try{
+   var svgEl=$('board').querySelector('svg');if(!svgEl)throw new Error('no svg');
+   var clone=svgEl.cloneNode(true);clone.setAttribute('xmlns','http://www.w3.org/2000/svg');clone.setAttribute('width','880');clone.setAttribute('height','880');
+   var xml=new XMLSerializer().serializeToString(clone);
+   var img=new Image();
+   img.onload=function(){
+    try{
+     var sc=document.createElement('canvas');sc.width=880;sc.height=880;var g=sc.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,880,880);g.drawImage(img,0,0,880,880);
+     var pw=1000,ph=1240,pc=document.createElement('canvas');pc.width=pw;pc.height=ph;var c=pc.getContext('2d');c.fillStyle='#ffffff';c.fillRect(0,0,pw,ph);
+     c.fillStyle='#4a3a5a';c.textAlign='left';c.font='900 44px "Microsoft YaHei","PingFang SC",sans-serif';
+     c.fillText(t('pdfTitle',{n:PIC?PIC[lang]:''}),60,84);
+     c.drawImage(sc,60,140,880,880);
+     c.fillStyle='#8a7a9a';c.font='700 26px "Microsoft YaHei","PingFang SC",sans-serif';
+     c.fillText(t('pdfFoot'),60,1080);
+     var d=new Date(),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+     c.textAlign='right';c.fillText(ds,940,1080);
+     res({data:pc.toDataURL('image/jpeg',0.92),w:pw,h:ph});
+    }catch(e){rej(e);}
+   };
+   img.onerror=function(){rej(new Error('svg load'));};
+   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+  }catch(e){rej(e);}
+ });
+}
+function b64ToBytes(b64){var bin=atob(b64);var u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
+function buildPdf(jpg,w,h){
+ var enc=new TextEncoder();var parts=[];var pos=0;
+ function S(txt){var b=enc.encode(txt);parts.push(b);pos+=b.length;}
+ function B(b){parts.push(b);pos+=b.length;}
+ S('%PDF-1.4\n');B(new Uint8Array([0x25,0xE2,0xE3,0xCF,0xD3,0x0A]));
+ var off=[0];
+ off[1]=pos;S('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+ off[2]=pos;S('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+ off[3]=pos;S('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
+ off[4]=pos;S('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');B(jpg);S('\nendstream\nendobj\n');
+ var iw=535,ih=Math.round((535*h/w)*100)/100,ix=30,iy=Math.round(((842-ih)/2)*100)/100;
+ var cs='q '+iw+' 0 0 '+ih+' '+ix+' '+iy+' cm /Im0 Do Q';
+ off[5]=pos;S('5 0 obj\n<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream\nendobj\n');
+ var xrefPos=pos;S('xref\n0 6\n0000000000 65535 f \n');
+ for(var i=1;i<=5;i++)S(String(off[i]).padStart(10,'0')+' 00000 n \n');
+ S('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xrefPos+'\n%%EOF\n');
+ return new Blob(parts,{type:'application/pdf'});
+}
+function makePdfBlob(){
+ return pageCanvas().then(function(pg){
+  var jpg=b64ToBytes(pg.data.split(',')[1]);
+  return buildPdf(jpg,pg.w,pg.h);
+ });
+}
+function downloadPDF(){
+ if(!G||!PIC)return;
+ makePdfBlob().then(function(blob){
+  var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download='coloring-'+PIC.id+'.pdf';document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(url);if(a.parentNode)a.parentNode.removeChild(a);},1500);
+  beep(880,0.08,'sine',0.07);toast(t('pdfDone'));
+ }).catch(function(){toast(t('pdfFail'));});
+}
+$('bPdf').addEventListener('click',function(){downloadPDF();});
 /* init */
 syncSnd();applyLang();show('sHome');
-window.__col={t:t,get G(){return G;},openPic:openPic};
+window.__col={t:t,get G(){return G;},openPic:openPic,makePdfBlob:makePdfBlob,downloadPDF:downloadPDF};
 })();
 </script>
 </body>

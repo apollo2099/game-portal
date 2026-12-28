@@ -88,7 +88,7 @@ canvas{display:block;touch-action:none}
 <section class="screen" id="sGame">
   <div class="hud" id="hud">
     <span class="chip" id="hTime">⏱️ 90</span>
-    <span class="chip" id="hGot">🥕 0</span>
+    <span class="chip" id="hGot">🧺 搬回 0</span>
     <span class="chip" id="hCarry">🧺 0/3</span>
     <button class="ibtn" id="bPause" aria-label="pause">⏸</button>
   </div>
@@ -115,7 +115,7 @@ var T={zh:{
  s1:'继续加油，再合作一次！',s2:'配合得真不错！',s3:'太棒了，最佳拍档！',
  bigDone:'两人一起搬回了大胡萝卜！+5',full:'背包满啦，先去篮子卸货！',near:'靠在一起就能一起搬大胡萝卜！',
  pauseTip:'休息一下，准备好了再继续！',home2:'🏠 首页',levels:'🗺️ 首页',
- howT:'怎么玩',how1:'🎯 目标：90 秒内，两个人一起把尽可能多的胡萝卜搬回 🧺 篮子。',how2:'👆 手机：一个人按左半屏拖动（粉色 P1），另一个人按右半屏拖动（蓝色 P2）；电脑：P1 用 WASD，P2 用方向键。',how3:'🥕 靠近小胡萝卜会自动捡起，每人最多拿 3 根；走到篮子里就会自动卸货。',how4:'🌟 中间的大胡萝卜要两个人一起站过去才能搬动，两人一起回到篮子 +5 根！',how5:'⭐ 搬回越多，星星越多：8 根 1 星、14 根 2 星、20 根 3 星。',close:'好的'
+ fullMsg:'{p} 装满啦，快去篮子卸货！',fullBadge:'满啦!',bigLift:'💪 两个人一起抬起来啦！一起走去篮子！',bigDrop:'大胡萝卜掉下来啦！两个人靠在一起再抬！',gotChip:'🧺 搬回 {n}',howT:'怎么玩',how1:'🎯 目标：90 秒内，两个人一起把尽可能多的胡萝卜搬回 🧺 篮子。',how2:'👆 手机：一个人按左半屏拖动（粉色 P1），另一个人按右半屏拖动（蓝色 P2）；电脑：P1 用 WASD，P2 用方向键。',how3:'🥕 靠近小胡萝卜会自动捡起，每人最多拿 3 根；走到篮子里就会自动卸货。',how4:'🌟 中间的大胡萝卜要两个人一起站过去才能搬动，两人一起回到篮子 +5 根！',how5:'⭐ 搬回越多，星星越多：8 根 1 星、14 根 2 星、20 根 3 星。',close:'好的'
 },en:{
  docTitle:'Bunny Carry · Twinkle Park | Free 2-player co-op game for kids',park:'Twinkle Park',title:'Bunny Carry',sub:'Two players work together to carry carrots home!',
  startBtn:'▶ Start carrying',howBtn:'📖 How to play',foot:'2-player co-op on one screen · Free · No ads · Works on phones and computers',more1:'🌻 Also try Garden Guard',
@@ -128,7 +128,7 @@ var T={zh:{
  s1:'Keep going — play together again!',s2:'Great teamwork!',s3:'Amazing! Best partners ever!',
  bigDone:'You carried the giant carrot together! +5',full:'Bag is full — unload at the basket first!',near:'Stand together to lift the giant carrot!',
  pauseTip:'Take a break and continue when ready!',home2:'🏠 Home',levels:'🗺️ Home',
- howT:'How to play',how1:'🎯 Goal: in 90 seconds, work together to carry as many carrots as you can back to the 🧺 basket.',how2:'👆 Phone: one player drags on the left half (pink P1), the other on the right half (blue P2). Computer: P1 uses WASD, P2 uses arrow keys.',how3:'🥕 Walk near a small carrot to pick it up (up to 3 each). Step into the basket to unload.',how4:'🌟 The giant carrot in the middle only moves when BOTH players stand next to it — carry it back together for +5!',how5:'⭐ More carrots = more stars: 8 = 1 star, 14 = 2 stars, 20 = 3 stars.',close:'OK'
+ fullMsg:'{p} bag full — head to the basket!',fullBadge:'FULL!',bigLift:'💪 You lifted it together! Walk to the basket together!',bigDrop:'The giant carrot fell! Stand next to it together again!',gotChip:'🧺 {n} carried',howT:'How to play',how1:'🎯 Goal: in 90 seconds, work together to carry as many carrots as you can back to the 🧺 basket.',how2:'👆 Phone: one player drags on the left half (pink P1), the other on the right half (blue P2). Computer: P1 uses WASD, P2 uses arrow keys.',how3:'🥕 Walk near a small carrot to pick it up (up to 3 each). Step into the basket to unload.',how4:'🌟 The giant carrot in the middle only moves when BOTH players stand next to it — carry it back together for +5!',how5:'⭐ More carrots = more stars: 8 = 1 star, 14 = 2 stars, 20 = 3 stars.',close:'OK'
 }};
 var KEY='bunnycarry_v1',S={best:0,sound:true};
 try{var o0=JSON.parse(localStorage.getItem(KEY)||'null');if(o0){S.best=o0.best||0;S.sound=o0.sound!==false;}}catch(_){}
@@ -138,7 +138,7 @@ function t(k,o){var s=T[lang][k];if(s==null)s=T.zh[k];if(s==null)return k;if(o)f
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function syncLinks(){var p=$('portal');if(p)p.setAttribute('href',lang==='en'?'/':'/zh.html');var c=$('crumbGame');if(c)c.setAttribute('href',lang==='en'?'./':'zh.html');var h=$('howBtn');if(h)h.setAttribute('href',lang==='en'?'./':'zh.html');}
 function applyLang(){document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=t('docTitle');var els=document.querySelectorAll('[data-t]');for(var i=0;i<els.length;i++)els[i].textContent=t(els[i].getAttribute('data-t'));var lb=document.querySelectorAll('[data-lang]');for(i=0;i<lb.length;i++)lb[i].classList.toggle('on',lb[i].getAttribute('data-lang')===lang);syncLinks();refreshHome();if(G){$('tipbar').textContent=t(G.tipKey);}
- var t0=$('hTime');if(t0)t0.textContent='⏱️ '+Math.max(0,Math.ceil(G?G.left:90));var hg=$('hGot');if(hg)hg.textContent='🥕 '+(G?G.got:0);}
+ var t0=$('hTime');if(t0)t0.textContent='⏱️ '+Math.max(0,Math.ceil(G?G.left:90));var hg=$('hGot');if(hg)hg.textContent=t('gotChip',{n:G?G.got:0});}
 function refreshHome(){$('bestInfo').textContent=S.best?t('best',{n:S.best}):t('bestNone');}
 var snd=$('snd');function syncSnd(){snd.textContent=S.sound?'🔊':'🔇';}
 snd.addEventListener('click',function(){S.sound=!S.sound;save();syncSnd();});
@@ -166,7 +166,7 @@ var cur='sHome';function show(id){var ss=['sHome','sGame'];for(var i=0;i<ss.leng
 var SPR={};['b_pup','b_mallow','b_golden','b_rainbow'].forEach(function(k){var im=new Image();im.onload=function(){SPR[k]=im;};im.src='assets/'+k+'.webp';});
 /* canvas */
 var cv=$('cv'),ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W=360,H=600;
-function fit(){if(cur!=='sGame')return;var w=Math.min(innerWidth-16,920),h=Math.max(260,innerHeight-54-46-34-12);W=Math.round(w);H=Math.round(h);cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);if(G){G.bx=W/2;G.by=Math.max(70,H*0.2);layoutCarrots();}buildBg();}
+function fit(){if(cur!=='sGame')return;var w=Math.min(innerWidth-16,920),avail=Math.max(260,innerHeight-54-46-34-12),h=(w>=620?Math.min(avail,Math.round(w*0.68)):avail);W=Math.round(w);H=Math.round(h);cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);if(G){G.bx=W/2;G.by=Math.max(70,H*0.2);layoutCarrots();}buildBg();}
 addEventListener('resize',fit);
 /* game */
 var G=null,joy={0:null,1:null},lastT=0;
@@ -174,7 +174,7 @@ var CAP=3,GAME_TIME=90,BIG_BONUS=5;
 function newGame(){
  hideOv();
  G={left:GAME_TIME,got:0,pause:false,over:false,overT:0,bigCarry:false,bigTimer:0,tipKey:'tipGoal',t0:performance.now(),
-    players:[
+    fx:[],players:[
      {x:W/2-46,y:H*0.62,face:1,carry:0,spr:'b_pup',ring:'#ff6fa5',tag:'p1',key:'KeyW',k:[],id:0},
      {x:W/2+46,y:H*0.62,face:-1,carry:0,spr:'b_mallow',ring:'#4f97e8',tag:'p2',key:'ArrowUp',k:[],id:1}
     ],
@@ -239,6 +239,7 @@ function drawCarrot(c,x,y,big,t){
  if(big){c.font='900 12px sans-serif';c.textAlign='center';c.fillStyle='#fff';c.strokeStyle='rgba(120,60,0,.85)';c.lineWidth=4;c.strokeText('🌟',0,-26*s);c.fillText('🌟',0,-26*s);}
  c.restore();
 }
+function rr2(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function drawBunny(c,p,tt){
  var bob=Math.sin(tt*8+(p.id?1.7:0))*(p.moving?2.4:0.6);
  c.save();c.translate(p.x,p.y+bob);
@@ -247,10 +248,11 @@ function drawBunny(c,p,tt){
  var im=SPR[p.spr];
  if(im&&im.complete!==false&&(im.naturalWidth||im.width)>0){c.drawImage(im,-32,-46,64,80);}
  else{c.fillStyle=p.ring;c.beginPath();c.arc(0,0,24,0,7);c.fill();c.fillStyle='#fff';c.font='900 22px sans-serif';c.textAlign='center';c.fillText('🐰',0,8);}
- // tag
- c.font='900 12px sans-serif';c.textAlign='center';c.fillStyle=p.ring;c.strokeStyle='#fff';c.lineWidth=4;c.strokeText(t(p.tag),0,-52);c.fillText(t(p.tag),0,-52);
- // carried carrots
- if(p.carry>0){c.font='900 12px sans-serif';c.fillStyle='#fff';c.strokeStyle='rgba(120,60,0,.8)';c.lineWidth=3;var tt='🥕×'+p.carry;c.strokeText(tt,0,-66);c.fillText(tt,0,-66);}
+ // name + carry pill
+ c.font='900 12px sans-serif';c.textAlign='center';
+ var full=p.carry>=CAP;var label=t(p.tag)+' 🥕 '+p.carry+'/'+CAP;var tw=(c.measureText?c.measureText(label).width:62)+18;
+ c.fillStyle=full?'#ff8a1f':p.ring;rr2(c,-tw/2,-80,tw,22,11);c.fill();c.fillStyle='#fff';c.fillText(label,0,-64);
+ if(full){c.font='900 11px sans-serif';c.strokeStyle='#fff';c.lineWidth=4;c.strokeText(t('fullBadge'),0,-86);c.fillStyle='#e86a00';c.fillText(t('fullBadge'),0,-86);}
  c.restore();
 }
 function drawJoystick(c,i){
@@ -274,6 +276,7 @@ function draw(now){
  }
  for(i=0;i<2;i++)drawBunny(c,G.players[i],now);
  drawJoystick(c,0);drawJoystick(c,1);
+ for(var fi=0;fi<G.fx.length;fi++){var f=G.fx[fi],k=f.t/f.life;c.globalAlpha=Math.max(0,1-k);c.font='900 17px sans-serif';c.textAlign='center';c.fillStyle=f.col;c.strokeStyle='rgba(90,45,10,.9)';c.lineWidth=4;var fy=f.y-Math.min(36,k*36);c.strokeText(f.txt,f.x,fy);c.fillText(f.txt,f.x,fy);c.globalAlpha=1;}
  // carried big carrot above midpoint
  if(G.bigCarry){var mx=(G.players[0].x+G.players[1].x)/2,my=(G.players[0].y+G.players[1].y)/2-40;drawCarrot(c,mx,my,true,now);}
 }
@@ -292,7 +295,7 @@ $('bStart').addEventListener('click',function(){ac();newGame();});
 /* simulation */
 function update(dt){
  if(!G||G.pause||G.over)return;
- G.left-=dt;if(G.left<=0){endGame();return;}
+ G.left-=dt;if(G.left<=0){endGame();return;}for(var fi=G.fx.length-1;fi>=0;fi--){G.fx[fi].t+=dt;if(G.fx[fi].t>=G.fx[fi].life)G.fx.splice(fi,1);}
  G.bigMsgT=Math.max(0,G.bigMsgT-dt);
  var P=G.players,speed=Math.min(230,Math.max(150,W*0.46));
  for(var i=0;i<2;i++){
@@ -302,24 +305,24 @@ function update(dt){
   var J=joy[i];if(J){var dx=J.x-J.sx,dy=J.y-J.sy,l=Math.hypot(dx,dy);if(l>10){mx+=dx/Math.max(l,42);my+=dy/Math.max(l,42);}}
   var ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml;}
   p.moving=(mx||my)?true:false;if(mx)p.face=mx>0?1:-1;
-  if(!G.bigCarry){p.x=Math.max(22,Math.min(W-22,p.x+mx*speed*dt));p.y=Math.max(112,Math.min(H-22,p.y+my*speed*dt));}
+  var sp2=speed*(G.bigCarry?0.86:1);p.x=Math.max(22,Math.min(W-22,p.x+mx*sp2*dt));p.y=Math.max(112,Math.min(H-22,p.y+my*sp2*dt));
   if(p.moving&&Math.random()<dt*10)beep(520+(i?80:0),0.03,'triangle',0.02);
  }
  // giant carrot logic
  if(G.big&&!G.bigCarry){
   var d0=dist(P[0],G.big),d1=dist(P[1],G.big);
-  if(d0<56&&d1<56){G.bigCarry=true;beep(660,0.12,'triangle',0.09);beep(880,0.12,'triangle',0.09,0.1);toast(t('bigHint'));}
+  if(d0<56&&d1<56){G.bigCarry=true;beep(660,0.12,'triangle',0.09);beep(880,0.12,'triangle',0.09,0.1);toast(t('bigLift'));}
   else if((d0<58||d1<58)&&G.bigMsgT<=0){G.bigMsgT=2.2;}
  }
  // (big carried by midpoint; clamp bunnies to follow midpoint)
  if(G.bigCarry){
   // bunnies walk freely; if they separate too far, drop carrot
-  if(dist(P[0],P[1])>150){G.bigCarry=false;G.big={x:(P[0].x+P[1].x)/2,y:(P[0].y+P[1].y)/2,ph:0};}
+  if(dist(P[0],P[1])>200){G.bigCarry=false;G.big={x:(P[0].x+P[1].x)/2,y:(P[0].y+P[1].y)/2,ph:0};toast(t('bigDrop'));}
   else{
    var mid={x:(P[0].x+P[1].x)/2,y:(P[0].y+P[1].y)/2};
    if(Math.hypot(mid.x-G.bx,mid.y-G.by)<62){
     // delivered giant
-    G.bigCarry=false;G.big=null;G.got+=BIG_BONUS;beep(880,0.1,'sine',0.1);beep(1175,0.16,'sine',0.1,0.09);toast(t('bigDone'));
+    G.bigCarry=false;G.big=null;G.got+=BIG_BONUS;G.fx.push({x:G.bx,y:G.by-46,txt:'+'+BIG_BONUS+' 🧺',col:'#ffe27a',t:0,life:1.2});beep(880,0.1,'sine',0.1);beep(1175,0.16,'sine',0.1,0.09);toast(t('bigDone'));
     G.bigTimer=8;
    }
   }
@@ -328,13 +331,13 @@ function update(dt){
  for(i=0;i<2;i++){
   var pl=P[i];
   for(var k=G.carrots.length-1;k>=0;k--){
-   if(pl.carry<CAP&&!G.bigCarry&&dist(pl,G.carrots[k])<28){pl.carry++;G.carrots.splice(k,1);beep(740,0.06,'triangle',0.06);}
+   if(pl.carry<CAP&&!G.bigCarry&&dist(pl,G.carrots[k])<28){pl.carry++;G.carrots.splice(k,1);G.fx.push({x:pl.x,y:pl.y-70,txt:'+1 🥕',col:'#ffe27a',t:0,life:.8});beep(740,0.06,'triangle',0.06);if(pl.carry>=CAP)toast(t('fullMsg',{p:i?'P2':'P1'}));}
   }
  }
  for(i=0;i<2;i++){
   var pp=P[i];
   if(Math.hypot(pp.x-G.bx,pp.y-G.by)<56){
-   if(pp.carry>0){G.got+=pp.carry;pp.carry=0;beep(784,0.08,'sine',0.09);beep(988,0.12,'sine',0.09,0.08);}
+   if(pp.carry>0){var dn=pp.carry;G.got+=dn;pp.carry=0;G.fx.push({x:G.bx,y:G.by-46,txt:'+'+dn+' 🧺',col:'#fff',t:0,life:1});beep(784,0.08,'sine',0.09);beep(988,0.12,'sine',0.09,0.08);}
    if(G.bigCarry&&Math.hypot((P[0].x+P[1].x)/2-G.bx,(P[0].y+P[1].y)/2-G.by)<62){/* handled above */}
   }
  }
@@ -342,8 +345,8 @@ function update(dt){
  while(G.carrots.length<12)spawnSmall();
  // hud
  var tm=Math.max(0,Math.ceil(G.left));var ht=$('hTime');if(ht.textContent!=='⏱️ '+tm){ht.textContent='⏱️ '+tm;ht.className='chip'+(tm<=10?' warn':'');}
- var hg=$('hGot');var gt='🥕 '+G.got;if(hg.textContent!==gt)hg.textContent=gt;
- var hc=$('hCarry');var ct='🧺 '+P[0].carry+'+'+P[1].carry+'/'+(CAP*2);if(hc.textContent!==ct)hc.textContent=ct;
+ var hg=$('hGot');var gt=t('gotChip',{n:G.got});if(hg.textContent!==gt)hg.textContent=gt;
+ var hc=$('hCarry');var ck=P[0].carry+'|'+P[1].carry;if(hc.getAttribute('data-k')!==ck){hc.setAttribute('data-k',ck);hc.innerHTML='<span style="color:#e0559a">P1 '+(P[0].carry>=CAP?'✅':'🥕')+P[0].carry+'/'+CAP+'</span> · <span style="color:#2a78b8">P2 '+(P[1].carry>=CAP?'✅':'🥕')+P[1].carry+'/'+CAP+'</span>';}
 }
 function endGame(){
  G.over=true;G.pause=false;joy[0]=null;joy[1]=null;

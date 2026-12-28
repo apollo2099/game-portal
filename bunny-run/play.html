@@ -131,7 +131,7 @@ $('howBtn').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey)return;
 var cur='sHome';function show(id){var ss=['sHome','sGame'];for(var i=0;i<ss.length;i++)$(ss[i]).classList.toggle('on',ss[i]===id);cur=id;if(id==='sGame')fit();}
 var SPR={};['b_pup','b_mallow','b_mint','b_spot'].forEach(function(k){var im=new Image();im.onload=function(){SPR[k]=im;};im.src='assets/'+k+'.webp';});
 var cv=$('cv'),ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W=360,H=540,groundY=0;
-function fit(){if(cur!=='sGame')return;var w=Math.min(innerWidth-16,760),h=Math.max(240,innerHeight-54-46-30-12);W=Math.round(w);H=Math.round(h);cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);groundY=Math.round(H*0.76);}
+function fit(){if(cur!=='sGame')return;var w=Math.min(innerWidth-16,860),avail=Math.max(240,innerHeight-54-46-30-12),h=(w>=620?Math.min(avail,Math.round(w*0.62)):avail);W=Math.round(w);H=Math.round(h);cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);groundY=Math.round(H*0.76);}
 addEventListener('resize',fit);
 var G=null,lastT=0;
 function newGame(){

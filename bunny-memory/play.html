@@ -21,6 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://games.toolkitpal.com/assets/bunny-memory.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"兔兔记忆翻牌 Bunny Memory","url":"https://games.toolkitpal.com/bunny-memory/play.html","image":"https://games.toolkitpal.com/assets/bunny-memory.jpg","description":"A free memory matching game for kids with 12 levels, a daily challenge and a bunny collection book.","genre":["Puzzle","Kids","Educational"],"gamePlatform":["Web browser","PC","Mobile"],"inLanguage":["zh-CN","en"],"isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":3,"suggestedMaxAge":10},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"WebSite","name":"Twinkle Park","url":"https://games.toolkitpal.com/"}}</script>
+<link rel="stylesheet" href="../assets/friends/welcome.css">
 <style>
 :root{--pk:#ff8fb8;--pk2:#ff6fa5;--pk3:#e0559a;--ink:#5a3550;--ink2:#8a6a7a;--card:#fffdf9;--cw:90px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -72,6 +73,7 @@ h1.logo{font-size:clamp(34px,8vw,58px);font-weight:900;text-align:center;margin-
 .face{position:absolute;inset:0;border-radius:calc(var(--cw)*.17);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 0 rgba(209,140,180,.55),0 8px 14px rgba(80,45,100,.12)}
 .back{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.6),rgba(255,255,255,0) 40%),repeating-linear-gradient(45deg,#ffb0cf 0 calc(var(--cw)*.1),#ff9fc4 calc(var(--cw)*.1) calc(var(--cw)*.2));border:3px solid #fff;font-size:calc(var(--cw)*.38)}
 .front{background:#fff;transform:rotateY(180deg);border:3px solid #fff}
+.face.back img{width:75%;transform:rotate(-12deg);pointer-events:none;filter:drop-shadow(0 3px 2px #ab496444)}
 .front img{max-width:84%;max-height:84%;pointer-events:none}
 .card.done .front{background:#effcf5;border-color:#8ee8bf}
 .card.done .inner{animation:pop .45s ease-out .2s}
@@ -119,7 +121,7 @@ h1.logo{font-size:clamp(34px,8vw,58px);font-weight:900;text-align:center;margin-
 <section class="screen on" id="sHome">
   <h1 class="logo" data-t="title">兔兔记忆翻牌</h1>
   <p class="sub" data-t="sub">翻开两张一样的兔兔牌，就能把它们消掉！</p>
-  <div class="demo" aria-hidden="true"><div class="b">🥕</div><div class="f"><img src="assets/b_spot.webp" alt=""></div><div class="f"><img src="assets/b_spot.webp" alt=""></div><div class="b">🥕</div></div>
+  <img class="welcome-friend" src="../assets/friends/park/bunny-memory.webp" alt="">
   <button class="big" data-go="levels"><span data-t="adv">🗺️ 冒险模式</span><small id="advInfo"></small></button>
   <button class="big g" data-go="daily"><span data-t="daily">📅 每日挑战</span><small id="dailyInfo"></small></button>
   <button class="big v" data-go="book"><span data-t="bookBtn">📖 兔兔图鉴</span><small id="bookInfo"></small></button>
@@ -277,7 +279,7 @@ function fit(){
  var b=$('board');b.style.gridTemplateColumns='repeat('+c+',var(--cw))';document.documentElement.style.setProperty('--cw',cw+'px');
 }
 function buildBoard(){
- $('board').innerHTML=G.deck.map(function(d,i){return '<button class="card'+(d.k==='gold'?' gold':'')+'" data-i="'+i+'" aria-label="card"><div class="inner"><div class="face back">🥕</div><div class="face front"><img src="assets/b_'+d.k+'.webp" alt="" draggable="false"></div></div></button>';}).join('');
+ $('board').innerHTML=G.deck.map(function(d,i){return '<button class="card'+(d.k==='gold'?' gold':'')+'" data-i="'+i+'" aria-label="card"><div class="inner"><div class="face back"><img src="../assets/friends/park/bunny-memory.webp" draggable="false" alt=""></div><div class="face front"><img src="assets/b_'+d.k+'.webp" alt="" draggable="false"></div></div></button>';}).join('');
  fit();
 }
 function cardEl(i){return document.querySelector('.card[data-i="'+i+'"]');}

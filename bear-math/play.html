@@ -13,6 +13,7 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="➕ 小熊口算 Bear Math · 闪闪乐园"><meta property="og:description" content="10/20/100 以内加减法和乘法口诀，答对小熊会开心！免费、无广告。A free math game for kids."><meta property="og:url" content="https://games.toolkitpal.com/bear-math/play.html"><meta property="og:image" content="https://games.toolkitpal.com/assets/bear-math.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://games.toolkitpal.com/assets/bear-math.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"小熊口算 Bear Math","url":"https://games.toolkitpal.com/bear-math/play.html","image":"https://games.toolkitpal.com/assets/bear-math.jpg","description":"A free math game for kids: addition and subtraction within 10, 20 and 100 plus multiplication tables, across 12 levels with a cute bear mascot.","genre":["Educational","Math","Kids"],"gamePlatform":["Web browser","PC","Mobile"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":["zh-CN","en"],"isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":4,"suggestedMaxAge":9},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"闪闪乐园 Twinkle Park","url":"https://games.toolkitpal.com/"}}</script>
+<link rel="stylesheet" href="../assets/friends/welcome.css">
 <style>
 html,body{margin:0;height:100%}
 body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe UI",sans-serif;color:#5a4520;background:linear-gradient(#fff4d6,#fffdf2);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -31,9 +32,6 @@ body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe
 #sHome{padding:0 16px 20px;text-align:center}
 .logo{font-size:clamp(30px,7vw,52px);font-weight:900;color:#e09a1a;margin:18px 0 4px;letter-spacing:1px;text-shadow:0 3px 0 #fff}
 .sub{color:#a08a5a;font-weight:700;font-size:15px;margin:0 0 12px}
-.demo{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 18px}
-.demo img{width:84px;height:104px;object-fit:contain;filter:drop-shadow(0 4px 3px rgba(150,100,20,.2))}
-.demo .e{font-size:34px;font-weight:900;color:#e09a1a}
 .big{border:none;border-radius:999px;min-width:250px;max-width:92vw;padding:13px 24px;font-size:21px;font-weight:900;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0;background:linear-gradient(#ffd76b,#ffb02e);box-shadow:0 6px 0 #d98a10}
 .big small{font-size:12.5px;opacity:.95;font-weight:800}
 .big:active{transform:translateY(4px);box-shadow:0 2px 0 #d98a10}
@@ -50,7 +48,7 @@ body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe
 .hud{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:2px 0 8px;flex-wrap:nowrap}
 .chip{background:#fff;border-radius:999px;padding:6px 11px;font-weight:900;font-variant-numeric:tabular-nums;box-shadow:0 2px 6px rgba(170,120,20,.15);white-space:nowrap;font-size:15px;color:#5a4520}
 .stage{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 6px;min-height:90px}
-.stage img{width:82px;height:100px;object-fit:contain;transition:transform .18s}
+.stage img{width:100px;height:100px;object-fit:contain;transition:transform .18s}
 .stage img.happy{transform:translateY(-8px) scale(1.08) rotate(-4deg)}
 .stage img.sad{transform:rotate(6deg) translateX(4px)}
 .qcard{background:#fff;border-radius:24px;box-shadow:0 6px 0 rgba(170,120,20,.18);padding:18px 20px;width:min(100%,420px);text-align:center;box-sizing:border-box}
@@ -100,7 +98,7 @@ window.__fixLink=fix;})();
 <section class="screen on" id="sHome">
   <h1 class="logo" data-t="title">小熊口算</h1>
   <p class="sub" data-t="sub">算一算，答对了小熊会开心地跳起来！</p>
-  <div class="demo" aria-hidden="true"><img src="../assets/animals/bear.png" alt=""><span class="e">3 + 5 = ?</span><span class="e">🥕</span></div>
+  <img class="welcome-friend" src="../assets/friends/bear.webp" alt="">
   <button class="big" id="bStart"><span data-t="startBtn">▶ 开始口算</span><small id="homeInfo"></small></button>
   <a class="big v" id="howBtn" href="./" data-t="howBtn" style="text-decoration:none">📖 玩法介绍</a>
   <p class="foot"><span data-t="foot">练口算 · 免费 · 无广告 · 进度保存在你的浏览器里</span><br><a href="/bunny-memory/zh.html" data-t="more1">🃏 也来玩玩「兔兔记忆翻牌」</a></p>
@@ -117,7 +115,7 @@ window.__fixLink=fix;})();
     <span class="chip" id="hProg"></span>
     <button class="ibtn" id="quit" aria-label="menu">✕</button>
   </div>
-  <div class="stage"><img id="mascot" src="../assets/animals/bear.png" alt=""></div>
+  <div class="stage"><img id="mascot" src="../assets/friends/bear.webp" alt=""></div>
   <div class="qcard"><div class="q" id="qText"></div></div>
   <div class="opts" id="opts"></div>
   <div class="tipbar" id="tipbar"></div>
@@ -207,7 +205,7 @@ function startLevel(li){
  hideOv();
  var qs=[];for(var i=0;i<8;i++)qs.push(mkQ(li));
  G={li:li,i:0,qs:qs,first:0,locked:false};
- show('sGame');$('mascot').className='';$('mascot').src='../assets/animals/'+['bear','panda','koala'][li%3]+'.png';
+ show('sGame');$('mascot').className='';$('mascot').src='../assets/friends/'+['bear','players/panda','players/koala'][li%3]+'.webp';
  showQ();
 }
 function showQ(){

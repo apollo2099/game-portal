@@ -22,6 +22,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta name="theme-color" content="#ffc9a0">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"兔兔合合乐 Bunny Merge","url":"https://games.toolkitpal.com/bunny-merge/play.html","image":"https://games.toolkitpal.com/assets/bunny-merge.jpg","description":"A free kids' 2048 merge game: slide matching tiles together to grow a carrot seed into bunnies, all the way up to the Crown Bunny. 11 characters to collect, undo, beginner hints and 3 board sizes.","genre":["Puzzle","Merge","Kids","Educational"],"gamePlatform":["Web browser","PC","Mobile"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":["zh-CN","en"],"isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":5,"suggestedMaxAge":12},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"闪闪乐园 Twinkle Park","url":"https://games.toolkitpal.com/"}}</script>
+<link rel="stylesheet" href="../assets/friends/welcome.css">
 <style>
 :root{--pk:#ff8fb8;--pk2:#ff6fa5;--pk3:#e0559a;--or:#ffb04a;--or2:#e98a1c;--cr:#fff6e3;--ink:#5a3a46;--ink2:#8a6a76}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -114,6 +115,7 @@ h1.logo{font-size:clamp(34px,8.5vw,60px);font-weight:900;text-align:center;margi
 <section class="scr on" id="sHome">
   <h1 class="logo" data-t="title">兔兔合合乐</h1>
   <p class="sub" data-t="sub">滑一滑，把两个一样的推到一起，变成新朋友！从胡萝卜种子一直合成到兔兔王冠～</p>
+  <img class="welcome-friend" src="../assets/friends/park/bunny-merge.webp" alt="">
   <div class="demo" id="demo" aria-hidden="true"></div>
   <div class="modes" id="modes"></div>
   <div class="dexcap" id="dexCap"></div>
@@ -216,7 +218,22 @@ function face(g,x,y,s,dark){g.fillStyle=dark||'#4a2a20';circ(g,x-s*.09,y,s*.032)
  g.fillStyle='rgba(255,120,150,.55)';ell(g,x-s*.15,y+s*.05,s*.04,s*.025);g.fill();ell(g,x+s*.15,y+s*.05,s*.04,s*.025);g.fill();
  g.strokeStyle=dark||'#4a2a20';g.lineWidth=Math.max(1,s*.02);g.lineCap='round';g.beginPath();g.arc(x,y+s*.035,s*.04,.3,2.84);g.stroke();}
 function leaf(g,x,y,w,h,rot,col){g.save();g.translate(x,y);g.rotate(rot);g.fillStyle=col||'#6cc04a';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(w*.5,-h,w,0);g.quadraticCurveTo(w*.5,h,0,0);g.fill();g.strokeStyle='rgba(40,110,30,.5)';g.lineWidth=Math.max(1,h*.15);g.beginPath();g.moveTo(w*.08,0);g.lineTo(w*.85,0);g.stroke();g.restore();}
+var starterArt=['seed','sprout','carrot'].map(function(key){
+ var image=new Image();
+ image.src='../assets/friends/'+(key==='carrot'?'':'items/')+key+'.webp';
+ return image;
+});
 function drawChar(g,lv,cx,cy,s){var L=LVS[lv-1];
+ var starter=starterArt[lv-1];
+ if(starter&&starter.naturalWidth){
+  g.save();g.translate(cx,cy);
+  if(lv===3){
+   g.rotate(-.78);
+   g.drawImage(starter,-s*.46,-s*.25,s*.92,s*.5);
+  }else g.drawImage(starter,-s*.41,-s*.41,s*.82,s*.82);
+  g.restore();
+  return;
+ }
  if(lv===1){g.fillStyle='rgba(120,70,30,.15)';ell(g,cx,cy+s*.34,s*.22,s*.05);g.fill();
   g.fillStyle=lg(g,cx-s*.2,cy-s*.3,cx+s*.2,cy+s*.3,'#e4ad6e','#a8682f');g.beginPath();g.moveTo(cx,cy-s*.34);g.bezierCurveTo(cx+s*.3,cy-s*.12,cx+s*.3,cy+s*.32,cx,cy+s*.32);g.bezierCurveTo(cx-s*.3,cy+s*.32,cx-s*.3,cy-s*.12,cx,cy-s*.34);g.fill();
   g.strokeStyle='rgba(110,60,20,.35)';g.lineWidth=Math.max(1,s*.02);g.beginPath();g.moveTo(cx,cy-s*.3);g.quadraticCurveTo(cx+s*.05,cy-s*.15,cx,cy-s*.08);g.stroke();
@@ -236,7 +253,7 @@ function drawChar(g,lv,cx,cy,s){var L=LVS[lv-1];
  var im=IMG[L.img];if(im&&(im._ok||im.complete&&im.naturalWidth)){var iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,k=Math.min(s*.9/iw,s*.92/ih),w=iw*k,h=ih*k;g.drawImage(im,cx-w/2,cy-h/2+s*.02,w,h);}
  else{g.fillStyle='rgba(255,255,255,.7)';circ(g,cx,cy,s*.3);g.fill();g.fillStyle='#e0809f';g.font='900 '+Math.round(s*.3)+'px '+NFONT;g.textAlign='center';g.textBaseline='middle';g.fillText('🐰',cx,cy);}}
 var URLC={};
-function iconURL(lv){var L=LVS[lv-1];if(L.img)return 'assets/'+L.img+'.webp';if(URLC[lv])return URLC[lv];try{var c=document.createElement('canvas');c.width=c.height=120;drawChar(c.getContext('2d'),lv,60,60,120);URLC[lv]=c.toDataURL('image/png');}catch(_){URLC[lv]='';}return URLC[lv];}
+function iconURL(lv){if(starterArt[lv-1])return starterArt[lv-1].src;var L=LVS[lv-1];if(L.img)return 'assets/'+L.img+'.webp';if(URLC[lv])return URLC[lv];try{var c=document.createElement('canvas');c.width=c.height=120;drawChar(c.getContext('2d'),lv,60,60,120);URLC[lv]=c.toDataURL('image/png');}catch(_){URLC[lv]='';}return URLC[lv];}
 function tileBg(lv){var L=LVS[lv-1];if(lv===9)return 'linear-gradient(135deg,#ffd3e0,#ffe9b8,#d4f5d0,#d3e6ff,#e8d8ff)';if(lv===11)return 'linear-gradient(135deg,#fff0a8,#ffcf4a)';return L.c;}
 function iconHtml(lv,locked){return '<img src="'+iconURL(lv)+'" alt="'+(locked?'':nm(lv))+'"'+(locked?' class="no"':'')+'>';}
 

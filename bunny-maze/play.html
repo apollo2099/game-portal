@@ -21,6 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://games.toolkitpal.com/assets/bunny-maze.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"兔兔回家迷宫 Bunny Maze","url":"https://games.toolkitpal.com/bunny-maze/play.html","image":"https://games.toolkitpal.com/assets/bunny-maze.jpg","description":"A free maze game for kids: guide lost bunnies home through hedge mazes, collect carrots, find keys and explore foggy night levels.","genre":["Puzzle","Kids","Educational"],"gamePlatform":["Web browser","PC","Mobile"],"inLanguage":["zh-CN","en"],"isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":4,"suggestedMaxAge":10},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"WebSite","name":"Twinkle Park","url":"https://games.toolkitpal.com/"}}</script>
+<link rel="stylesheet" href="../assets/friends/welcome.css">
 <style>
 :root{--pk:#ff8fb8;--pk3:#e0559a;--gr:#5fbf5a;--ink:#4a3a40;--ink2:#7a6a70}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -103,7 +104,7 @@ h1.logo{font-size:clamp(34px,8vw,58px);font-weight:900;text-align:center;margin-
 <section class="screen on" id="sHome">
   <h1 class="logo" data-t="title">兔兔回家迷宫</h1>
   <p class="sub" data-t="sub">小兔子迷路啦！带它穿过树篱迷宫，回到温暖的家～</p>
-  <div class="demo" aria-hidden="true"><img src="assets/b_spot.webp" alt="">🥕🌿🌿🏠</div>
+  <img class="welcome-friend" src="../assets/friends/park/bunny-maze.webp" alt="">
   <button class="big" data-go="levels"><span data-t="adv">🗺️ 冒险模式</span><small id="advInfo"></small></button>
   <button class="big o" data-go="daily"><span data-t="daily">📅 每日迷宫</span><small id="dailyInfo"></small></button>
   <div class="stotal" style="margin-top:12px" id="homeTitle"></div>
@@ -336,7 +337,21 @@ function finish(){
 }
 /* ---------- drawing ---------- */
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
-function emo(e,cx,cy,sz){ctx.font=sz+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(e,cx,cy);}
+var carrotArt=new Image();
+carrotArt.src='../assets/friends/carrot.webp';
+var landmarks={};
+for(const [symbol,name] of [['🏠','house'],['🔑','key']]){
+ var landmark=new Image();
+ landmark.src='assets/'+name+'.webp';
+ landmarks[symbol]=landmark;
+}
+function emo(e,cx,cy,sz){
+ var image=landmarks[e];
+ if(image&&image.naturalWidth){
+  ctx.drawImage(image,cx-sz/2,cy-sz/2,sz,sz);
+  return;
+ }
+ ctx.font=sz+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(e,cx,cy);}
 function draw(){
  if(!G||cur!=='sGame')return;var Z=G.Z,w=Z.w,h=Z.h,cs=CS,now=performance.now()/1000;
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,w*cs,h*cs);
@@ -347,7 +362,12 @@ function draw(){
  var hp=cellXY(Z.home),pulse=1+.06*Math.sin(now*4);
  ctx.fillStyle='rgba(255,220,120,.55)';ctx.beginPath();ctx.arc((hp.x+.5)*cs,(hp.y+.5)*cs,cs*.62*pulse,0,7);ctx.fill();
  emo('🏠',(hp.x+.5)*cs,(hp.y+.55)*cs,cs*.78);
- G.carrots.forEach(function(c){var p=cellXY(c);emo('🥕',(p.x+.5)*cs,(p.y+.5)*cs+Math.sin(now*3+c)*cs*.05,cs*.62);});
+ G.carrots.forEach(function(c){
+  var p=cellXY(c),x=(p.x+.5)*cs,y=(p.y+.5)*cs+Math.sin(now*3+c)*cs*.05;
+  if(!carrotArt.naturalWidth){emo('🥕',x,y,cs*.62);return;}
+  ctx.save();ctx.translate(x,y);ctx.rotate(-.78);
+  ctx.drawImage(carrotArt,-cs*.39,-cs*.21,cs*.78,cs*.42);ctx.restore();
+ });
  if(Z.key>=0&&!G.hasKey){var kp=cellXY(Z.key);ctx.fillStyle='rgba(255,240,150,.6)';ctx.beginPath();ctx.arc((kp.x+.5)*cs,(kp.y+.5)*cs,cs*.42,0,7);ctx.fill();emo('🔑',(kp.x+.5)*cs,(kp.y+.5)*cs,cs*.6);}
  if(Z.gate>=0&&!G.gateOpen){var gp=cellXY(Z.gate),gx=gp.x*cs,gy=gp.y*cs;ctx.fillStyle='#b5824f';for(var i=0;i<3;i++){rr(gx+cs*(.14+i*.27),gy+cs*.12,cs*.16,cs*.76,cs*.05);ctx.fill();}
   ctx.fillStyle='#d9a26b';rr(gx+cs*.08,gy+cs*.3,cs*.84,cs*.14,cs*.05);ctx.fill();rr(gx+cs*.08,gy+cs*.58,cs*.84,cs*.14,cs*.05);ctx.fill();emo('🔒',gx+cs*.5,gy+cs*.5,cs*.36);}

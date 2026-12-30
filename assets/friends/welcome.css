@@ -1,0 +1,19 @@
+.welcome-friend {
+  display: block;
+  flex: none;
+  width: min(68vw, 260px);
+  height: clamp(96px, 24vh, 212px);
+  object-fit: contain;
+  margin: 6px auto 20px;
+  filter: drop-shadow(0 8px 5px rgba(92, 46, 38, .16));
+  transform-origin: 50% 90%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-friend { animation: greet 3.6s ease-in-out infinite; }
+  @keyframes greet {
+    0%, 50%, 100% { transform: rotate(-2deg); }
+    25% { transform: translateY(-6px) rotate(3deg); }
+    75% { transform: translateY(-3px) rotate(1deg); }
+  }
+}

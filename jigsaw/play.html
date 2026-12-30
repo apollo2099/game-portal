@@ -13,6 +13,7 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="🖼️ 儿童拼图 Jigsaw Puzzle · 闪闪乐园"><meta property="og:description" content="把打乱的图片拼回原样！8 张可爱图片，4 种难度，免费、无广告。A free picture puzzle game for kids."><meta property="og:url" content="https://games.toolkitpal.com/jigsaw/play.html"><meta property="og:image" content="https://games.toolkitpal.com/assets/jigsaw.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://games.toolkitpal.com/assets/jigsaw.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"儿童拼图 Jigsaw Puzzle","url":"https://games.toolkitpal.com/jigsaw/play.html","image":"https://games.toolkitpal.com/assets/jigsaw.jpg","description":"A free online picture puzzle game for kids: swap tiles to rebuild 8 cute pictures across 2x2 to 5x5 difficulty levels.","genre":["Puzzle","Jigsaw","Kids"],"gamePlatform":["Web browser","PC","Mobile"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":["zh-CN","en"],"isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":4,"suggestedMaxAge":10},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"闪闪乐园 Twinkle Park","url":"https://games.toolkitpal.com/"}}</script>
+<link rel="stylesheet" href="../assets/friends/welcome.css">
 <style>
 html,body{margin:0;height:100%}
 body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe UI",sans-serif;color:#43385f;background:linear-gradient(#ece4ff,#f7f4ff);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -31,7 +32,6 @@ body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe
 #sHome{padding:0 16px 20px;text-align:center}
 .logo{font-size:clamp(30px,7vw,52px);font-weight:900;color:#7c5ce0;margin:18px 0 4px;letter-spacing:1px;text-shadow:0 3px 0 #fff}
 .sub{color:#8f84b5;font-weight:700;font-size:15px;margin:0 0 12px}
-.demo{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 18px;font-size:40px}
 .big{border:none;border-radius:999px;min-width:250px;max-width:92vw;padding:13px 24px;font-size:21px;font-weight:900;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0;background:linear-gradient(#b9a2ff,#8a6ce8);box-shadow:0 6px 0 #6a4ed0}
 .big small{font-size:12.5px;opacity:.95;font-weight:800}
 .big:active{transform:translateY(4px);box-shadow:0 2px 0 #6a4ed0}
@@ -42,9 +42,10 @@ body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe
 .diffs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 10px;padding:0 8px}
 .dbtn{border:none;border-radius:999px;padding:8px 14px;font-weight:900;font-size:14px;background:#fff;color:#6a52b8;box-shadow:0 3px 0 rgba(90,70,160,.2);cursor:pointer;min-height:40px;font-family:inherit}
 .dbtn.on{background:linear-gradient(#b9a2ff,#8a6ce8);color:#fff}
-.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:520px;padding:0 14px 16px;box-sizing:border-box}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:760px;padding:0 14px 16px;box-sizing:border-box}
+@media (min-width:640px){.pics{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .pic{border:none;border-radius:18px;background:#fff;padding:8px 8px 8px;cursor:pointer;box-shadow:0 4px 0 rgba(90,70,160,.2);display:flex;flex-direction:column;align-items:center;gap:4px;font-family:inherit}
-.pic img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}
+.pic img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:12px;display:block}
 .pic b{font-size:13.5px;color:#5a48a0}
 .pic:active{transform:translateY(3px);box-shadow:none}
 #sGame{padding:0 8px 6px;width:100%}
@@ -95,7 +96,7 @@ window.__fixLink=fix;})();
 <section class="screen on" id="sHome">
   <h1 class="logo" data-t="title">儿童拼图</h1>
   <p class="sub" data-t="sub">把打乱的图片拼回原来的样子！</p>
-  <div class="demo" aria-hidden="true"><span>🧩</span><span>🖼️</span><span>✨</span></div>
+  <img class="welcome-friend" src="../assets/friends/puzzle.webp" alt="">
   <button class="big" id="bStart"><span data-t="startBtn">▶ 开始拼图</span><small id="homeInfo"></small></button>
   <a class="big v" id="howBtn" href="./" data-t="howBtn" style="text-decoration:none">📖 玩法介绍</a>
   <p class="foot"><span data-t="foot">锻炼观察力和空间感 · 免费 · 无广告 · 手机电脑都能玩</span><br><a href="/fruit-pop/zh.html" data-t="more1">🍉 也来玩玩「水果消消乐」</a></p>
@@ -173,7 +174,7 @@ var PICS=[
 ];
 var diff=1;
 function renderDiffs(){var h='';for(var d=0;d<4;d++)h+='<button class="dbtn'+(d===diff?' on':'')+'" data-diff="'+d+'">'+t('d'+d)+'</button>';$('diffs').innerHTML=h;}
-function renderPics(){renderDiffs();var h='';PICS.forEach(function(p){h+='<button class="pic" data-pic="'+p.id+'"><img src="'+p.img+'" alt="'+p[lang]+'" loading="lazy"><b>'+p.e+' '+p[lang]+'</b></button>';});$('pics').innerHTML=h;}
+function renderPics(){renderDiffs();var h='';PICS.forEach(function(p){h+='<button class="pic" data-pic="'+p.id+'"><img src="'+p.img+'" alt="'+p[lang]+'" loading="lazy"><b>'+p[lang]+'</b></button>';});$('pics').innerHTML=h;}
 document.addEventListener('click',function(e){var el=e.target.closest?e.target.closest('button, a'):null;if(!el)return;
  if(el.hasAttribute('data-lang')){lang=el.getAttribute('data-lang');try{localStorage.setItem('bc_site_lang',lang);var u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);}catch(_){}applyLang();return;}
  if(el.hasAttribute('data-diff')){diff=+el.getAttribute('data-diff');renderDiffs();return;}

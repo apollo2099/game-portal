@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#bfe89a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"花园保卫战 Garden Guard","url":"https://games.toolkitpal.com/garden-guard/play.html","image":"https://games.toolkitpal.com/assets/garden-guard.jpg","genre":["Tower defense","Strategy","Kids"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":["zh-CN","en"],"isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":5,"suggestedMaxAge":12},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"闪闪乐园 Twinkle Park","url":"https://games.toolkitpal.com/"}}</script>
+<link rel="stylesheet" href="../assets/friends/welcome.css">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
@@ -37,7 +38,8 @@ button{font-family:inherit}
 .ibtn:active{transform:translateY(2px);box-shadow:none}
 .scr{display:none;height:calc(100% - 52px);overflow:auto}
 .scr.on{display:flex;flex-direction:column;align-items:center}
-#sHome{justify-content:center;gap:14px;padding:10px;text-align:center}
+#sHome .welcome-friend{height:clamp(100px,18vh,174px);margin:0 auto}
+#sHome{justify-content:safe center;gap:10px;padding:10px;text-align:center}
 h1.logo{font-size:clamp(40px,8vw,72px);margin:0;line-height:1.15;background:linear-gradient(90deg,#4fb34a,#f5a623,#ff6f9f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{margin:0;font-weight:800;color:#6a7a56;padding:0 10px}
 .hero{font-size:clamp(28px,6vw,42px);letter-spacing:2px}
@@ -115,6 +117,7 @@ canvas{display:block;touch-action:none}
 <section id="sHome" class="scr on">
   <h1 class="logo" data-t="title">花园保卫战</h1>
   <p class="sub" data-t="sub">虫虫要来偷吃草莓啦！建好防御塔，把它们赶跑～</p>
+  <img class="welcome-friend" src="../assets/friends/park/garden-guard.webp" alt="">
   <div class="hero" id="hero">🐛🐞🐌 ➜ 💧🫧🌻⭐ ➜ 🍓</div>
   <button class="big g" data-go="levels"><span data-t="play">🌱 开始保卫</span><small id="starInfo"></small></button>
   <button class="big c" id="bCoop" data-go="coop"><span data-t="coopBtn">👫 双人合作</span><small data-t="coopInfo">P1 建塔 · P2 下雨 &amp; 叫下一波 · 共用草莓和金币</small></button>
@@ -547,7 +550,23 @@ function towerModel(g,ty,lv,px,py,s,ang,pulse,now){var k=1+lv*.06,c=LVC[lv],rec=
   var sy=py-s*.55+Math.sin(now/500)*s*.035,sr=s*(.17+lv*.025)*(1+pulse*.2);
   g.fillStyle='rgba(255,230,120,'+(.3+lv*.1)+')';circ(g,px,sy,sr*1.55);g.fill();
   g.fillStyle=lg(g,px,sy-sr,px,sy+sr,'#fff6b0','#ffb400');star5(g,px,sy,sr,sr*.5,now/900);g.fill();g.strokeStyle='#fff';g.lineWidth=Math.max(1,s*.025);g.stroke();}}
-function bugModel(g,ty,u,now,ph,face){g.save();g.scale(face,1);g.lineCap='round';g.lineJoin='round';var i,x,y,r;
+var bugs={};
+Object.keys(EN).forEach(function(type){
+ var image=new Image();
+ image.src='bugs/'+type+'.webp';
+ bugs[type]=image;
+});
+function bugModel(g,ty,u,now,ph,face){
+ var image=bugs[ty];
+ if(image&&image.naturalWidth){
+  g.save();
+  g.scale(face,1);
+  g.rotate(.08*Math.sin(ph));
+  g.drawImage(image,-u*1.15,-u*1.18,u*2.3,u*2.3);
+  g.restore();
+  return;
+ }
+ g.save();g.scale(face,1);g.lineCap='round';g.lineJoin='round';var i,x,y,r;
  if(ty==='cat'){for(i=0;i<4;i++){x=-u*.85+i*u*.36;y=u*.12-Math.abs(Math.sin(ph-i*.8))*u*.15;r=u*(.26+i*.015);
    g.fillStyle='#4f9a35';circ(g,x,y+r*.92,r*.2);g.fill();g.fillStyle=i%2?'#7fd04f':'#9be36b';circ(g,x,y,r);g.fill();g.strokeStyle='#3f8a2a';g.lineWidth=u*.05;g.stroke();g.fillStyle='rgba(255,255,255,.35)';circ(g,x-r*.3,y-r*.38,r*.3);g.fill();}
   var hx=u*.55,hy=-u*.05-Math.abs(Math.sin(ph+.8))*u*.07;g.strokeStyle='#4f9a35';g.lineWidth=u*.07;line(g,hx-u*.08,hy-u*.3,hx-u*.18,hy-u*.66);line(g,hx+u*.12,hy-u*.3,hx+u*.22,hy-u*.62);
@@ -592,7 +611,7 @@ function bugModel(g,ty,u,now,ph,face){g.save();g.scale(face,1);g.lineCap='round'
   g.fillStyle='#ff5a8a';circ(g,bx,cy4-u*.08,u*.05);g.fill();}
  g.restore();}
 var IC={};
-function icon(kind,k){var key=kind+k;if(IC[key]!=null)return IC[key];var s='';try{var c=document.createElement('canvas');c.width=c.height=96;var g=c.getContext('2d');
+function icon(kind,k){if(kind==='e')return 'bugs/'+k+'.webp';var key=kind+k;if(IC[key]!=null)return IC[key];var s='';try{var c=document.createElement('canvas');c.width=c.height=96;var g=c.getContext('2d');
  if(kind==='t')towerModel(g,k,0,48,60,64,-.7,0,0);else{g.translate(48,54);bugModel(g,k,k==='boss'?30:34,0,.6,1);}s=c.toDataURL('image/png');}catch(_){s='';}IC[key]=s;return s;}
 function ico(kind,k,cls){var s=icon(kind,k);return s?'<img'+(cls?' class="'+cls+'"':'')+' src="'+s+'" alt="">':(kind==='t'?TW[k].e:EN[k].e);}
 var HO={water:-.16,bubble:-.34,sun:-.2};

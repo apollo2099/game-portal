@@ -13,6 +13,7 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="🎨 儿童涂色 Coloring · 闪闪乐园"><meta property="og:description" content="点一点就能填色！6 幅可爱线稿，免费、无广告。A free online coloring game for kids."><meta property="og:url" content="https://games.toolkitpal.com/coloring/play.html"><meta property="og:image" content="https://games.toolkitpal.com/assets/coloring.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://games.toolkitpal.com/assets/coloring.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"儿童涂色 Coloring","url":"https://games.toolkitpal.com/coloring/play.html","image":"https://games.toolkitpal.com/assets/coloring.jpg","description":"A free online coloring game for kids: tap to fill 6 cute line-art pictures, including a cat, carrots, a mushroom house, a butterfly, a fruit plate and a rainbow.","genre":["Coloring","Creative","Kids"],"gamePlatform":["Web browser","PC","Mobile"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":["zh-CN","en"],"isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":3,"suggestedMaxAge":10},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"闪闪乐园 Twinkle Park","url":"https://games.toolkitpal.com/"}}</script>
+<link rel="stylesheet" href="../assets/friends/welcome.css">
 <style>
 html,body{margin:0;height:100%}
 body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe UI",sans-serif;color:#5a3550;background:linear-gradient(#ffe9f3,#f2f8ff);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -31,7 +32,6 @@ body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe
 #sHome{padding:0 16px 20px;text-align:center}
 .logo{font-size:clamp(30px,7vw,52px);font-weight:900;color:#f06fa5;margin:18px 0 4px;letter-spacing:1px;text-shadow:0 3px 0 #fff}
 .sub{color:#a47a92;font-weight:700;font-size:15px;margin:0 0 12px}
-.demo{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 18px;font-size:42px}
 .big{border:none;border-radius:999px;min-width:250px;max-width:92vw;padding:13px 24px;font-size:21px;font-weight:900;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0;background:linear-gradient(#ffb0cf,#ff6fa5);box-shadow:0 6px 0 #d84a82}
 .big small{font-size:12.5px;opacity:.95;font-weight:800}
 .big:active{transform:translateY(4px);box-shadow:0 2px 0 #d84a82}
@@ -41,7 +41,9 @@ body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe
 .h2{font-size:21px;font-weight:900;color:#f06fa5;margin:14px 0 8px}
 .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:480px;padding:0 14px 16px;box-sizing:border-box}
 .pic{border:none;border-radius:20px;background:#fff;padding:14px 8px 10px;cursor:pointer;box-shadow:0 4px 0 rgba(200,120,150,.22);display:flex;flex-direction:column;align-items:center;gap:4px;font-family:inherit;min-height:96px}
-.pic .e{font-size:34px}.pic b{font-size:14.5px;color:#a04a78}.pic small{font-size:11.5px;color:#b59aa8;font-weight:700}
+.pic svg{width:100%;max-height:clamp(105px,17vh,170px);display:block}
+@media(min-width:640px){.pics{grid-template-columns:repeat(3,minmax(0,1fr));max-width:710px}}
+.pic b{font-size:14.5px;color:#a04a78}.pic small{font-size:11.5px;color:#b59aa8;font-weight:700}
 .pic:active{transform:translateY(3px);box-shadow:none}
 #sGame{padding:0 8px 8px;width:100%}
 .hud{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:2px 0 6px;flex-wrap:nowrap}
@@ -71,6 +73,7 @@ body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe
 </style>
 </head>
 <body>
+<script src="drawings.js"></script>
 <script>
 /* 本地双击打开(file://)时，把 /xxx/ 这类网站路径换成本地相对路径 */
 (function(){if(location.protocol!=='file:')return;var UP='../';
@@ -91,7 +94,7 @@ window.__fixLink=fix;})();
 <section class="screen on" id="sHome">
   <h1 class="logo" data-t="title">儿童涂色</h1>
   <p class="sub" data-t="sub">选一幅喜欢的图，点一点就能涂上颜色！</p>
-  <div class="demo" aria-hidden="true"><span>🖍️</span><span>🎨</span><span>🐱</span><span>🌈</span></div>
+  <img class="welcome-friend" src="../assets/friends/dog.webp" alt="">
   <button class="big" id="bStart"><span data-t="startBtn">▶ 开始涂色</span><small id="homeInfo"></small></button>
   <a class="big v" id="howBtn" href="./" data-t="howBtn" style="text-decoration:none">📖 玩法介绍</a>
   <p class="foot"><span data-t="foot">锻炼色彩感和动手能力 · 免费 · 无广告 · 自动保存</span><br><a href="/fruit-pop/zh.html" data-t="more1">🍉 也来玩玩「水果消消乐」</a></p>
@@ -241,33 +244,78 @@ function shapeTag(s,i,fill){
  if(s.t==='flower'){var o='';for(var k=0;k<5;k++){var a=k*1.2566-1.57;o+='<circle data-r="'+i+'-'+k+'" cx="'+(s.x+Math.cos(a)*s.r*0.62).toFixed(1)+'" cy="'+(s.y+Math.sin(a)*s.r*0.62).toFixed(1)+'" r="'+(s.r*0.46).toFixed(1)+'"'+st+'/>';}o+='<circle data-r="'+i+'-c" cx="'+s.x+'" cy="'+s.y+'" r="'+(s.r*0.4).toFixed(1)+'"'+st+'/>';return o;}
  return '';
 }
-var PIC=null,regCount=0;
-function renderPics(){
- var h='';PICS.forEach(function(p){h+='<button class="pic" data-pic="'+p.id+'"><span class="e">'+p.e+'</span><b>'+p[lang]+'</b><small>'+(S.pics[p.id]&&S.pics[p.id].done?'✅ '+(lang==='en'?'Colored':'已涂色'):(lang==='en'?'Tap to color':'点一点开始'))+'</small></button>';});
- $('pics').innerHTML=h;
-}
-function openPic(id){
- var idx=PICS.findIndex(function(p){return p.id===id;});if(idx<0)idx=0;PIC=PICS[idx];
- var saved=S.pics[PIC.id];
- var total=0;PIC.els.forEach(function(s){total+=(s.t==='flower'?6:1);});
- var fills=saved&&saved.fills?saved.fills.slice():[];while(fills.length<total)fills.push('#ffffff');
+var PIC=null;
+// Sample colors belong to the picker only. The first visit opens a blank sheet.
+var samples={
+ cat:'opptttrtowprprrwrwoowowtrwtwwwt',
+ carrot:'wyprprwwygggwgoooggww',
+ mushroom:'wyrywwwywyyobbobbtotgmpryygg',
+ butterfly:'vvyoobbyyppymmyppbboyrryygggg',
+ fruit:'gotyrprpppggrvvpwppvvb',
+ rainbow:'yyypprryogbvwwpppp'
+};
+var swatches={o:'#ffb453',p:'#ffacbd',t:'#df8245',r:'#ff7189',w:'#fff8e9',y:'#ffdc62',g:'#96d777',m:'#63d7bb',b:'#88d6ff',v:'#ba9af5'};
+function validColor(color){return /^#[0-9a-f]{6}$/i.test(color)?color:'#ffffff';}
+function legacySheet(pic,fills){
+ var total=0;pic.els.forEach(function(s){total+=(s.t==='flower'?6:1);});
+ while(fills.length<total)fills.push('#ffffff');
  var svg='<svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">';
  var ri=0;
- PIC.els.forEach(function(s,si){
+ pic.els.forEach(function(s,si){
   if(s.t==='flower'){for(var k=0;k<5;k++){svg+=shapeTag({t:'circle',cx:s.x+Math.cos(k*1.2566-1.57)*s.r*0.62,cy:s.y+Math.sin(k*1.2566-1.57)*s.r*0.62,r:s.r*0.46},ri,fills[ri]||'#ffffff');ri++;}svg+=shapeTag({t:'circle',cx:s.x,cy:s.y,r:s.r*0.4},ri,fills[ri]||'#ffffff');ri++;}
   else{svg+=shapeTag(s,ri,fills[ri]||'#ffffff');ri++;}
  });
  svg+='</svg>';
- var hist=(saved&&saved.hist?saved.hist:[]).slice();
- G={id:PIC.id,idx:idx,total:ri,fills:fills,hist:hist,done:!!(saved&&saved.done)};
+ return svg;
+}
+function pictureSvg(pic,fills,legacy){
+ // Old saves use the original geometric shapes and their own region order.
+ if(legacy)return legacySheet(pic,fills);
+ var drawing=drawings[pic.id];
+ var svg='<svg viewBox="0 0 548 548" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" aria-hidden="true">';
+ svg+='<path fill="#43344e" d="'+drawing.fixed+'"/>';
+ drawing.paths.forEach(function(path,index){
+  svg+='<path data-r="'+index+'" fill="'+fills[index]+'" d="'+path+'"/>';
+ });
+ return svg+'</svg>';
+}
+function renderPics(){
+ var html='';
+ function card(pic,legacy){
+  var key=legacy?pic.id:'art-'+pic.id;
+  var saved=S.pics[key];
+  var fills=saved?saved.fills.map(validColor):drawings[pic.id].paths.map(function(_,i){
+   return swatches[samples[pic.id][i]]||'#fff8e9';
+  });
+  var label=lang==='en'?'Tap to color':'点一点开始';
+  if(saved)label=lang==='en'?'Continue':'继续涂色';
+  if(legacy)label=lang==='en'?'Earlier drawing':'以前的画';
+  html+='<button class="pic" data-pic="'+pic.id+'" data-legacy="'+legacy+'">'+
+   pictureSvg(pic,fills,legacy)+'<b>'+pic[lang]+'</b><small>'+label+'</small></button>';
+ }
+ PICS.forEach(function(pic){card(pic,false);});
+ PICS.forEach(function(pic){
+  // Show old sheets only when there is work or undo history to recover.
+  var old=S.pics[pic.id];
+  if(old&&(old.hist?.length||old.fills.some(function(c){return c!=='#ffffff';})))card(pic,true);
+ });
+ $('pics').innerHTML=html;
+}
+function openPic(id,legacy){
+ PIC=PICS.find(function(pic){return pic.id===id;});
+ var key=legacy?id:'art-'+id;
+ var saved=S.pics[key];
+ var fills=saved?saved.fills.map(validColor):new Array(drawings[id].paths.length).fill('#ffffff');
+ var svg=pictureSvg(PIC,fills,legacy);
+ G={id:key,fills:fills,hist:saved&&saved.hist?saved.hist.slice():[]};
  show('sGame');
  $('board').innerHTML=svg;
- $('hName').textContent=PIC.e+' '+PIC[lang];
+ $('hName').textContent=PIC[lang];
  $('bUndo').textContent=t('undo');$('bClear').textContent=t('clear');$('bBack').textContent=t('back');$('bPdf').textContent=t('pdfBtn');
  buildPal();
 }
 var G=null;
-function renderPic(){if(!PIC||cur!=='sGame')return;$('hName').textContent=PIC.e+' '+PIC[lang];$('bUndo').textContent=t('undo');$('bClear').textContent=t('clear');$('bBack').textContent=t('back');}
+function renderPic(){if(!PIC||cur!=='sGame')return;$('hName').textContent=PIC[lang];$('bUndo').textContent=t('undo');$('bClear').textContent=t('clear');$('bBack').textContent=t('back');}
 function buildPal(){
  var h='';PAL.forEach(function(c){h+='<button class="sw'+(c===curColor?' on':'')+'" style="background:'+c+'" data-color="'+c+'" aria-label="'+c+'"></button>';});
  h+='<button class="sw er'+(curColor==='#ffffff'&&eraseMode?' on':'')+'" data-er="1" title="'+t('eraser')+'">🧽</button>';
@@ -285,14 +333,21 @@ $('board').addEventListener('pointerdown',function(e){
  G.dirty=true;persistTimer();
 });
 var pt=0;function persistTimer(){clearTimeout(pt);pt=setTimeout(persist,350);}
-function persist(){if(!G)return;var colored=G.fills.filter(function(c){return c&&c!=='#ffffff';}).length;S.pics[G.id]={fills:G.fills,hist:G.hist,done:colored>=Math.max(3,Math.floor(G.total*0.35))};save();}
+function persist(){
+ clearTimeout(pt);
+ if(!G)return;
+ S.pics[G.id]={fills:G.fills,hist:G.hist};
+ save();
+ G.dirty=false;
+}
+window.addEventListener('pagehide',function(){if(G&&G.dirty)persist();});
 function redrawAll(){var svg=$('board').querySelectorAll('[data-r]');for(var i=0;i<svg.length;i++){var ri=+svg[i].getAttribute('data-r');if(!isNaN(ri)&&G&&G.fills[ri])svg[i].setAttribute('fill',G.fills[ri]);}}
 $('bUndo').addEventListener('click',function(){if(!G||!G.hist.length)return;var h=G.hist.pop();if(h.all)G.fills=h.all.slice();else G.fills[h.i]=h.prev;redrawAll();beep(360,0.06,'sine',0.04);persist();});
 $('bClear').addEventListener('click',function(){if(!G)return;G.hist.push({all:G.fills.slice()});G.fills=G.fills.map(function(){return '#ffffff';});redrawAll();persist();toast(lang==='en'?'All cleared — start again!':'擦干净啦，重新涂吧！');});
 $('bBack').addEventListener('click',function(){persist();renderPics();show('sPics');});
 document.addEventListener('click',function(e){var el=e.target.closest?e.target.closest('button, a'):null;if(!el)return;
  if(el.hasAttribute('data-lang')){lang=el.getAttribute('data-lang');try{localStorage.setItem('bc_site_lang',lang);var u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);}catch(_){}applyLang();return;}
- var p=el.getAttribute('data-pic');if(p){ac();openPic(p);return;}
+ var p=el.getAttribute('data-pic');if(p){ac();openPic(p,el.dataset.legacy==='true');return;}
  if(el.id==='bStart'){ac();renderPics();show('sPics');return;}
  var go=el.getAttribute('data-go');if(go==='home'){applyLang();show('sHome');return;}
 });

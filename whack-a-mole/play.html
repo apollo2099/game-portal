@@ -13,6 +13,7 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="🔨 打地鼠 Whack-a-Mole · 闪闪乐园"><meta property="og:description" content="小地鼠从洞里探出头，快点它！30 秒看看能打多少只，免费、无广告。A free whack-a-mole game for kids."><meta property="og:url" content="https://games.toolkitpal.com/whack-a-mole/play.html"><meta property="og:image" content="https://games.toolkitpal.com/assets/whack-a-mole.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://games.toolkitpal.com/assets/whack-a-mole.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"打地鼠 Whack-a-Mole","url":"https://games.toolkitpal.com/whack-a-mole/play.html","image":"https://games.toolkitpal.com/assets/whack-a-mole.jpg","description":"A free whack-a-mole game for kids: tap the cute moles popping out of 9 holes in 30 seconds, with golden moles worth bonus points.","genre":["Action","Reaction","Kids"],"gamePlatform":["Web browser","PC","Mobile"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":["zh-CN","en"],"isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":3,"suggestedMaxAge":7},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"闪闪乐园 Twinkle Park","url":"https://games.toolkitpal.com/"}}</script>
+<link rel="stylesheet" href="../assets/friends/welcome.css">
 <style>
 html,body{margin:0;height:100%}
 body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe UI",sans-serif;color:#3f5a2c;background:linear-gradient(#dff5ff,#f4ffe6);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -31,8 +32,6 @@ body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe
 #sHome{padding:0 16px 20px;text-align:center}
 .logo{font-size:clamp(30px,7vw,52px);font-weight:900;color:#4fa82a;margin:18px 0 4px;letter-spacing:1px;text-shadow:0 3px 0 #fff}
 .sub{color:#7a9a5a;font-weight:700;font-size:15px;margin:0 0 12px}
-.demo{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 14px}
-.demo img{width:66px;height:82px;object-fit:contain;filter:drop-shadow(0 4px 3px rgba(60,120,30,.2))}
 .big{border:none;border-radius:999px;min-width:250px;max-width:92vw;padding:12px 24px;font-size:20px;font-weight:900;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;margin:5px 0;background:linear-gradient(#9fe07a,#5fbf4a);box-shadow:0 6px 0 #3f9a35}
 .big small{font-size:12px;opacity:.95;font-weight:800}
 .big:active{transform:translateY(4px);box-shadow:0 2px 0 #3f9a35}
@@ -86,7 +85,7 @@ window.__fixLink=fix;})();
 <section class="screen on" id="sHome">
   <h1 class="logo" data-t="title">打地鼠</h1>
   <p class="sub" data-t="sub">小地鼠从洞里探出头，快点它一下！</p>
-  <div class="demo" aria-hidden="true"><img src="../assets/animals/mouse.png" alt=""><img src="../assets/animals/golden.png" alt=""><span style="font-size:36px">🔨</span></div>
+  <img class="welcome-friend" src="../assets/friends/mole.webp" alt="">
   <button class="big" id="bEasy"><span data-t="easy">🐣 轻松模式</span><small id="s0"></small></button>
   <button class="big o" id="bNormal"><span data-t="normal">🐭 普通模式</span><small id="s1"></small></button>
   <button class="big r" id="bHard"><span data-t="hard">🔥 挑战模式</span><small id="s2"></small></button>
@@ -151,8 +150,14 @@ $('ov').addEventListener('click',function(e){var el=e.target.closest?e.target.cl
 function howHtml(){return '<h2>📖 '+t('howT')+'</h2><ol><li>'+t('how1')+'</li><li>'+t('how2')+'</li><li>'+t('how3')+'</li><li>'+t('how4')+'</li><li>'+t('how5')+'</li></ol><div class="row"><button class="bg" data-act="close">'+t('close')+'</button></div>';}
 $('howBtn').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey)return;e.preventDefault();ov(howHtml());});
 var cur='sHome';function show(id){var ss=['sHome','sGame'];for(var i=0;i<ss.length;i++)$(ss[i]).classList.toggle('on',ss[i]===id);cur=id;if(id==='sGame')fit();}
-var BUN=['mouse','hamster','chipmunk','hedgehog','pig','chick','frog','panda','bear','cat'];
-var SPR={};BUN.forEach(function(k){var im=new Image();im.onload=function(){SPR[k]=im;};im.src='../assets/animals/'+k+'.png';});
+var MOLES=['mole','mint'];
+var SPR={};
+var friendImages={"mole":"mole","mint":"players/mint","golden":"players/golden"};
+Object.keys(friendImages).forEach(function(key){
+ var image=new Image();
+ image.onload=function(){SPR[key]=image;};
+ image.src='../assets/friends/'+friendImages[key]+'.webp';
+});
 var cv=$('cv'),ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W=360,H=360;
 function fit(){if(cur!=='sGame')return;var w=Math.min(innerWidth-16,560),h=Math.max(240,innerHeight-54-46-34-14);var s=Math.min(w,h);W=Math.round(s);H=Math.round(s);cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
 addEventListener('resize',fit);
@@ -161,14 +166,14 @@ var G=null,lastT=0;
 function newGame(){} /* unused */
 function startGame(d){
  hideOv();var cfg=DIFF[d];
- G={diff:d,score:0,left:30,pause:false,over:false,t0:performance.now(),spawnT:0.35,holes:[],fx:[],shake:0};for(var i=0;i<9;i++)G.holes.push({up:false,t:0,dur:0,type:'n',spr:BUN[i%BUN.length],hit:false});
+ G={diff:d,score:0,left:30,pause:false,over:false,t0:performance.now(),spawnT:0.35,holes:[],fx:[],shake:0};for(var i=0;i<9;i++)G.holes.push({up:false,t:0,dur:0,type:'n',spr:MOLES[i%MOLES.length],hit:false});
  show('sGame');fit();hud();$('tipbar').textContent=t('tipbar');
 }
 function spT(){var c=DIFF[G.diff];return c;}
 function spawn(){
  var cfg=DIFF[G.diff],down=[];for(var i=0;i<9;i++)if(!G.holes[i].up)down.push(i);if(!down.length)return;
  var h=G.holes[down[Math.floor(Math.random()*down.length)]];
- var gold=Math.random()<0.14;h.up=true;h.hit=false;h.t=0;h.hitT=0;h.type=gold?'g':'n';h.dur=(cfg.min+Math.random()*(cfg.max-cfg.min))*(gold?0.82:1)/1000;h.spr=gold?'golden':BUN[Math.floor(Math.random()*BUN.length)];
+ var gold=Math.random()<0.14;h.up=true;h.hit=false;h.t=0;h.hitT=0;h.type=gold?'g':'n';h.dur=(cfg.min+Math.random()*(cfg.max-cfg.min))*(gold?0.82:1)/1000;h.spr=gold?'golden':MOLES[Math.floor(Math.random()*MOLES.length)];
 }
 function hud(){if(!G)return;$('hScore').textContent=t('score',{n:G.score});var tm=Math.max(0,Math.ceil(G.left));$('hTime').textContent=t('time',{s:tm});$('hTime').className='chip'+(tm<=5?' warn':'');$('hBest').textContent=t('bestChip',{n:S.best[G.diff]||0});}
 var pmode=false;
@@ -196,12 +201,13 @@ function update(dt){
  for(i=G.fx.length-1;i>=0;i--){var f=G.fx[i];f.t+=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=380*dt;if(f.t>=f.life)G.fx.splice(i,1);}
  hud();
 }
+var meadow=new Image();
+meadow.src='../assets/friends/park/meadow.webp';
 function draw(){
  var c=ctx;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
- // grass background
- var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#b9e88c');g.addColorStop(1,'#8fd162');c.fillStyle=g;c.fillRect(0,0,W,H);
- c.fillStyle='rgba(255,255,255,.14)';for(var i=0;i<12;i++){c.beginPath();c.ellipse((i*97)%W,(i*61)%H,W*0.07,H*0.035,0,0,7);c.fill();}
- for(i=0;i<9;i++){var hole=G.holes[i],p=holePos(i);
+ if(meadow.naturalWidth)c.drawImage(meadow,0,0,W,H);
+ else {c.fillStyle='#b9e88c';c.fillRect(0,0,W,H);}
+ for(var i=0;i<9;i++){var hole=G.holes[i],p=holePos(i);
   var YC=p.y+p.ry*0.26; // front lip line of the hole
   // hole opening
   c.fillStyle='#6a4a2a';c.beginPath();c.ellipse(p.x,p.y,p.rx*1.08,p.ry,0,0,7);c.fill();
@@ -210,9 +216,10 @@ function draw(){
   // mole popping out: bottom part stays hidden inside the hole
   if(hole.up){
    var rise=hole.hit?Math.max(0,1-(hole.hitT||0)/0.13):Math.min(1,hole.t/0.12);
-   var bw=p.rx*1.9,bh=p.ry*3.3;
-   var bottom=YC+bh-rise*0.58*bh; // rise 0: fully below lip; rise 1: head + body above lip
-   var top=bottom-bh;
+   // Keep the face visible above the lip on both wide and tall boards.
+   var bh=Math.min(p.rx*1.95,p.ry*2.1);
+   var bw=bh;
+   var top=YC-rise*bh*0.94;
    c.save();
    c.beginPath();c.rect(p.x-bw,0,bw*2,YC);c.clip();
    var im=SPR[hole.spr];

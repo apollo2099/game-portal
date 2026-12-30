@@ -74,7 +74,7 @@ h1.logo{font-size:clamp(38px,9vw,62px);font-weight:900;text-align:center;margin-
 .gi .tx{padding-left:4px}
 #cv{display:block;touch-action:none;border-radius:22px;box-shadow:0 7px 0 rgba(240,150,90,.35),0 14px 30px rgba(150,80,40,.18)}
 .tipl{font-weight:800;color:#9a6a52;font-size:13px;margin:10px 0 0;text-align:center;max-width:560px}
-.toast{position:fixed;left:50%;top:18%;transform:translate(-50%,0) scale(.7);opacity:0;pointer-events:none;background:#fff;border-radius:20px;padding:10px 20px;font-weight:900;font-size:18px;color:#e2671b;box-shadow:0 6px 0 rgba(240,130,60,.25),0 12px 28px rgba(120,60,30,.18);transition:all .25s;z-index:30;text-align:center;max-width:90%}
+.toast{position:fixed;left:50%;top:6px;width:max-content;max-width:95vw;transform:translate(-50%,0) scale(.7);opacity:0;pointer-events:none;background:#fff;border-radius:20px;padding:10px 20px;font-weight:900;font-size:18px;color:#e2671b;box-shadow:0 6px 0 rgba(240,130,60,.25),0 12px 28px rgba(120,60,30,.18);transition:all .25s;z-index:30;text-align:center;max-width:90%}
 .toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .ov{position:fixed;inset:0;background:rgba(90,50,40,.45);display:none;align-items:center;justify-content:center;z-index:40;padding:14px}
 .ov.on{display:flex}
@@ -224,7 +224,17 @@ var SFX={sel:function(){tone(700,.06,'sine',.05);},swap:function(){tone(420,.09,
  fail:function(){[523,440,392].forEach(function(f,i){tone(f,.2,'triangle',.06,i*.14);});},land:function(){tone(240+Math.random()*60,.04,'sine',.02);}};
 function syncSnd(){$('snd').textContent=S.sound?'🔊':'🔇';}
 
-/* ---------- fruit art (pure canvas) ---------- */
+/* Share the same fruit silhouettes between goals, level cards and the board. */
+var fruitArt=['strawberry','orange','banana','melon','grapes','blueberry'].map(function(name){
+ var image=new Image();
+ image.onload=function(){
+  // Replace any fallback sprites cached while the images were loading.
+  SPR={};
+  drawDemo.spr=null;
+ };
+ image.src='../assets/fruit/'+name+'.webp';
+ return image;
+});
 function E(g,x,y,rx,ry,r){g.beginPath();g.ellipse(x,y,rx,ry,r||0,0,Math.PI*2);}
 function rg(g,R,c0,c1,c2){var gr=g.createRadialGradient(-R*.35,-R*.4,R*.05,0,0,R*1.15);gr.addColorStop(0,c0);gr.addColorStop(.55,c1);gr.addColorStop(1,c2);return gr;}
 function face(g,cx,cy,R,bl,sc){sc=sc||1;var e=R*.1*sc,ex=R*.27*sc,i,s;
@@ -237,6 +247,15 @@ function shine(g,x,y,R){g.fillStyle='rgba(255,255,255,.62)';E(g,x,y,R*.22,R*.12,
 function shadow(g,R){g.fillStyle='rgba(120,60,30,.13)';E(g,0,R*.92,R*.62,R*.1);g.fill();}
 function star(g,x,y,r1,r2,n){g.beginPath();for(var i=0;i<n*2;i++){var a=-Math.PI/2+i*Math.PI/n,r=i%2?r2:r1;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);}g.closePath();}
 function drawFruit(g,ty,R,bl){
+ var image=fruitArt[ty];
+ if(image&&image.naturalWidth){
+  g.save();
+  shadow(g,R);
+  if(bl)g.rotate(-.045);
+  g.drawImage(image,-R,-R,2*R,2*R);
+  g.restore();
+  return;
+ }
  g.lineJoin='round';g.lineCap='round';var i;
  if(ty!==6)shadow(g,R);
  if(ty===0){ /* strawberry */
@@ -299,7 +318,7 @@ function drawFruit(g,ty,R,bl){
  }}
 var SPR={},SPRSZ=0,ICON={};
 function sprite(ty,bl){var k=ty+(bl?'b':'');if(!SPR[k]){var c=document.createElement('canvas');c.width=c.height=SPRSZ;var g=c.getContext('2d');g.translate(SPRSZ/2,SPRSZ/2);drawFruit(g,ty,SPRSZ*.42,bl);SPR[k]=c;}return SPR[k];}
-function icon(ty){if(!ICON[ty]){var c=document.createElement('canvas');c.width=c.height=72;var g=c.getContext('2d');g.translate(36,36);drawFruit(g,ty,30,false);try{ICON[ty]=c.toDataURL();}catch(e){ICON[ty]='';}}return ICON[ty];}
+function icon(ty){if(fruitArt[ty])return fruitArt[ty].src;if(!ICON[ty]){var c=document.createElement('canvas');c.width=c.height=72;var g=c.getContext('2d');g.translate(36,36);drawFruit(g,ty,30,false);try{ICON[ty]=c.toDataURL();}catch(e){ICON[ty]='';}}return ICON[ty];}
 
 /* ---------- helpers ---------- */
 function seeded(seed){var s=seed>>>0||1;return function(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
@@ -507,7 +526,7 @@ function drawPiece(c,p,cx,cy,cs,now){
  else{var bl=((now+p.id*.37)%p.blk)<.13;c.drawImage(sprite(p.t,bl),-cs/2,-cs/2,cs,cs);}
  if(p.s===1||p.s===2){c.save();if(p.s===2)c.rotate(Math.PI/2);var sh=(Math.sin(now*5+p.id)+1)/2;
   c.fillStyle='rgba(255,255,255,'+(.8+.2*sh)+')';c.strokeStyle='#ff4f8b';c.lineWidth=cs*.03;
-  for(var b=-1;b<=1;b++){rr(c,-cs*.34,b*cs*.2-cs*.05,cs*.68,cs*.1,cs*.05);c.fill();c.stroke();}
+  for(var b of [-1,1]){rr(c,-cs*.31,b*cs*.29-cs*.035,cs*.62,cs*.07,cs*.035);c.fill();c.stroke();}
   c.fillStyle='#ff4f8b';c.strokeStyle='#fff';c.lineWidth=cs*.03;
   [-1,1].forEach(function(d){c.beginPath();c.moveTo(d*cs*.5,0);c.lineTo(d*cs*.38,-cs*.09);c.lineTo(d*cs*.38,cs*.09);c.closePath();c.fill();c.stroke();});c.restore();}
  if(p.s===3){c.save();c.rotate(now*1.2);c.setLineDash([cs*.08,cs*.06]);c.strokeStyle='#ffb300';c.lineWidth=cs*.05;c.beginPath();c.arc(0,0,cs*.47,0,7);c.stroke();c.setLineDash([]);c.restore();
@@ -517,7 +536,7 @@ function drawBoard(c,cs,bp,now){
  var N=G.N,W=N*cs+bp*2,x,y,i;
  c.fillStyle='rgba(255,255,255,.82)';rr(c,0,0,W,W,cs*.38);c.fill();c.strokeStyle='#ffd2ad';c.lineWidth=3;rr(c,1.5,1.5,W-3,W-3,cs*.36);c.stroke();
  c.save();c.translate(bp,bp);
- for(y=0;y<N;y++)for(x=0;x<N;x++){c.fillStyle=(x+y)%2?'#ffeedd':'#fff7ea';rr(c,x*cs+1.5,y*cs+1.5,cs-3,cs-3,cs*.2);c.fill();
+ for(y=0;y<N;y++)for(x=0;x<N;x++){c.fillStyle=(x+y)%2?'#ffeadc':'#fff6e7';rr(c,x*cs+1.5,y*cs+1.5,cs-3,cs-3,cs*.2);c.fill();
   var j=G.jel[y*N+x];if(j>0){var jg=c.createLinearGradient(0,y*cs,0,y*cs+cs);if(j>1){jg.addColorStop(0,'#e7a6ff');jg.addColorStop(1,'#b04fe0');}else{jg.addColorStop(0,'#ffc6ea');jg.addColorStop(1,'#ff7cc4');}
    c.fillStyle=jg;c.globalAlpha=.8;rr(c,x*cs+3,y*cs+3,cs-6,cs-6,cs*.2);c.fill();c.globalAlpha=1;c.fillStyle='rgba(255,255,255,.55)';rr(c,x*cs+cs*.16,y*cs+cs*.12,cs*.42,cs*.1,cs*.05);c.fill();
    if(j>1){c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=2;rr(c,x*cs+6,y*cs+6,cs-12,cs-12,cs*.16);c.stroke();}}}

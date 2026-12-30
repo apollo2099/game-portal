@@ -22,6 +22,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#ff8fb8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"兔兔连连看 Bunny Link","url":"https://games.toolkitpal.com/bunny-link/play.html","image":"https://games.toolkitpal.com/assets/bunny-link.jpg","description":"A free link-matching puzzle for kids: tap two identical bunny or fruit tiles and connect them with a line of up to two turns to clear them. 15 levels from a tiny 4×3 board to 10×6, hints, auto-shuffle, a daily challenge and a bunny collection.","genre":["Puzzle","Tile matching","Kids"],"gamePlatform":["Web browser","PC","Mobile"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":["zh-CN","en"],"isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":3,"suggestedMaxAge":10},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"闪闪乐园 Twinkle Park","url":"https://games.toolkitpal.com/"}}</script>
+<link rel="stylesheet" href="../assets/friends/welcome.css">
 <style>
 :root{--ink:#5d3a4c;--ink2:#8f6a7c;--pk:#ff5d93;--mt:#3cc79a}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -75,7 +76,7 @@ h1.logo{font-size:clamp(38px,9vw,62px);font-weight:900;text-align:center;margin-
 .hbtn:disabled{filter:grayscale(.8);opacity:.6}
 #cv{display:block;touch-action:none;border-radius:24px;box-shadow:0 7px 0 rgba(240,140,180,.35),0 14px 30px rgba(170,70,110,.16)}
 .tipl{font-weight:800;color:#9a6a80;font-size:13px;margin:10px 0 0;text-align:center;max-width:560px}
-.toast{position:fixed;left:50%;top:16%;transform:translate(-50%,0) scale(.7);opacity:0;pointer-events:none;background:#fff;border-radius:20px;padding:10px 20px;font-weight:900;font-size:18px;color:#e0457e;box-shadow:0 6px 0 rgba(240,110,160,.25),0 12px 28px rgba(120,40,70,.18);transition:all .25s;z-index:30;text-align:center;max-width:90%}
+.toast{position:fixed;left:50%;top:6px;width:max-content;max-width:95vw;transform:translate(-50%,0) scale(.7);opacity:0;pointer-events:none;background:#fff;border-radius:20px;padding:10px 20px;font-weight:900;font-size:18px;color:#e0457e;box-shadow:0 6px 0 rgba(240,110,160,.25),0 12px 28px rgba(120,40,70,.18);transition:all .25s;z-index:30;text-align:center;max-width:90%}
 .toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .ov{position:fixed;inset:0;background:rgba(90,40,60,.42);display:none;align-items:center;justify-content:center;z-index:40;padding:14px}
 .ov.on{display:flex}
@@ -108,6 +109,7 @@ h1.logo{font-size:clamp(38px,9vw,62px);font-weight:900;text-align:center;margin-
 <section class="screen on" id="sHome">
   <h1 class="logo" data-t="title">兔兔连连看</h1>
   <p class="sub" data-t="sub">找到两张一样的牌，连一连就消掉啦！</p>
+  <img class="welcome-friend" src="../assets/friends/park/bunny-link.webp" alt="">
   <canvas id="demo" width="630" height="210" aria-hidden="true"></canvas>
   <button class="big" data-go="levels"><span data-t="lvBtn">🗺️ 闯关模式</span><small id="lvInfo"></small></button>
   <button class="big o" data-go="daily"><span data-t="daily">📅 每日挑战</span><small id="dailyInfo"></small></button>
@@ -268,6 +270,13 @@ function genBoard(c,r,kinds,slide,rnd){var g,tries=0;for(;tries<400;tries++){g=d
 /* ---------- images & drawing ---------- */
 var IMG={},SPR={},SPRSZ=0;
 DEX.forEach(function(id){var im=new Image();im.onload=function(){SPR={};drawDemoStatic=null;};im.src='assets/b_'+id+'.webp';IMG[id]=im;});
+ITEMS.forEach(function(id){
+ var image=new Image();
+ image.onload=function(){SPR={};};
+ var path=id==='carrot'?'friends/carrot':id==='strawberry'?'fruit/strawberry':'friends/items/'+id;
+ image.src='../assets/'+path+'.webp';
+ IMG[id]=image;
+});
 function imgOk(id){var im=IMG[id];return im&&im.complete!==false&&im.width>0;}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function hsl(h,s,l,a){return 'hsla('+h+','+s+'%,'+l+'%,'+(a==null?1:a)+')';}
@@ -303,6 +312,14 @@ function drawCard(c,id,s){var h=HUE[id],ed=s*.075,r=s*.2,bg,bd,sh;
  var cx=s/2,cy=(s-ed)/2,gl=c.createRadialGradient(cx,cy,0,cx,cy,s*.42);gl.addColorStop(0,'rgba(255,255,255,.85)');gl.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gl;c.fillRect(0,0,s,s);
  if(BN[id]){if(imgOk(id)){var im=IMG[id],bh=s*.8,bw=bh*im.width/im.height;if(bw>s*.84){bw=s*.84;bh=bw*im.height/im.width;}c.drawImage(im,cx-bw/2,cy-bh/2+s*.01,bw,bh);}
   else{c.fillStyle=hsl(h<0?300:h,40,60,.5);c.beginPath();c.ellipse(cx,cy+s*.1,s*.2,s*.18,0,0,7);c.ellipse(cx-s*.08,cy-s*.16,s*.05,s*.16,0,0,7);c.ellipse(cx+s*.08,cy-s*.16,s*.05,s*.16,0,0,7);c.fill();}}
+ else if(imgOk(id)){
+  c.save();c.translate(cx,cy);
+  if(id==='carrot'){
+   c.rotate(-.78);
+   c.drawImage(IMG[id],-s*.43,-s*.23,s*.86,s*.46);
+  }else c.drawImage(IMG[id],-s*.37,-s*.37,s*.74,s*.74);
+  c.restore();
+ }
  else{c.save();c.translate(cx,cy);drawItem(c,id,s*.33);c.restore();}}
 function sprite(id,px){var k=id+'_'+px,c=SPR[k];if(!c){c=document.createElement('canvas');c.width=c.height=px;var x=c.getContext('2d');drawCard(x,id,px);SPR[k]=c;}return c;}
 
